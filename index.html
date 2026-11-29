@@ -5566,7 +5566,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.46</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.65</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5579,7 +5579,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.46</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.65</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6702,7 +6702,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.46</span>
+      <span class="manual-pill accent">Version 2026.11.04.65</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6836,6 +6836,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <h3>Camera can&rsquo;t read it?</h3>
         <p>Use the <strong>typed-barcode fallback</strong> on the scanner screen — type the digits under the barcode and look it up that way. If the scanner can&rsquo;t read any digits at all, it tells you so and points you to the typed option rather than failing silently.</p>
         <div class="manual-callout warn"><strong>If a link won&rsquo;t save</strong>The app says clearly when a barcode link can&rsquo;t be saved. Note the barcode number and the product it belongs to, and let Michael know — don&rsquo;t keep re-scanning and hoping.</div>
+        <p><strong>Counting stock instead?</strong> In the Android app, the same scanner screen has an <span class="manual-ui">Inventory</span> button beside <span class="manual-ui">Cancel</span> and <span class="manual-ui">Flashlight</span> — that is for counting cases into and out of the back. See §18.</p>
       </div>
     </details>
 
@@ -6980,6 +6981,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li><strong>This manual</strong> — the web version you&rsquo;re reading now, plus the <strong>Manual.pdf</strong> for printing. Same content, same version number as the app.</li>
           <li><strong>Impact for this store</strong> — only the impact for this store&rsquo;s type and build shows here: the Current Impact Cheat Sheet (the one-page sheet for the impact running right now), the full impact PDFs for its periods. A Loblaws fully built store sees the Legacy Loblaws impact (P8/P9/P10); New Loblaws, Legacy Sobeys, Metro, Farm Boy, Longo&rsquo;s and FreshCo stores each see their own banner&rsquo;s P10 impact; Sobeys and Foodland share one impact per build (fully built or pallet); a Non-boutique store sees the Non-Boutique impact either way. A type or build with no impact loaded yet sees a note saying so instead (§5).</li>
         </ul>
+        <p>From Version 2026.11.04.64 the tab runs in a settled order: <strong>What&rsquo;s on sample today?</strong> first, then the impact documents &mdash; the full impact PDFs and the current cheat sheet &mdash; grouped together with no gaps between them, then <strong>Loved wines</strong>, then the <strong>Inventory and Ordering</strong> group (Backstock list and Order recommendations together, &sect;18), and finally this manual, unchanged.</p>
         <div class="manual-callout tip"><strong>Which manual should you open?</strong>On your phone, the web manual — text fits your screen and search works. The PDF is for the printer: fixed pages, made for paper.</div>
       </div>
     </details>
@@ -7185,8 +7187,62 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   </ul>
   </div>
 </details>
+
+    <!-- 18 -->
+    <details class="manual-sec" id="manual-inventory-backstock" data-title="Inventory and backstock">
+      <summary><span class="manual-sec-num">18</span><span class="manual-sec-title"><strong>Inventory and backstock</strong><small>Scan cases into the back, and see what&rsquo;s there</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <div class="manual-sec-body">
+        <p><strong>Inventory mode</strong> is how backstock gets counted in the <strong>Android app</strong>: on shipment day you scan the cases going onto the cart for the back, and the count is kept for the store. When cases are pulled out to the floor, you scan them back out the same way. Backstock belongs to <strong>one store — Store 358</strong> — and the levels started from that store&rsquo;s count sheets of <strong>Nov 28, 2026</strong>. (Inventory mode added in Version 2026.11.04.47.)</p>
+        <h3>Getting into Inventory mode</h3>
+        <ol>
+          <li>Open the scanner (§4). In the Android app its screen has three buttons: <span class="manual-ui">Cancel</span>, <span class="manual-ui">Flashlight</span> and <span class="manual-ui">Inventory</span>.</li>
+          <li>Tap <span class="manual-ui">Inventory</span>. The scanner itself does not change — same framed box, same focus, same tip — you are just telling it that the scans now count stock instead of looking products up.</li>
+          <li>Tap <span class="manual-ui">Exit</span> to go back to ordinary scanning.</li>
+        </ol>
+        <h3>Adding and removing</h3>
+        <ul>
+          <li>Two mode buttons sit at the top: <span class="manual-ui">Add</span> and <span class="manual-ui">Remove</span>. Use <strong>Add</strong> for cases going into the back, <strong>Remove</strong> for cases coming out to the floor. Pick the mode first, then scan.</li>
+          <li>Scan <strong>each box once</strong>. Both barcodes work: the <strong>bottle barcode</strong> and the <strong>shipping-case barcode</strong> printed on the case — a case barcode counts as one case, same as scanning a bottle from that case. (Case barcodes recognised from Version 2026.11.04.48.)</li>
+          <li>Every scan <strong>tallies up on screen</strong> under the product&rsquo;s name, so you can watch the count build as you work down the cart.</li>
+          <li><strong>The same product can be scanned again</strong> for the next box of it — but not by holding one box in front of the camera. A product only counts again once its barcode has <strong>left the frame and come back</strong>, and at least <strong>about a second and a half</strong> has passed. Moving from box to box counts each one; sitting on one box never rapid-fires it. (From Version 2026.11.04.54.)</li>
+          <li>A barcode that <strong>isn&rsquo;t on file</strong> can&rsquo;t be tallied — the screen says so. Link it first the ordinary way (§4), then scan it again.</li>
+        </ul>
+        <h3>Reviewing and saving</h3>
+        <p>Nothing is saved while you scan. When you&rsquo;re done, tap <span class="manual-ui">Save</span> — it <strong>always opens a review dialog</strong> first (from Version 2026.11.04.53; if nothing tallied, the dialog says so plainly instead of looking like nothing happened). The dialog lists <strong>every product you scanned, with its count</strong>:</p>
+        <ul>
+          <li>Each line has <strong>big − and + buttons</strong> with the <strong>count bold between them</strong> — fix a mis-scan or a wrong count right there.</li>
+          <li>The <strong>✕</strong> on a line <strong>deletes that line</strong> entirely — use it for a box you scanned by mistake.</li>
+          <li>Tap <span class="manual-ui">Save</span> <strong>in the dialog</strong> to apply the tally to the backstock levels. That is the moment the levels change — not before.</li>
+          <li><span class="manual-ui">Back</span> throws the <strong>whole tally away</strong>, untouched.</li>
+        </ul>
+        <h3>Backstock in the product notes</h3>
+        <p>Open a product&rsquo;s notes and, when that product has stock in the back, a bold line sits <strong>directly above the Comments button</strong> at the very bottom of the notes:</p>
+        <p><strong><span style="color:#4c1d95">Backstock:</span> 8 cases</strong></p>
+        <ul>
+          <li>The word <strong>Backstock</strong> is in <strong>purple</strong>; the number and &ldquo;cases&rdquo; are in the regular colour. (Purple wording from Version 2026.11.04.54; the bold line above Comments from Version 2026.11.04.52.)</li>
+          <li>It only ever says <strong>cases</strong> — never &ldquo;bottles&rdquo; — whatever the product&rsquo;s size.</li>
+          <li>It shows <strong>only for Store 358</strong>, and <strong>only while the level is above zero</strong>. At zero there is <strong>no line at all</strong> — the notes simply don&rsquo;t mention backstock.</li>
+        </ul>
+        <div class="manual-callout tip"><strong>Levels are shared for Store 358</strong>The counts start from Store 358&rsquo;s Nov 28, 2026 count sheets and are shared — an edit on one phone shows for everyone (from Version 2026.11.04.58; see below).</div>
+        <h3>Fixing a level without scanning</h3>
+        <p>A product&rsquo;s <strong>three-dots menu</strong> has a <strong>Backstock</strong> row at the bottom — purple label, big − and + buttons, the current level in bold between them (from Version 2026.11.04.55; the row&rsquo;s product lookup was fixed in Version 2026.11.04.57). The row is <strong>always there</strong> at Store 358, whether the product has stock in the back or not, and a tap changes the level <strong>at once</strong> — no scanning, no Save step. Use it to fix a mistake, or to take stock off that was pulled without scanning. The menu may show 0: the &ldquo;no line at zero&rdquo; rule is about the product notes, not this editor.</p>
+        <h3>Adding and removing in one session</h3>
+        <p>You can flip between <span class="manual-ui">Add</span> and <span class="manual-ui">Remove</span> in the middle of one Inventory session (from Version 2026.11.04.56). A Remove scan of a product first <strong>cancels what you added for it in that same session</strong>; only once the session&rsquo;s adds are gone does it start deducting the stored backstock level. The review dialog shows the net result before you save.</p>
+        <h3>Shared levels</h3>
+        <p>Backstock levels are <strong>shared for Store 358</strong> — as soon as you edit a level, it changes for everyone else too (from Version 2026.11.04.58), once the one-time <strong>store_backstock</strong> table has been created in Supabase; until then, levels stay on the phone where they were made.</p>
+        <h3>Backstock list (Documents)</h3>
+        <p>In <span class="manual-ui">Documents</span>, the <span class="manual-ui">Backstock list</span> and <span class="manual-ui">Order recommendations</span> buttons sit under a purple <strong>Inventory and Ordering</strong> group heading &mdash; the same style as the <strong>Manual</strong> heading &mdash; just above the Manual section. The heading was added in Version 2026.11.04.62 and given its final wording and position in Version 2026.11.04.63. The <span class="manual-ui">Backstock list</span> button opens the current store&rsquo;s backstock (from Version 2026.11.04.59): every product with stock in the back, with its level in cases, <strong>grouped the same way as the count sheet</strong> — Core, Large Format, 4L, Premium, Sandbanks / Vintage Ink, Occasion, Refreshments. Products at zero are not listed. A store with <strong>no backstock at all</strong> sees the button <strong>greyed out</strong> — it can&rsquo;t be tapped. Each product sits in its <strong>own box</strong>, with the count in a fixed column on the right that never wraps (layout tidied in Version 2026.11.04.60).</p>
+        <h3>Order recommendations</h3>
+        <p>Also in <span class="manual-ui">Documents</span>, below the impacts (from Version 2026.11.04.59): <span class="manual-ui">Order recommendations</span> &mdash; and from Version 2026.11.04.65 the list is the store&rsquo;s <strong>whole 407 order sheet</strong>: <strong>every product on the form gets a row</strong>, in sheet order, grouped in the sheet&rsquo;s sections &mdash; not just the products that happen to have stock counted. Beside each product name sit four titled columns: <strong>Sold</strong>, <strong>Backstock</strong>, <strong>Order</strong> and <strong>Weeks</strong>, and a <strong>legend at the top of the page</strong> spells out what they mean &mdash; <strong>Sold</strong> = units sold last week (the most recent complete <strong>Monday&ndash;Sunday</strong> week of sales), <strong>Backstock</strong> = cases in the back, <strong>Order</strong> = cases to order to get through to the next order: last week&rsquo;s sales converted to cases, minus what&rsquo;s already in the back, never below zero, and <strong>Weeks</strong> = the <strong>whole weeks the backstock covers</strong> at last week&rsquo;s selling rate, always rounded <strong>down</strong> &mdash; a part-week doesn&rsquo;t count, because if you don&rsquo;t have a whole week you have to order; a product that didn&rsquo;t sell last week shows a dash instead of a Weeks number. Above the list sit two controls: an <strong>&ldquo;Only show items to order&rdquo;</strong> toggle, which hides every row whose Order is 0 (and any section it leaves empty), and a <strong>sort</strong> choice &mdash; <strong>Sheet order</strong> (the form&rsquo;s own order, the default) or <strong>Most sold first</strong> (one flat list, biggest sellers at the top). The sales week used is named at the top of the page. From Version 2026.11.04.61 the <strong>Sold</strong> figures are the store&rsquo;s real totals for that named week &mdash; the whole Monday&ndash;Sunday week from the sales report, all seven days together (Store 358&rsquo;s first real week: <strong>Mon Nov 16 &ndash; Sun Nov 22, 2026</strong>). Both Documents lists use the <strong>short names from the order sheet</strong> &mdash; JT PS, JT RSV, SMC, INN, VI and the like &mdash; instead of the full product names.</p>
+        <ul>
+          <li>Each store controls it in <span class="manual-ui">Settings &rarr; Store settings</span>: an <strong>order day</strong> picker (the day of the week that store orders — Store 358 orders on <strong>Wednesday</strong>) and the <strong>&ldquo;Turn on order recommendations&rdquo;</strong> toggle. Both are saved per store.</li>
+          <li>The weekly sales pull runs <strong>the day before the store&rsquo;s order day</strong>, so the recommendation is ready when the store orders, built on the most recent complete Monday&ndash;Sunday week the sales data covers (boutique sales data lands a few days late, so that week ends a few days back).</li>
+          <li>With the toggle <strong>off</strong> for a store, the page simply says order recommendations are off for that store and where to turn them on.</li>
+        </ul>
+      </div>
+    </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.46</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.65</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
