@@ -5507,8 +5507,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <span class="theme-label" id="rotationLabel">Rotation</span>
         <span class="theme-current" id="rotationCurrent">Blocked &mdash; portrait only</span>
       </div>
-      <label class="guess-opt" style="display:block"><input type="checkbox" id="rotationBlockToggle" checked /> Block rotation</label>
-      <p class="theme-note">On by default in the app: Grapevine stays in portrait, and turning your phone won&rsquo;t flip it sideways. Turn it off if you want the app to rotate with your phone. Saved on this device only.</p>
+      <label class="guess-opt" style="display:block"><input type="checkbox" id="rotationBlockToggle" checked /> Lock rotation</label>
+      <p class="theme-note">On by default. Saved on this device only.</p>
     </div>
     <div class="theme-setting store-type-setting" id="storeSettingsSection" style="margin-top:14px">
       <button type="button" class="collapsible-toggle" id="storeSettingsHead" aria-expanded="false" aria-controls="storeSettingsBody">
@@ -5574,7 +5574,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.78</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.79</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5587,7 +5587,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.78</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.79</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6710,7 +6710,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.78</span>
+      <span class="manual-pill accent">Version 2026.11.04.79</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7024,9 +7024,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         </ul>
           <h3>Rotation</h3>
           <ul>
-            <li>In the <strong>Grapevine app</strong>, <strong>Block rotation</strong> (in <span class="manual-ui">Settings</span>) is <strong>on by default</strong>: the app stays in portrait, and turning your phone will not flip it sideways.</li>
-            <li>Turn <strong>Block rotation</strong> off if you want the app to rotate with your phone instead. It takes effect right away, is saved on this device only, and is yours to set &mdash; every user chooses for themselves.</li>
-            <li>The setting appears only in the app; a web browser cannot lock a phone&rsquo;s rotation, so it is not shown there.</li>
+            <li><strong>Lock rotation</strong> (in <span class="manual-ui">Settings</span>, app only) is <strong>on by default</strong>: the app stays in portrait and turning your phone will not flip it sideways.</li>
+            <li>Turn it off to let the app rotate with your phone. It takes effect right away and is saved on this device only.</li>
           </ul>
         <h3>Also in Settings</h3>
         <ul>
@@ -7258,7 +7257,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.78</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.79</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
