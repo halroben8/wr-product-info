@@ -219,6 +219,65 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .scanner-manual button{flex:none;min-height:48px;background:var(--badge-bg);color:#fff;
     border:1.5px solid var(--badge-bg);border-radius:10px;padding:10px 18px;
     font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  /* Web Inventory (.99): the website scanner's Inventory mode */
+  .scanner-invbar{padding:12px 18px 0;text-align:center}
+  .scanner-invbar[hidden]{display:none}
+  .scanner-invbar button{min-width:48px;min-height:44px;padding:8px 22px;border-radius:999px;
+    background:rgba(20,10,40,.78);color:#fff;border:1.5px solid rgba(255,255,255,.65);
+    font:inherit;font-size:15px;font-weight:700;cursor:pointer}
+  .inv-panel{padding:12px 18px 4px;color:#fff}
+  .inv-panel[hidden]{display:none}
+  .inv-modes{display:flex;align-items:center;justify-content:space-between;gap:10px}
+  .inv-seg{display:flex;border:1.5px solid rgba(255,255,255,.65);border-radius:999px;overflow:hidden}
+  .inv-seg button{min-height:40px;padding:6px 18px;background:transparent;color:#fff;border:0;
+    font:inherit;font-size:14.5px;font-weight:700;cursor:pointer}
+  .inv-seg button[aria-pressed="true"]{background:#5b21b6}
+  .inv-auto{display:flex;align-items:center;gap:8px;font-size:13.5px;color:#e9d5ff}
+  .inv-sw{flex:none;width:40px;height:22px;border-radius:999px;border:1.5px solid #c3b3ec;
+    background:#e9e4f8;padding:0;margin:0;position:relative;cursor:pointer;box-sizing:border-box}
+  .inv-sw-knob{position:absolute;top:50%;left:2px;transform:translateY(-50%);width:15px;height:15px;
+    border-radius:50%;background:#fff;border:1px solid #c9c0e4;box-shadow:0 1px 2px rgba(60,30,120,.25);transition:left .15s ease}
+  .inv-sw[aria-checked="true"]{background:#5b21b6;border-color:#5b21b6}
+  .inv-sw[aria-checked="true"] .inv-sw-knob{left:20px;border-color:#5b21b6}
+  .inv-tally{max-height:24vh;overflow:auto;margin-top:10px;font-size:15px;line-height:1.35}
+  .inv-tally p{margin:0 0 2px}
+  .inv-tally-head{font-weight:800;color:#c4b5fd;padding-top:6px}
+  .inv-tally-total{font-weight:700;padding-top:6px}
+  .inv-tally-empty{color:#c4b5fd}
+  .inv-actions{display:flex;align-items:center;gap:10px;margin-top:12px}
+  .inv-actions #invSaveBtn{flex:1;min-height:48px;border-radius:999px;background:#5b21b6;color:#fff;
+    border:1.5px solid #5b21b6;font:inherit;font-size:15.5px;font-weight:700;cursor:pointer}
+  #invShutter{flex:none;width:68px;height:68px;border-radius:50%;background:#fff;border:0;
+    display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+  #invShutter .inv-sh-dot{width:52px;height:52px;border-radius:50%;background:#7c3aed;display:block}
+  #invShutter.armed{background:#7c3aed}
+  #invShutter.armed .inv-sh-dot{background:#fff}
+  #invShutter.off{opacity:.35}
+  .inv-save-overlay{position:fixed;inset:0;z-index:1300;background:rgba(15,5,30,.6);
+    display:flex;align-items:center;justify-content:center;padding:4vh 4vw}
+  .inv-save-overlay[hidden]{display:none}
+  .inv-save-card{background:#fff;color:#241243;border-radius:26px;width:100%;max-width:560px;
+    max-height:85vh;display:flex;flex-direction:column;padding:18px 20px 16px;box-sizing:border-box}
+  .inv-save-card h2{margin:0;font-size:18px;color:#1f1235}
+  .inv-save-msg{margin:5px 0 0;font-size:13.5px;line-height:1.2;color:#6b6280}
+  .inv-save-list{overflow:auto;margin-top:12px;padding:1px}
+  .inv-save-group{margin:12px 0 6px;padding-left:2px;font-size:12.5px;font-weight:700;
+    letter-spacing:.08em;color:#7c6aae}
+  .inv-save-card-row{background:#f7f5fc;border-radius:14px;padding:10px 6px 10px 12px;margin:0 0 8px}
+  .inv-save-top{display:flex;align-items:flex-start;gap:8px}
+  .inv-save-name{flex:1;font-size:15px;line-height:1.15;color:#241243}
+  .inv-save-del{flex:none;width:30px;height:30px;border-radius:50%;background:#fbeaea;color:#b91c1c;
+    border:0;font-size:14px;cursor:pointer;padding:0}
+  .inv-save-ctrls{display:flex;align-items:center;padding-top:8px}
+  .inv-save-step{width:38px;height:38px;border-radius:50%;background:#efe9fd;color:#5b21b6;
+    border:0;font-size:17px;font-weight:700;cursor:pointer;padding:0}
+  .inv-save-count{min-width:44px;text-align:center;font-size:16px;font-weight:700;color:#241243}
+  .inv-save-unit{font-size:13px;color:#6b6280;padding-left:10px}
+  .inv-save-empty{font-size:14px;color:#6b6280;padding:6px 2px}
+  .inv-save-btns{display:flex;gap:10px;padding-top:12px;border-top:1px solid #e7e2f2;margin-top:4px}
+  .inv-save-btns button{min-height:48px;border-radius:999px;font:inherit;font-size:15.5px;cursor:pointer;padding:0 18px}
+  #invSaveBack{background:#fff;color:#5b21b6;border:1.5px solid #c9bff0}
+  #invSaveGo{flex:1;background:#5b21b6;color:#fff;border:1.5px solid #5b21b6;font-weight:700}
   /* A product found by scanning is outlined in pink when the list
      jumps to it, so it is obvious which card the scan landed on */
   tr.prow.scan-found{outline:3px solid #ec4899;outline-offset:2px}
@@ -5570,7 +5629,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.101</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.102</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5583,7 +5642,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.101</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.102</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6706,7 +6765,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.101</span>
+      <span class="manual-pill accent">Version 2026.11.04.102</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6840,7 +6899,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <h3>Camera can&rsquo;t read it?</h3>
         <p>Use the <strong>typed-barcode fallback</strong> on the scanner screen — type the digits under the barcode and look it up that way. If the scanner can&rsquo;t read any digits at all, it tells you so and points you to the typed option rather than failing silently.</p>
         <div class="manual-callout warn"><strong>If a link won&rsquo;t save</strong>The app says clearly when a barcode link can&rsquo;t be saved. Note the barcode number and the product it belongs to, and let Michael know — don&rsquo;t keep re-scanning and hoping.</div>
-        <p><strong>Counting stock instead?</strong> In the app, the same scanner screen has an <span class="manual-ui">Inventory</span> button beside <span class="manual-ui">Cancel</span> and <span class="manual-ui">Flashlight</span> — that is for counting cases into and out of the back. See §18.</p>
+        <p><strong>Counting stock instead?</strong> In the app and on the website, the same scanner screen has an <span class="manual-ui">Inventory</span> button beside <span class="manual-ui">Cancel</span> and <span class="manual-ui">Flashlight</span> — that is for counting cases into and out of the back. See §18.</p>
       </div>
     </details>
 
@@ -7201,7 +7260,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <details class="manual-sec" id="manual-inventory-backstock" data-title="Inventory and backstock">
       <summary><span class="manual-sec-num">18</span><span class="manual-sec-title"><strong>Inventory and backstock</strong><small>Scan cases into the back, and see what&rsquo;s there</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
-        <p><strong>Inventory mode</strong> is how backstock gets counted in the <strong>app</strong>: on shipment day you scan the cases going onto the cart for the back, and the count is kept for the store. When cases are pulled out to the floor, you scan them back out the same way. Backstock belongs to <strong>one store — Store 358</strong> — and the levels started from that store&rsquo;s count sheets of <strong>Nov 28, 2026</strong>. (Inventory mode added in Version 2026.11.04.47.)</p>
+        <p><strong>Inventory mode</strong> is how backstock gets counted in the <strong>app and on the website</strong>: on shipment day you scan the cases going onto the cart for the back, and the count is kept for the store. When cases are pulled out to the floor, you scan them back out the same way. Backstock belongs to <strong>one store — Store 358</strong> — and the levels started from that store&rsquo;s count sheets of <strong>Nov 28, 2026</strong>. (Inventory mode added in Version 2026.11.04.47.)</p>
         <h3>Getting into Inventory mode</h3>
         <ol>
           <li>Open the scanner (§4). In the app its screen has three buttons: <span class="manual-ui">Cancel</span>, <span class="manual-ui">Flashlight</span> and <span class="manual-ui">Inventory</span>.</li>
@@ -7245,7 +7304,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <h3>Shared levels</h3>
         <p>Backstock levels are <strong>shared for Store 358</strong> — as soon as you edit a level, it changes for everyone else too (from Version 2026.11.04.58), once the one-time <strong>store_backstock</strong> table has been created in Supabase; until then, levels stay on the phone where they were made. From Version 2026.11.04.95, backstock is kept strictly <strong>per store</strong> in <strong>Order recommendations</strong> too: the grid uses only the selected store&rsquo;s own levels, and a store with no levels of its own shows <strong>Backstock 0</strong> &mdash; its Order and Weeks figures are worked out with no backstock &mdash; so one store&rsquo;s levels never appear in another store&rsquo;s recommendations. (Before .95 the recommendations read Store 358&rsquo;s levels for every store.)</p>
         <h3>Now in the web version too</h3>
-        <p>From Version 2026.11.04.75 the <strong>Backstock list</strong>, <strong>Order recommendations</strong>, the product-notes backstock line, the three-dots <strong>Backstock</strong> stepper and the Settings &rarr; Store settings order controls (order day picker and the &ldquo;Turn on order recommendations&rdquo; toggle) are built into the web page itself &mdash; they no longer live only in the app. Open Grapevine in a browser (including on an iPhone) and Documents shows the same <strong>Inventory and Ordering</strong> group, with the same lists, the same sale highlighting and the same two-week order rule. In a browser the backstock levels are kept in that browser&rsquo;s own storage, starting from the same Nov 28, 2026 Store 358 count; in the app the levels keep working exactly as before. Counting cases by scanning (Inventory mode, above) stays an app feature, because it uses the app&rsquo;s scanner screen.</p>
+        <p>From Version 2026.11.04.75 the <strong>Backstock list</strong>, <strong>Order recommendations</strong>, the product-notes backstock line, the three-dots <strong>Backstock</strong> stepper and the Settings &rarr; Store settings order controls (order day picker and the &ldquo;Turn on order recommendations&rdquo; toggle) are built into the web page itself &mdash; they no longer live only in the app. Open Grapevine in a browser (including on an iPhone) and Documents shows the same <strong>Inventory and Ordering</strong> group, with the same lists, the same sale highlighting and the same two-week order rule. In a browser the backstock levels are kept in that browser&rsquo;s own storage, starting from the same Nov 28, 2026 Store 358 count; in the app the levels keep working exactly as before. Counting cases by scanning (Inventory mode, above) uses the scanner screen: in the app that is the phone&rsquo;s own scanner, and from Version 2026.11.04.102 the website&rsquo;s scanner has the same Inventory mode &mdash; the same Inventory button, Add/Remove modes, shutter and Auto scan, and Save review &mdash; so cases can be counted on the website too, and the counts are shared the same way.</p>
         <h3>Backstock list (Documents)</h3>
         <p>In <span class="manual-ui">Documents</span>, the <span class="manual-ui">Backstock list</span> and <span class="manual-ui">Order recommendations</span> buttons sit under a purple <strong>Inventory and Ordering</strong> group heading &mdash; the same style as the <strong>Manual</strong> heading &mdash; just above the Manual section. The heading was added in Version 2026.11.04.62 and given its final wording and position in Version 2026.11.04.63. The <span class="manual-ui">Backstock list</span> button opens the current store&rsquo;s backstock (from Version 2026.11.04.59): every product with stock in the back, with its level in cases, <strong>grouped the same way as the count sheet</strong> — Core, Large Format, 4L, Premium, Sandbanks / Vintage Ink, Occasion, Refreshments. Products at zero are not listed. A store with <strong>no backstock at all</strong> sees the button <strong>greyed out</strong> — it can&rsquo;t be tapped. Each product sits in its <strong>own box</strong>, with the count in a fixed column on the right that never wraps (layout tidied in Version 2026.11.04.60). From Version 2026.11.04.71 a <strong>search field</strong> sits at the top of the list, and it matches the way you would actually type: any part of a product&rsquo;s <strong>name, brand, varietal or size</strong> (or its product ID) &mdash; partial words work, so <em>PI</em> finds the Pinots, <em>750</em> or <em>1.5</em> finds that size, <em>JT</em> and <em>Jackson-Triggs</em> both work, and <em>Pinot Gris</em> finds the Pinot Grigios. The list filters as you type, keeping the count-sheet groups &mdash; a group with nothing matching drops away, and clearing the field brings the whole list back.</p>
         <h3>Order recommendations</h3>
@@ -7259,7 +7318,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.101</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.102</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7525,12 +7584,41 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <button type="button" id="scannerZoomIn" aria-label="Zoom in">+</button>
     </div>
   </div>
+  <div class="scanner-invbar" id="scannerInvBar" hidden>
+    <button type="button" id="scannerInventoryBtn">Inventory</button>
+  </div>
+  <div class="inv-panel" id="invPanel" hidden>
+    <div class="inv-modes">
+      <div class="inv-seg" role="group" aria-label="Counting mode">
+        <button type="button" id="invAddBtn" aria-pressed="true">Add</button>
+        <button type="button" id="invRemoveBtn" aria-pressed="false">Remove</button>
+      </div>
+      <span class="inv-auto"><span class="inv-auto-lab">Auto scan</span><button type="button" class="inv-sw" id="invAutoSw" role="switch" aria-checked="false" aria-label="Auto scan"><span class="inv-sw-knob"></span></button></span>
+    </div>
+    <div class="inv-tally" id="invTally" aria-live="polite"></div>
+    <div class="inv-actions">
+      <button type="button" id="invSaveBtn">Save</button>
+      <button type="button" id="invShutter" aria-label="Tally one case"><span class="inv-sh-dot"></span></button>
+    </div>
+  </div>
   <p class="scanner-status" id="scannerStatus" role="status"></p>
   <div class="scanner-manual">
     <label for="scannerManual">No camera? Type the barcode</label>
     <div class="scanner-manual-row">
       <input id="scannerManual" type="text" inputmode="numeric" autocomplete="off" placeholder="Barcode number" />
       <button type="button" id="scannerManualGo">Look up</button>
+    </div>
+  </div>
+</div>
+
+<div class="inv-save-overlay" id="invSaveOverlay" hidden>
+  <div class="inv-save-card" role="dialog" aria-modal="true" aria-labelledby="invSaveTitle">
+    <h2 id="invSaveTitle">Save this tally?</h2>
+    <p class="inv-save-msg" id="invSaveMsg"></p>
+    <div class="inv-save-list" id="invSaveList"></div>
+    <div class="inv-save-btns">
+      <button type="button" id="invSaveBack">Back</button>
+      <button type="button" id="invSaveGo">Save</button>
     </div>
   </div>
 </div>
@@ -16021,6 +16109,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function handleScannedCode(raw){
     var code = normalizeBarcode(raw);
     if(!code || scanHandled) return;
+    if(invMode){ invTallyScanned(code); return; }
     scanHandled = true;
     if(scanForEditor){
       /* Opened from the product editor's Barcode section: the
@@ -16092,9 +16181,318 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
        before calling here, so clearing it here is safe. When
        the editor is still open underneath (the return-to-editor
        case), the body scroll lock below correctly stays on. */
+    if(invMode) invExit();
     scanForEditor = false;
     if(editorOverlay.hidden && storeOverlay.hidden && settingsOverlay.hidden && scanLinkOverlay.hidden) document.body.style.overflow = '';
   }
+  /* === Web Inventory (.99): Inventory mode for the website
+     scanner, mirroring the app's native Inventory (.47/.84/.85/
+     .86): an Inventory pill beside the scanner's other tools;
+     Add/Remove modes; a shutter button (one press arms one tally)
+     with an Auto scan alternative (default off, reset every time
+     Inventory opens) carrying the settled anti-rapid-fire guard —
+     the same code cannot tally again until it has left the frame
+     AND about 1.5 seconds have passed; and the Save review dialog
+     with steppers. Saving applies the tally through the same
+     GrapevineNative backstock calls the three-dots stepper uses
+     (in a browser that is the localStorage shim) and pushes each
+     changed level to the shared store_backstock table, exactly as
+     the app's store does, so web and app counts stay shared. === */
+  var invMode = false, invAdd = true, invAuto = false, invArmed = false, invArmTimer = null;
+  var invTally = {}, invTallyRem = {}, invNames = {};
+  var invLastCode = '', invLastAt = 0, invAbsent = false;
+  var invStore = '358';
+  var invWork = null, invWorkRem = null;
+  function invEl(id){ return document.getElementById(id); }
+  function invEsc(s){ return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;'); }
+  function invStoreNow(){
+    try{ if(typeof activeStore !== 'undefined' && activeStore) return String(activeStore); }catch(e){}
+    return localStorage.getItem('wr-current-store') || '358';
+  }
+  function invLoadCounts(){
+    try{ return JSON.parse(window.GrapevineNative.getBackstockJson() || '{}'); }catch(e){ return {}; }
+  }
+  function invPushShared(pid, qty){
+    try{
+      if(qty > 0){
+        sb('store_backstock', { method: 'POST', headers: { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' },
+          body: JSON.stringify({ store_number: invStore, product_id: pid, qty: qty }) }).catch(function(){});
+      }else{
+        sb('store_backstock?store_number=eq.' + encodeURIComponent(invStore) + '&product_id=eq.' + encodeURIComponent(pid),
+          { method: 'DELETE', headers: { Prefer: 'return=minimal' } }).catch(function(){});
+      }
+    }catch(e){}
+  }
+  function invSyncShared(){
+    /* The app's .58 merge, mirrored: shared levels are the base;
+       local products the shared table does not have are kept and
+       pushed up. Any failure leaves local levels untouched. */
+    invStore = invStoreNow();
+    var snap = invLoadCounts();
+    try{
+      sb('store_backstock?store_number=eq.' + encodeURIComponent(invStore) + '&select=product_id,qty').then(function(rows){
+        if(!Array.isArray(rows)) return;
+        var local = invLoadCounts();
+        if(!rows.length){
+          Object.keys(local).forEach(function(pid){ invPushShared(pid, local[pid]); });
+          return;
+        }
+        var shared = {};
+        rows.forEach(function(r){ if(r && r.product_id && r.qty > 0) shared[r.product_id] = r.qty; });
+        /* Deltas are figured against the levels as they stood when
+           Inventory opened (snap), then applied to the current
+           levels — so a pull that lands late can never pull a
+           level saved in the meantime back to the old figure. */
+        Object.keys(shared).forEach(function(pid){
+          var d = shared[pid] - (snap[pid] || 0);
+          if(d !== 0 && window.GrapevineNative && window.GrapevineNative.addBackstockDelta) window.GrapevineNative.addBackstockDelta(pid, d);
+        });
+        Object.keys(local).forEach(function(pid){ if(!(pid in shared)) invPushShared(pid, local[pid]); });
+        if(window.__grapevineBackstockScan) window.__grapevineBackstockScan();
+      }).catch(function(){});
+    }catch(e){}
+  }
+  function invDelta(pid, delta){
+    try{ window.GrapevineNative.addBackstockDelta(pid, delta); }catch(e){}
+    var c = invLoadCounts();
+    invPushShared(pid, c[pid] || 0);
+    if(window.__grapevineBackstockScan) window.__grapevineBackstockScan();
+    if(window.__grapevineDocsSync) window.__grapevineDocsSync();
+  }
+  function invUi(){
+    var bar = invEl('scannerInvBar'), panel = invEl('invPanel');
+    if(bar) bar.hidden = invMode || !!scanForEditor;
+    if(panel) panel.hidden = !invMode;
+    var man = document.querySelector('.scanner-manual');
+    if(man) man.style.display = invMode ? 'none' : '';
+    var t = invEl('scannerTitle');
+    if(t) t.textContent = invMode ? 'Inventory' : 'Scan barcode';
+    var add = invEl('invAddBtn'), rem = invEl('invRemoveBtn');
+    if(add) add.setAttribute('aria-pressed', invAdd ? 'true' : 'false');
+    if(rem) rem.setAttribute('aria-pressed', invAdd ? 'false' : 'true');
+    var sw = invEl('invAutoSw');
+    if(sw) sw.setAttribute('aria-checked', invAuto ? 'true' : 'false');
+    var sh = invEl('invShutter');
+    if(sh){
+      sh.classList.toggle('armed', invArmed);
+      sh.classList.toggle('off', invAuto);
+      sh.disabled = invAuto;
+    }
+    invRenderTally();
+  }
+  function invEnter(){
+    if(scanForEditor) return;
+    invMode = true; invAdd = true; invAuto = false; invArmed = false;
+    invTally = {}; invTallyRem = {}; invNames = {};
+    invLastCode = ''; invLastAt = 0; invAbsent = false;
+    if(invArmTimer){ clearTimeout(invArmTimer); invArmTimer = null; }
+    invSyncShared();
+    invUi();
+    setScanStatus('Add mode: point at a box and press the shutter button to tally it \u2014 or turn on Auto scan. Tap Save when you\u2019re done.');
+  }
+  function invExit(){
+    invMode = false; invArmed = false;
+    if(invArmTimer){ clearTimeout(invArmTimer); invArmTimer = null; }
+    invUi();
+    setScanStatus('');
+  }
+  function invNoteAbsent(){ if(invMode) invAbsent = true; }
+  function invTallyScanned(code){
+    if(!invAuto){
+      /* Manual trigger (.84): a decode tallies only when the
+         shutter armed this capture — one press, one tally. */
+      if(!invArmed) return;
+      invArmed = false;
+      if(invArmTimer){ clearTimeout(invArmTimer); invArmTimer = null; }
+      invUi();
+      invTallyOne(code);
+      return;
+    }
+    var now = Date.now();
+    if(code === invLastCode && (!invAbsent || now - invLastAt < 1500)) return;
+    invLastCode = code; invLastAt = now; invAbsent = false;
+    invTallyOne(code);
+  }
+  function invTallyOne(code){
+    var row = findRowByBarcode(code);
+    var pid = '';
+    if(row){
+      try{ pid = (typeof rowPid !== 'undefined' && rowPid) ? (rowPid[row.getAttribute('data-idx')] || '') : ''; }catch(e){}
+      if(!pid) pid = row.getAttribute('data-pid') || '';
+    }
+    if(!row || !pid){
+      setScanStatus('Barcode ' + code + ' isn\u2019t on file, so it can\u2019t be tallied.');
+      return;
+    }
+    var name = scanSearchText(row);
+    invNames[pid] = name;
+    var act = invAdd ? invTally : invTallyRem;
+    act[pid] = (act[pid] || 0) + 1;
+    if(navigator.vibrate){ try{ navigator.vibrate(90); }catch(e){} }
+    setScanStatus((invAdd ? 'Added: ' : 'Removing: ') + name + ' \u00d7' + act[pid]);
+    invRenderTally();
+  }
+  function invRenderTally(){
+    var box = invEl('invTally');
+    if(!box) return;
+    var html = '', ta = 0, tr = 0;
+    function lines(map, head){
+      var keys = Object.keys(map);
+      if(!keys.length) return;
+      html += '<p class="inv-tally-head">' + head + '</p>';
+      keys.forEach(function(pid){
+        html += '<p class="inv-tally-line">' + invEsc(invNames[pid] || pid) + '  \u00d7' + map[pid] + '</p>';
+      });
+    }
+    lines(invTally, 'To add:');
+    lines(invTallyRem, 'To remove:');
+    Object.keys(invTally).forEach(function(k){ ta += invTally[k]; });
+    Object.keys(invTallyRem).forEach(function(k){ tr += invTallyRem[k]; });
+    if(!ta && !tr){
+      box.innerHTML = '<p class="inv-tally-empty">Scan boxes and they\u2019ll tally up here.</p>';
+      return;
+    }
+    var parts = [];
+    if(ta) parts.push(ta + ' to add');
+    if(tr) parts.push(tr + ' to remove');
+    box.innerHTML = html + '<p class="inv-tally-total">' + parts.join(', ') + '</p>';
+  }
+  function invShowSave(){
+    var ov = invEl('invSaveOverlay');
+    if(!ov) return;
+    invWork = {}; Object.keys(invTally).forEach(function(k){ invWork[k] = invTally[k]; });
+    invWorkRem = {}; Object.keys(invTallyRem).forEach(function(k){ invWorkRem[k] = invTallyRem[k]; });
+    invRenderSave();
+    ov.hidden = false;
+  }
+  function invHideSave(){
+    var ov = invEl('invSaveOverlay');
+    if(ov) ov.hidden = true;
+  }
+  function invSaveRow(list, map, pid){
+    var card = document.createElement('div');
+    card.className = 'inv-save-card-row';
+    var top = document.createElement('div');
+    top.className = 'inv-save-top';
+    var lab = document.createElement('span');
+    lab.className = 'inv-save-name';
+    lab.textContent = invNames[pid] || pid;
+    var del = document.createElement('button');
+    del.type = 'button';
+    del.className = 'inv-save-del';
+    del.textContent = '\u2715';
+    del.setAttribute('aria-label', 'Remove this line');
+    del.addEventListener('click', function(){ delete map[pid]; invRenderSave(); });
+    top.appendChild(lab); top.appendChild(del);
+    card.appendChild(top);
+    var ctrls = document.createElement('div');
+    ctrls.className = 'inv-save-ctrls';
+    var minus = document.createElement('button');
+    minus.type = 'button';
+    minus.className = 'inv-save-step';
+    minus.textContent = '\u2212';
+    minus.setAttribute('aria-label', 'One fewer case');
+    minus.addEventListener('click', function(){
+      var v = map[pid] - 1;
+      if(v <= 0) delete map[pid]; else map[pid] = v;
+      invRenderSave();
+    });
+    var cnt = document.createElement('span');
+    cnt.className = 'inv-save-count';
+    cnt.textContent = map[pid];
+    var plus = document.createElement('button');
+    plus.type = 'button';
+    plus.className = 'inv-save-step';
+    plus.textContent = '+';
+    plus.setAttribute('aria-label', 'One more case');
+    plus.addEventListener('click', function(){ map[pid] = map[pid] + 1; invRenderSave(); });
+    var unit = document.createElement('span');
+    unit.className = 'inv-save-unit';
+    unit.textContent = map[pid] === 1 ? 'case' : 'cases';
+    ctrls.appendChild(minus); ctrls.appendChild(cnt); ctrls.appendChild(plus); ctrls.appendChild(unit);
+    card.appendChild(ctrls);
+    list.appendChild(card);
+  }
+  function invRenderSave(){
+    var list = invEl('invSaveList'), msg = invEl('invSaveMsg'), go = invEl('invSaveGo');
+    if(!list) return;
+    list.innerHTML = '';
+    var tallyEmpty = !Object.keys(invTally).length && !Object.keys(invTallyRem).length;
+    if(tallyEmpty){
+      if(msg) msg.textContent = 'Nothing scanned yet \u2014 scan a box first, then tap Save to review the tally here before anything is saved.';
+      if(go) go.style.display = 'none';
+      return;
+    }
+    if(msg) msg.textContent = 'Check the tally: \u2212 and + fix a count, \u2715 removes a line (a wrong scan, or one scanned twice). Nothing is saved until you tap Save.';
+    if(go) go.style.display = '';
+    var workEmpty = !Object.keys(invWork).length && !Object.keys(invWorkRem).length;
+    if(workEmpty){
+      var p = document.createElement('p');
+      p.className = 'inv-save-empty';
+      p.textContent = 'Everything removed \u2014 nothing will be saved.';
+      list.appendChild(p);
+      return;
+    }
+    function group(map, head){
+      var keys = Object.keys(map);
+      if(!keys.length) return;
+      var h = document.createElement('p');
+      h.className = 'inv-save-group';
+      h.textContent = head;
+      list.appendChild(h);
+      keys.forEach(function(pid){ invSaveRow(list, map, pid); });
+    }
+    group(invWork, 'Adding to backstock');
+    group(invWorkRem, 'Removing from backstock');
+  }
+  function invApplySave(){
+    var changed = 0;
+    Object.keys(invWork).forEach(function(pid){ invDelta(pid, invWork[pid]); changed++; });
+    Object.keys(invWorkRem).forEach(function(pid){ invDelta(pid, -invWorkRem[pid]); changed++; });
+    invTally = {}; invTallyRem = {};
+    invHideSave();
+    invExit();
+    syncToast(changed ? ('Backstock updated (' + changed + ' product' + (changed === 1 ? '' : 's') + ').') : 'Nothing saved.', false);
+  }
+  (function(){
+    var b = invEl('scannerInventoryBtn');
+    if(b) b.addEventListener('click', invEnter);
+    var add = invEl('invAddBtn'), rem = invEl('invRemoveBtn');
+    if(add) add.addEventListener('click', function(){
+      invAdd = true; invUi();
+      setScanStatus('Add mode: point at a box and press the shutter button to tally it. You can flip to Remove any time \u2014 a scan counts under the mode showing when you scan it.');
+    });
+    if(rem) rem.addEventListener('click', function(){
+      invAdd = false; invUi();
+      setScanStatus('Remove mode: point at a box and press the shutter button to tally it. You can flip to Add any time \u2014 a scan counts under the mode showing when you scan it.');
+    });
+    var sw = invEl('invAutoSw');
+    if(sw) sw.addEventListener('click', function(){
+      invAuto = !invAuto;
+      if(invAuto){
+        invArmed = false;
+        if(invArmTimer){ clearTimeout(invArmTimer); invArmTimer = null; }
+      }
+      invUi();
+      setScanStatus(invAuto ? 'Auto scan on \u2014 scans tally by themselves.' : 'Auto scan off \u2014 press the shutter button to tally each case.');
+    });
+    var sh = invEl('invShutter');
+    if(sh) sh.addEventListener('click', function(){
+      if(!invMode || invAuto) return;
+      invArmed = true; invUi();
+      if(invArmTimer) clearTimeout(invArmTimer);
+      invArmTimer = setTimeout(function(){ invArmed = false; invUi(); }, 4000);
+      setScanStatus('Ready \u2014 point at a barcode to tally it.');
+    });
+    var sv = invEl('invSaveBtn');
+    if(sv) sv.addEventListener('click', invShowSave);
+    var back = invEl('invSaveBack');
+    if(back) back.addEventListener('click', invHideSave);
+    var go = invEl('invSaveGo');
+    if(go) go.addEventListener('click', invApplySave);
+  })();
+  /* === end Web Inventory === */
+
   /* Snapshot the current camera frame once, so every rotation
      tried in one sweep is the SAME frame — the bottle does not
      move between the sideways try and the diagonal tries, and
@@ -16213,10 +16611,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
                          : Promise.resolve('');
       return cropTry.then(function(cc){
         if(cc){ handleScannedCode(cc); return; }
-        return tryRotatedDetect().then(function(found){ if(!found) again(200); }, function(){ again(200); });
+        return tryRotatedDetect().then(function(found){ if(!found){ invNoteAbsent(); again(200); } }, function(){ invNoteAbsent(); again(200); });
       });
     }).catch(function(){
-      tryRotatedDetect().then(function(found){ if(!found) again(300); }, function(){ again(300); });
+      tryRotatedDetect().then(function(found){ if(!found){ invNoteAbsent(); again(300); } }, function(){ invNoteAbsent(); again(300); });
     });
   }
   /* The decoded text must be CALLED off a ZXing result —
@@ -16296,7 +16694,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     var i = 0, reportedUnusable = false;
     function step(){
       if(!scanActive || scanHandled) return;
-      if(i >= angles.length){ again(180); return; }
+      if(i >= angles.length){ invNoteAbsent(); again(180); return; }
       var canvas = drawScanFrameAtAngle(angles[i++]);
       if(!canvas){ again(250); return; }
       decodeZxingCanvas(canvas).then(function(result){
@@ -16486,13 +16884,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     scanHandled = false;
     scanDetector = null;
     scannerManual.value = '';
+    invMode = false;
     scannerOverlay.hidden = false;
+    invUi();
     document.body.style.overflow = 'hidden';
     document.getElementById('scannerCancel').focus();
     startScannerCamera();
   }
   document.getElementById('scanBtn').addEventListener('click', openScanner);
-  document.getElementById('scannerCancel').addEventListener('click', closeScanner);
+  document.getElementById('scannerCancel').addEventListener('click', function(){ if(invMode){ invExit(); return; } closeScanner(); });
   /* .32 controls: tap the camera view to refocus; torch + zoom
      buttons act only where scanSetupControls showed them */
   if(scannerVideo) scannerVideo.addEventListener('click', function(){ if(scanActive) scanRefocus(); });
