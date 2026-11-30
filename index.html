@@ -2086,7 +2086,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <div class="row">
       <div class="field grow">
         <label for="q">Search</label>
-        <input id="q" type="search" placeholder="brand, product, format, or varietal" autocomplete="off" />
+        <input id="q" type="search" placeholder="brand, product, format, varietal, or JDE number" autocomplete="off" />
       </div>
       <div class="field wide brand-field">
         <label for="brand">Brand</label>
@@ -5638,7 +5638,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.105</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.106</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5651,7 +5651,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.105</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.106</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6774,7 +6774,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.105</span>
+      <span class="manual-pill accent">Version 2026.11.04.106</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6833,7 +6833,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <summary><span class="manual-sec-num">2</span><span class="manual-sec-title"><strong>Finding a wine</strong><small>Search, filters, brands and price</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
         <h3>Search</h3>
-        <p>Type in the <span class="manual-ui">Search</span> box — it matches <strong>brand, product name or varietal</strong>. The line underneath tells you where you stand, e.g. <em>Showing 226 of 226 products · Store 358</em>. Clear the search to bring the full list back.</p>
+        <p>Type in the <span class="manual-ui">Search</span> box — it matches <strong>brand, product name or varietal</strong> — and from Version 2026.11.04.106 also the wine&rsquo;s <strong>JDE number</strong> (its product ID): type the number and that wine comes straight up. The order sheet&rsquo;s brand abbreviations work too: type <span class="manual-ui">JT</span> for Jackson-Triggs, <span class="manual-ui">SMC</span> for Sawmill Creek, <span class="manual-ui">INN</span> for Inniskillin or <span class="manual-ui">VI</span> for Vintage Ink instead of the full name. The line underneath tells you where you stand, e.g. <em>Showing 226 of 226 products · Store 358</em>. Clear the search to bring the full list back.</p>
         <h3>Filters</h3>
         <p>Tap <span class="manual-ui purple">Filters ▾</span> to open the filter panel:</p>
         <ul>
@@ -7327,7 +7327,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.105</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.106</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -8407,6 +8407,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var scanOnlyQuery = '';
   function apply(){
     var query = foldAccents(q.value.trim());
+    /* Search expansions: a leading brand abbreviation (JT, SMC,
+       INN, VI — the order sheet's short forms) also tries its full
+       brand name, and rows are matched against their JDE number
+       (product ID) as well as their search text. */
+    var queryAlts = [query];
+    if(query){
+      var abbr = { jt: 'jackson-triggs', smc: 'sawmill creek', inn: 'inniskillin', vi: 'vintage ink' };
+      var qFirst = query.split(/\s+/)[0];
+      if(abbr[qFirst]){
+        var qRest = query.slice(qFirst.length).trim();
+        queryAlts.push(abbr[qFirst] + (qRest ? ' ' + qRest : ''));
+      }
+    }
     if(scanOnlyIdx !== null && query !== scanOnlyQuery){
       scanOnlyIdx = null;
       scanOnlyQuery = '';
@@ -8419,7 +8432,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       if(scanOnlyIdx !== null){
         if(row.getAttribute('data-idx') !== scanOnlyIdx) ok = false;
       } else {
-        if(query && foldAccents(row.getAttribute('data-search')).indexOf(query) === -1) ok = false;
+        if(query){
+          var hay = foldAccents(row.getAttribute('data-search')) + ' ' + (rowPidOf(row) || '');
+          var qok = false;
+          for(var qi = 0; qi < queryAlts.length; qi++){ if(hay.indexOf(queryAlts[qi]) !== -1){ qok = true; break; } }
+          if(!qok) ok = false;
+        }
         if(b && row.getAttribute('data-brand') !== b) ok = false;
         if(r){
           var rv = row.getAttribute('data-rich');
