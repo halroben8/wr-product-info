@@ -767,6 +767,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .hs-score{flex:none;font-size:24px;font-weight:900;line-height:1;color:var(--ink)}
   .hs-score small{display:block;font-size:10.5px;font-weight:800;letter-spacing:.05em;
     text-transform:uppercase;color:var(--muted);text-align:right;margin-top:2px}
+  .hs-del{flex:none;align-self:center;width:30px;height:30px;border-radius:50%;
+    border:1.5px solid var(--line);background:transparent;color:var(--muted);
+    font-size:13px;font-weight:800;line-height:1;cursor:pointer;padding:0}
+  .hs-del.is-armed{width:auto;padding:0 10px;border-radius:999px;border-color:#b91c1c;
+    color:#b91c1c;font-size:12px}
+  .hs-del[disabled]{opacity:.5;cursor:default}
   .hs-note{margin:0;padding:12px 14px;border:1.5px dashed var(--plum2);border-radius:12px;
     font-size:14.5px;font-weight:600;line-height:1.55;color:var(--ink);background:var(--violet-soft)}
   .hs-note[hidden]{display:none !important}
@@ -5638,7 +5644,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.106</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.107</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5651,7 +5657,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.106</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.107</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6774,7 +6780,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.106</span>
+      <span class="manual-pill accent">Version 2026.11.04.107</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7221,6 +7227,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <ul>
           <li>When a game ends, if your score makes the <strong>top 3</strong>, the end screen congratulates you and tells you the <strong>place you attained</strong> — for example, &ldquo;Congratulations! You made #3 on the High Score board!&rdquo;</li>
           <li>Enter your name and tap <span class="manual-ui">Save my score</span> to put it on the board. If you&rsquo;re signed in, the name field is <strong>prefilled with your display name</strong> — you can change it before saving; if you&rsquo;re not signed in, just type a name. No sign-in is needed to be on the board. Or tap <span class="manual-ui">Sign in to save your score</span> (shown only while you&rsquo;re signed out): after Google sign-in you come back to the app and the score is saved under your own name for you.</li>
+          <li><strong>Removing your own score:</strong> when you&rsquo;re signed in, your own entry on any of the three boards (Wine Trivia, Guess the Wine and Pairing Quiz) shows a small <strong>&#10005;</strong> button &mdash; tap it, then tap <span class="manual-ui">Sure?</span> to delete your score from the board. The button only appears on entries whose name matches your sign-in name, so nobody can remove anyone else&rsquo;s score.</li>
           <li>Tying the current #3 score isn&rsquo;t quite enough — the earlier #3 was set first, so a new score has to beat it to take the place.</li>
           <li>The board is stored in the shared list (the <span class="manual-ui">trivia_high_scores</span> table). Until that table has been created, the board simply shows that high scores are coming soon or that no scores are on it yet — and the game itself plays exactly the same either way.</li>
         </ul>
@@ -7327,7 +7334,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.106</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.107</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -13571,7 +13578,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   /* Render board rows into a list element (shared by the board
      pop-up and the game's end screen). highlightId marks the
      just-saved row, when its id is known. */
-  function hsRenderList(listEl, rows, highlightId){
+  function hsRenderList(listEl, rows, highlightId, table, refresh){
     listEl.innerHTML = '';
     rows.forEach(function(r, i){
       var li = document.createElement('li');
@@ -13599,8 +13606,64 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       scSmall.textContent = 'correct';
       sc.appendChild(scSmall);
       li.appendChild(sc);
+      if(table && hsOwnRow(r)) li.appendChild(hsMakeDeleteBtn(table, r, refresh));
       listEl.appendChild(li);
     });
+  }
+  /* Delete your own high score (Version 2026.11.04.107, Michael):
+     a signed-in player gets a small \u2715 on any board row whose
+     name matches their sign-in name \u2014 all three games. First
+     tap arms it (\u201cSure?\u201d), second tap deletes the row
+     from the shared table and refreshes that game\u2019s boards.
+     Signed-out players and other people\u2019s rows get no button:
+     a score only counts as yours when its name matches your
+     sign-in. */
+  function hsOwnRow(r){
+    if(!authUser) return false;
+    var mine = hsPlayerKey(authDisplayName());
+    return !!mine && hsPlayerKey(r.player_name) === mine;
+  }
+  function hsMakeDeleteBtn(table, r, refresh){
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'hs-del';
+    btn.textContent = '\u2715';
+    btn.setAttribute('aria-label', 'Delete my high score');
+    var armed = false, armTimer = null;
+    btn.addEventListener('click', function(){
+      if(!armed){
+        armed = true;
+        btn.textContent = 'Sure?';
+        btn.classList.add('is-armed');
+        armTimer = setTimeout(function(){
+          armed = false;
+          btn.textContent = '\u2715';
+          btn.classList.remove('is-armed');
+        }, 3500);
+        return;
+      }
+      if(armTimer) clearTimeout(armTimer);
+      btn.disabled = true;
+      btn.textContent = '\u2026';
+      sb(table + '?id=eq.' + encodeURIComponent(r.id), { method: 'DELETE', prefer: 'return=minimal', token: sbAuthToken() }).then(function(){
+        if(refresh) refresh();
+      }, function(){
+        btn.disabled = false;
+        armed = false;
+        btn.textContent = '\u2715';
+        btn.classList.remove('is-armed');
+      });
+    });
+    return btn;
+  }
+  /* Refresh both trivia boards after a score is deleted. */
+  function hsRefreshBoards(){
+    hsRenderStartBoard();
+    if(triviaHsBoardWrapEl && !triviaHsBoardWrapEl.hidden && triviaHsBoardEl){
+      hsFetchTop3().then(function(rows){
+        if(rows && rows.length) hsRenderList(triviaHsBoardEl, rows, null, HS_TABLE, hsRefreshBoards);
+      });
+    }
   }
   function hsShowMsg(text){
     if(!triviaHsMsgEl) return;
@@ -13633,7 +13696,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         noteEl.textContent = 'No scores on the board yet — be the first!';
         return;
       }
-      hsRenderList(listEl, rows, null);
+      hsRenderList(listEl, rows, null, HS_TABLE, hsRefreshBoards);
       listEl.hidden = false;
       noteEl.hidden = true;
     });
@@ -13741,7 +13804,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       hsShowMsg('Saved — you\u2019re on the board!');
       return hsFetchTop3().then(function(rows){
         if(rows && rows.length){
-          hsRenderList(triviaHsBoardEl, rows, savedId);
+          hsRenderList(triviaHsBoardEl, rows, savedId, HS_TABLE, hsRefreshBoards);
           triviaHsBoardWrapEl.hidden = false;
           if(savedId != null){
             for(var i = 0; i < rows.length; i++){
@@ -14020,6 +14083,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       return null;
     });
   }
+  /* Refresh both Guess the Wine boards after a score is deleted. */
+  function guessHsRefreshBoards(){
+    guessHsRenderStartBoard();
+    if(guessHsBoardWrapEl && !guessHsBoardWrapEl.hidden && guessHsBoardEl){
+      guessHsFetchTop3().then(function(rows){
+        if(rows && rows.length) hsRenderList(guessHsBoardEl, rows, null, GUESS_TABLE, guessHsRefreshBoards);
+      });
+    }
+  }
   function guessHsRenderStartBoard(){
     var listEl = document.getElementById('guessStartHsBoard');
     var noteEl = document.getElementById('guessStartHsNote');
@@ -14037,7 +14109,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         noteEl.textContent = 'No scores on the board yet — be the first!';
         return;
       }
-      hsRenderList(listEl, rows, null);
+      hsRenderList(listEl, rows, null, GUESS_TABLE, guessHsRefreshBoards);
       listEl.hidden = false;
       noteEl.hidden = true;
     });
@@ -14121,7 +14193,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       guessHsShowMsg('Saved — you\u2019re on the board!');
       return guessHsFetchTop3().then(function(rows){
         if(rows && rows.length){
-          hsRenderList(guessHsBoardEl, rows, savedId);
+          hsRenderList(guessHsBoardEl, rows, savedId, GUESS_TABLE, guessHsRefreshBoards);
           guessHsBoardWrapEl.hidden = false;
           if(savedId != null){
             for(var i = 0; i < rows.length; i++){
@@ -14479,7 +14551,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       return null;
     });
   }
-  function pqHsRenderList(listEl, rows, highlightId){
+  function pqHsRenderList(listEl, rows, highlightId, table, refresh){
     listEl.innerHTML = '';
     rows.forEach(function(r, i){
       var li = document.createElement('li');
@@ -14513,6 +14585,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       scSmall.textContent = 'correct';
       sc.appendChild(scSmall);
       li.appendChild(sc);
+      if(table && hsOwnRow(r)) li.appendChild(hsMakeDeleteBtn(table, r, refresh));
       listEl.appendChild(li);
     });
   }
@@ -14520,6 +14593,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(!pairingHsMsgEl) return;
     pairingHsMsgEl.textContent = text || '';
     pairingHsMsgEl.hidden = !text;
+  }
+  /* Refresh both Pairing Quiz boards after a score is deleted. */
+  function pqHsRefreshBoards(){
+    pqHsRenderStartBoard();
+    if(pairingHsBoardWrapEl && !pairingHsBoardWrapEl.hidden && pairingHsBoardEl){
+      pqHsFetchTop3().then(function(rows){
+        if(rows && rows.length) pqHsRenderList(pairingHsBoardEl, rows, null, PAIRING_TABLE, pqHsRefreshBoards);
+      });
+    }
   }
   function pqHsRenderStartBoard(){
     var listEl = document.getElementById('pairingStartHsBoard');
@@ -14538,7 +14620,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         noteEl.textContent = 'No scores on the board yet \u2014 be the first!';
         return;
       }
-      pqHsRenderList(listEl, rows, null);
+      pqHsRenderList(listEl, rows, null, PAIRING_TABLE, pqHsRefreshBoards);
       listEl.hidden = false;
       noteEl.hidden = true;
     });
@@ -14622,7 +14704,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       pqHsShowMsg('Saved \u2014 you\u2019re on the board!');
       return pqHsFetchTop3().then(function(rows){
         if(rows && rows.length){
-          pqHsRenderList(pairingHsBoardEl, rows, savedId);
+          pqHsRenderList(pairingHsBoardEl, rows, savedId, PAIRING_TABLE, pqHsRefreshBoards);
           pairingHsBoardWrapEl.hidden = false;
           if(savedId != null){
             for(var i = 0; i < rows.length; i++){
