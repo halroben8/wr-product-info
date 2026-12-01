@@ -45,6 +45,20 @@ track record.
 6. Nothing here changes the app's order recommendations yet. This
    file is the evidence base; the forecast gets built only when
    Michael says so.
+7. **Availability skews everything.** If a product was out of stock
+   or not carried for part of a period, its sales for that period
+   are NOT demand — they're supply. Any period with a known or
+   suspected stock problem gets flagged in the Availability log
+   below, the observation is marked **suspect**, and a suspect
+   observation does not count toward a product's weight becoming
+   "reliable" until a clean flip is measured. Signs of a stock
+   problem: zero sales for a full week or more mid-period, or a
+   product that stops dead after selling steadily.
+   **How a flag gets here:** Michael notes it (in chat, or by
+   marking the product Unavailable in Grapevine for that store —
+   Gary cross-checks those marks when each observation is written),
+   or Gary flags it from the sales pattern itself, marked
+   "suspected" until Michael confirms.
 
 ---
 
@@ -99,6 +113,21 @@ negative lift. Kept on record, not trusted.
 extra: **+5 bottles/week**. Range −12.8 to +20.4 — wide, which is
 exactly why each product needs repeat observations before its own
 weight can be relied on.
+
+---
+
+## Availability log (stock problems that skew the numbers)
+
+| Product | Period | What happened | Status |
+|---|---|---|---|
+| Inniskillin Late Autumn Riesling 750mL | P8 (Oct 12 – Nov 8) | Sold 20, 8, then 2, then 0 across the four P8 weeks — died mid-period while on sale. Its −12.8 "lift" is treated as a stock artifact, not demand. | Suspected — awaiting Michael's confirmation |
+| Sandbanks Reserve French Kiss 750mL | P9 (Nov 9 – 29) | Sold 53 bottles in P8, then zero in all three P9 weeks. | Suspected — delisted or out of stock |
+| Inniskillin Cabernet Franc 750mL | P9 (Nov 9 – 29) | Zero sales in all three P9 weeks (sold a little in P8). | Suspected — not on shelf |
+| Vintage Ink Rebel Red 750mL | P8 (Oct 12 – Nov 8) | Zero sales for the whole P8 period while listed as on sale; only started selling in late P9. | Suspected — not stocked during P8 |
+
+Any new stock-out Michael mentions, or that shows up in the weekly
+numbers, gets a row here and the affected observation is marked
+suspect in the tables above.
 
 ---
 
