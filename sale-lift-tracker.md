@@ -131,6 +131,248 @@ suspect in the tables above.
 
 ---
 
+---
+
+## Rate of Sale (ROS) — preliminary, from P8+P9 (added Dec 2, 2026)
+
+**The metric (Michael, Dec 2, 2026):** Rate of Sale is the
+**average number of bottles a product sells per week**. Every
+product carries two figures:
+
+- **ROS off sale** — average bottles/week while NOT on sale.
+- **ROS on sale** — average bottles/week while ON sale. A product
+  that basically never goes on sale has no on-sale figure — the
+  column stays blank; nothing is invented for it.
+
+**Zero-week exclusion:** a week in which the product sold **zero**
+bottles is NOT counted in its average at all. Zero almost always
+means the product wasn't available / wasn't on the shelf, and
+counting it would drag the rate down for a reason that has
+nothing to do with demand. (This is stricter than the period
+averages in the tables above, which divide by every week — so
+where a product had a zero week, its ROS here is higher than
+the Off/wk or On/wk figure for the same product above. Example:
+Late Autumn Riesling's on-sale ROS is 10.0 over its 3 selling
+weeks; the period average of 7.5 counts its dead fourth week.)
+
+**Unavailable freeze:** if a product is marked **Unavailable**
+for the store in Grapevine, its ROS calculation is **frozen** —
+the weeks while it's unavailable don't enter the average at
+all, so a known stock-out can't drag the number down. This is
+the same cross-check as rule 7 above, applied to ROS: the
+Unavailable marks are the first thing checked when a product's
+weeks are assembled.
+
+**Standing update rule:** ROS is **not** a one-off per-period
+number. It is **recomputed every time new sales data arrives** —
+each weekly pull as well as each period changeover — from all
+the data on hand at that moment, with zero-sales weeks excluded
+and unavailable weeks frozen out. The figures below are the
+preliminary starting point from P8+P9; they will move as P10
+weeks land, and that's expected.
+
+All figures are **bottles per week**, never cases, never
+percentages. Nothing here changes the app's order
+recommendations — same evidence-base rule as the rest of this
+file.
+
+### How these preliminary numbers were built — and their limits
+
+- **Table 1 (23 products)** uses the full weekly figures pulled
+  Dec 1, 2026: seven weeks, Oct 12 – Nov 29 (P8 = 4 weeks,
+  P9 = 3 weeks), so the zero-week exclusion is genuinely applied
+  week by week.
+- **Table 2 (103 products)** uses the only other weekly data on
+  hand: the two saved P9 weeks, Nov 16–22 and Nov 23–29, 2026.
+  Each figure rests on 1–2 counted weeks — preliminary in the
+  truest sense. (The Nov 9–15 week was only ever pulled for the
+  23 flipped products, so Table 2 can't use it.) Both weeks sit
+  inside P9, so each Table 2 product has only one figure: the
+  one matching its P9 sale status. Its other column fills in
+  when a pull catches it in the other state.
+- **The Unavailable freeze can't be applied retroactively to
+  P8/P9:** no dated Unavailable stretches are on record for that
+  window — the Availability log above is what exists. The four
+  products in that log are flagged **⚠suspect** in Table 1 as
+  possibly already polluted by an unavailable stretch; from P10
+  onward the freeze applies as marks are made.
+- **⚠held** = the product's sales come from the JTN BR report
+  codes, whose match to the Jackson-Triggs Reserve rows is
+  still unconfirmed (Michael's open question). Treat those ROS
+  figures as provisional.
+- JT Grand Reserve Shiraz (Black Friday flash) can't appear:
+  its report name isn't in the sales mapping. It sold 1 and 5
+  bottles in the two saved weeks — tiny either way. Products
+  whose report names aren't in the mapping are invisible here,
+  same limit as the lift analysis.
+
+**Coverage:** 126 products have at least one ROS figure;
+123 have an off-sale ROS;
+20 have both figures so far.
+
+### Table 1 — the 23 flipped products (7 weeks, Oct 12 – Nov 29, 2026)
+
+| Product | ROS off sale | Off-sale weeks counted | ROS on sale | On-sale weeks counted |
+|---|---|---|---|---|
+| BASK Pinot Noir 750mL | 15.0 | 3 | 20.0 | 4 |
+| BASK Reserve Simply White 750mL | 4.7 | 3 | 10.5 | 4 |
+| BASK Sauvignon Blanc 3L | 3.2 | 4 | 8.7 | 3 |
+| Bù Cabernet Sauvignon 750mL | 13.8 | 4 | 33.0 | 3 |
+| Bù Chardonnay 750mL | 16.0 | 4 | 21.0 | 3 |
+| Inniskillin Cabernet Franc 750mL ⚠suspect | — | — | 2.0 | 3 |
+| Inniskillin Discovery Series P3 750mL | 1.0 | 4 | 4.5 | 2 |
+| Inniskillin Late Autumn Riesling 750mL ⚠suspect | 20.3 | 3 | 10.0 | 3 |
+| Inniskillin Riesling Pinot Grigio 750mL | 9.8 | 4 | 18.0 | 3 |
+| JT PS Cabernet Sauvignon 4L | 7.3 | 3 | 10.2 | 4 |
+| JT PS Merlot 1.5L | 6.0 | 3 | 9.0 | 4 |
+| JT PS Merlot 4L | 4.5 | 4 | 1.7 | 3 |
+| JT PS Pinot Grigio 4L | 12.0 | 3 | 17.8 | 4 |
+| JT PS Sauvignon Blanc 4L | 8.0 | 3 | 13.3 | 3 |
+| JT Reserve Meritage 750mL ⚠held | 2.7 | 3 | 9.8 | 4 |
+| JT Reserve Merlot 750mL ⚠held | 2.5 | 2 | 21.7 | 3 |
+| JT Reserve Pinot Grigio 750mL ⚠held | 3.0 | 3 | 10.0 | 4 |
+| JT Reserve Sparkling 750mL ⚠held | 8.0 | 4 | 10.0 | 3 |
+| Saintly The Good Rosé 750mL | 1.0 | 2 | 6.0 | 4 |
+| Sandbanks Reserve French Kiss 750mL ⚠suspect | — | — | 17.7 | 3 |
+| Sidney Rosé 750mL | 2.0 | 3 | 5.7 | 3 |
+| Vintage Ink Rebel Red 750mL ⚠suspect | 2.0 | 2 | — | — |
+| Vintage Ink Wicked White 750mL | 3.7 | 3 | 6.8 | 4 |
+
+Flag notes for Table 1:
+
+- **Inniskillin Late Autumn Riesling ⚠suspect** — in the
+  Availability log: it faded 20 → 8 → 2 → 0 across its P8 sale
+  weeks. The zero week is excluded, but the fade itself drags
+  its on-sale ROS, and it sold *more* off sale than on — read
+  both figures as stock-skewed, not demand.
+- **Sandbanks Reserve French Kiss ⚠suspect** — no off-sale
+  figure: zero in all three P9 weeks (suspected delisted or out
+  of stock). Under the freeze rule those weeks wouldn't count
+  anyway — which is exactly why there is no number.
+- **Inniskillin Cabernet Franc ⚠suspect** — same shape: no
+  off-sale figure (zero in all P9 weeks, suspected not on the
+  shelf). Its on-sale ROS rests on 3 small weeks (2, 3, 1).
+- **Vintage Ink Rebel Red ⚠suspect** — no on-sale figure: zero
+  in all four P8 weeks (suspected not stocked during its own
+  sale). Its off-sale ROS rests on 2 counted weeks.
+- **Saintly The Good Rosé** — off-sale ROS of 1.0 rests on two
+  counted weeks of 1 bottle each. Real, but very thin.
+- **JT PS Merlot 4L** — on-sale ROS (1.7) sits *below* its
+  off-sale ROS (4.5), the same anomaly noted in the lift table.
+  Kept as measured; not trusted as a pattern.
+
+### Table 2 — all other products with sales in the saved P9 weeks
+
+From Nov 16–22 and Nov 23–29, 2026 only. "Status" is the
+product's sale status in P9, which is the state the counted
+weeks belong to.
+
+| Product | ROS (bottles/wk) | Status in P9 | Weeks counted |
+|---|---|---|---|
+| Sawmill Creek Pinot Grigio 1L | 37.5 | Off sale | 2 |
+| BASK Pinot Grigio 750mL | 35.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Pinot Grigio 1.5L | 34.5 | Off sale | 2 |
+| Growers 1927 Extra Dry 473mL | 25.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Pinot Grigio 750mL | 24.0 | Off sale | 2 |
+| BASK Rosé Wine Spritz 355mL | 24.0 | Off sale | 2 |
+| Growers Raspberry Ginger Zinger 473mL | 20.5 | Off sale | 2 |
+| BASK Hard Sparkling Water Green Tea Peach 355mL | 20.0 | Off sale | 2 |
+| BASK Crisp Rosé 750mL | 19.0 | Off sale | 2 |
+| BASK Sangria Wine Spritz 355mL | 19.0 | Off sale | 2 |
+| Sandbanks Pinot Grigio 750mL | 18.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Cabernet Sauvignon 750mL | 18.0 | Off sale | 2 |
+| Bodacious Smooth Red 750mL | 17.0 | Off sale | 2 |
+| BASK Hard Sparkling Water Black Tea Goji & Blackberry 355mL | 16.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Cabernet Sauvignon 1.5L | 16.0 | Off sale | 2 |
+| BASK White Wine Spritz 355mL | 15.5 | Off sale | 2 |
+| Growers Triple Orchard Berry 473mL | 15.5 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Sauvignon Blanc 750mL | 15.5 | Off sale | 2 |
+| BASK Sauvignon Blanc 750mL | 15.5 | Off sale | 2 |
+| SOLA-NERO White Wine 1.5L | 13.5 | Off sale | 2 |
+| Bodacious Smooth Red 1.5L | 13.0 | Off sale | 1 |
+| Saintly The Good Sparkling Rosé 200mL | 13.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Sauvignon Blanc 1.5L | 12.5 | Off sale | 2 |
+| pid 80099107 | 12.5 | Off sale | 2 |
+| Bodacious Moscato 750mL | 12.5 | Off sale | 2 |
+| BASK Cabernet Sauvignon 750mL | 12.0 | Off sale | 2 |
+| Vintage Ink Whisky Barrel Aged Red 750mL | 12.0 | Off sale | 1 |
+| The Noble Experiment Cabernet Sauvignon 750mL | 12.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Chardonnay 1.5L | 11.5 | Off sale | 2 |
+| MXM Watermelon 750mL | 11.5 | Off sale | 2 |
+| Sandbanks Baco Noir 750mL | 11.5 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Pinot Grigio Light 750mL | 11.5 | Off sale | 2 |
+| Growers Tropical Clementine Pineapple 473mL | 11.0 | Off sale | 2 |
+| Bodacious Smooth White 750mL | 11.0 | Off sale | 2 |
+| Growers Tropical Clementine Pineapple 2L | 10.5 | Off sale | 2 |
+| Bodacious Cabernet Sauvignon 750mL | 10.0 | Off sale | 2 |
+| Growers Harvest Stone Fruit 2L | 10.0 | Off sale | 2 |
+| SOLA-NERO White Wine 4L | 10.0 | Off sale | 2 |
+| Bodacious Peach Fizz 750mL | 9.5 | Off sale | 2 |
+| Sandbanks Dunes White 750mL | 9.0 | Off sale | 2 |
+| Caleta Sauvignon Blanc 750mL | 9.0 | Off sale | 2 |
+| BASK Chardonnay 750mL | 9.0 | Off sale | 2 |
+| Sandbanks Dunes Red 750mL | 8.5 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Merlot 750mL | 8.5 | Off sale | 2 |
+| BASK Pinot Grigio 3L | 8.0 | Off sale | 2 |
+| Maria Christina Red Wine 1.5L | 8.0 | Off sale | 1 |
+| Saintly The Good Sparkling 200mL | 8.0 | Off sale | 2 |
+| Sandbanks Sauvignon Blanc 750mL | 7.5 | Off sale | 2 |
+| Sawmill Creek Sauvignon Blanc 1L | 7.5 | Off sale | 2 |
+| pid 80087080 | 7.5 | Off sale | 2 |
+| Maria Christina White Wine 1.5L | 7.0 | Off sale | 2 |
+| Sandbanks Reserve Baco Noir 750mL | 7.0 | Off sale | 1 |
+| Inniskillin Chardonnay 750mL | 7.0 | Off sale | 2 |
+| Sandbanks Rosé 750mL | 6.5 | Off sale | 2 |
+| MXM Lemonade 750mL | 6.5 | Off sale | 2 |
+| Saintly The Good Sauvignon Blanc 750mL | 6.0 | Off sale | 2 |
+| Bù Pinot Grigio 750mL | 6.0 | Off sale | 2 |
+| Inniskillin Sauvignon Blanc 750mL | 6.0 | Off sale | 2 |
+| Sawmill Creek Chardonnay 1L | 5.5 | Off sale | 2 |
+| Bodacious Sangria 750mL | 5.5 | Off sale | 2 |
+| Saintly The Good Sparkling 750mL | 5.5 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Dry White Vidal 4L | 5.5 | Off sale | 2 |
+| Sandbanks Reserve Marquette 750mL | 5.0 | Off sale | 2 |
+| Bodacious Smooth White 1.5L | 5.0 | Off sale | 2 |
+| Sawmill Creek Riesling 4L | 5.0 | Off sale | 2 |
+| SOLA-NERO Red Wine 4L | 5.0 | Off sale | 2 |
+| BASK Reserve Simply Red 750mL | 4.5 | Off sale | 2 |
+| Bodacious Moscato Rosé 750mL | 4.5 | Off sale | 2 |
+| Bù Pinot Noir 750mL | 4.5 | Off sale | 2 |
+| Inniskillin Pinot Grigio 750mL | 4.5 | Off sale | 2 |
+| BASK Crisp Rosé 3L | 4.0 | Off sale | 2 |
+| Inniskillin Discovery Series Gamay Noir 750mL | 4.0 | Off sale | 2 |
+| BASK Pinot Noir 3L | 4.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Dry White Vidal 1.5L | 4.0 | Off sale | 2 |
+| Bodacious Smooth White 4L | 4.0 | Off sale | 1 |
+| Sidney Pinot Grigio 750mL | 4.0 | Off sale | 2 |
+| KEW Fracette 750mL | 3.5 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Chardonnay 4L | 3.5 | Off sale | 2 |
+| Bodacious Smooth Red 4L | 3.5 | Off sale | 2 |
+| Svelte White 750mL | 3.0 | Off sale | 2 |
+| Vintage Ink Tequila Barrel Aged Sauvignon Blanc 750mL | 3.0 | Off sale | 2 |
+| Saintly The Good Sparkling Rosé 750mL | 3.0 | Off sale | 2 |
+| Inniskillin Discovery Series Susse Reserve Riesling 750mL | 3.0 | On sale | 2 |
+| Jackson-Triggs Proprietors' Selection Rosé 4L | 3.0 | Off sale | 2 |
+| pid 80060055 | 2.5 | Off sale | 2 |
+| Svelte Rosé 750mL | 2.5 | Off sale | 2 |
+| pid 80083791 | 2.5 | Off sale | 2 |
+| Sawmill Creek Merlot 1L | 2.5 | Off sale | 2 |
+| BASK Lightly Sparkling Rosé 750mL | 2.0 | Off sale | 2 |
+| Jackson-Triggs Proprietors' Selection Shiraz 4L | 2.0 | Off sale | 2 |
+| BASK Reserve Simply Rosé 750mL | 2.0 | Off sale | 2 |
+| Saintly Fracette 750mL | 2.0 | Off sale | 1 |
+| Sawmill Creek Pinot Grigio Chardonnay 4L | 2.0 | Off sale | 1 |
+| BASK Cabernet Sauvignon 3L | 2.0 | Off sale | 2 |
+| Inniskillin Pinot Noir 750mL | 1.5 | Off sale | 2 |
+| pid 981332 | 1.5 | Off sale | 2 |
+| Sandbanks Countryside White Blend 750mL | 1.5 | Off sale | 2 |
+| Vintage Ink Pink Ink 750mL | 1.5 | Off sale | 2 |
+| Blake Boulevard Sauvignon Blanc 750mL | 1.0 | Off sale | 1 |
+| Sandbanks Sparkling Rosé 750mL | 1.0 | Off sale | 1 |
+| Inniskillin Fracette 750mL | 1.0 | Off sale | 1 |
+| Inniskillin Vidal Icewine 375mL | 1.0 | Off sale | 1 |
+| Inniskillin Rosé 750mL | 1.0 | Off sale | 1 |
+
 ## What's next
 
 - **Observation 2 — P9 ↔ P10 changeover:** the Dec 8 and Dec 15,
