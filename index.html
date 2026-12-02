@@ -5644,7 +5644,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.114</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.115</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5657,7 +5657,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.114</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.115</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6770,7 +6770,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.114</span>
+      <span class="manual-pill accent">Version 2026.11.04.115</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7284,6 +7284,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li><strong>With Auto scan on, the same product can be scanned again</strong> for the next box of it — but not by holding one box in front of the camera. A product can only be scanned again once its barcode has <strong>left the frame and come back</strong>, and at least <strong>about a second and a half</strong> has passed. Moving from box to box counts each one; sitting on one box never rapid-fires it. (From Version 2026.11.04.54.) That rule is for <strong>Auto scan</strong> — with the shutter button, every press is one tally, of whatever case is in the frame.</li>
           <li>A barcode that <strong>isn&rsquo;t on file</strong> can&rsquo;t be tallied — the screen says so. Link it first the ordinary way (§4), then scan it again.</li>
           <li>Most case codes match the bottle inside automatically. A few cases carry a different code from their bottle — those are linked by hand. From Version 2026.11.04.114, the Jackson-Triggs Reserve Sparkling case (10063657028886) is linked, so scanning that case tallies the wine.</li>
+          <li>From Version 2026.11.04.115, barcode links — bottle codes and case codes alike — update from the shared list in the background whenever the phone has a connection. Adding or fixing a barcode never needs an app update; installing a new version is only for layout and feature changes.</li>
         </ul>
         <h3>Reviewing and saving</h3>
         <p>Nothing is saved while you scan. When you&rsquo;re done, tap <span class="manual-ui">Save</span> — it <strong>always opens a review dialog</strong> first (from Version 2026.11.04.53; if nothing tallied, the dialog says so plainly instead of looking like nothing happened). The dialog lists <strong>every product you scanned, with its count</strong>:</p>
@@ -7327,7 +7328,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.114</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.115</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -21455,6 +21456,16 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       var bc = normalizeBarcode(p.barcode || '');
       if(bc) sharedBarcodes[bc] = p.product_id;
     });
+    /* Hand-linked codes merge over that index: an extra code
+       for a product (a case GTIN that does not derive from
+       the bottle inside, a second code) added to the shared
+       barcode_links list is recognised on the next load on
+       every device — adding or fixing a barcode never needs
+       an app update (.115) */
+    (data.links || []).forEach(function(l){
+      var lc = normalizeBarcode(l.code || '');
+      if(lc && l.product_id) sharedBarcodes[lc] = l.product_id;
+    });
     var byPid = {}, byKey = {};
     data.products.forEach(function(p){
       byPid[p.product_id] = p;
@@ -21724,11 +21735,18 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
          swallowed: while the shared list has no store_cooler
          table yet it simply contributes nothing, and the main
          load must never fail because of it */
-      sb('store_cooler?select=*').catch(function(){ return []; })
+      sb('store_cooler?select=*').catch(function(){ return []; }),
+      /* Hand-linked barcode codes (barcode_links) are fetched
+         the same way: a second code for a product — a case
+         GTIN, say — lives in the shared list so it reaches
+         every device on the next load with no app update.
+         Its failure is swallowed for the same reason: the
+         main load must never fail because of it */
+      sb('barcode_links?select=code,product_id').catch(function(){ return []; })
     ]).then(function(res){
       lastLoadOk = true;
       setSyncStatus(outboxStatusText() || ('Shared list connected — everyone sees adds and edits. Last synced ' + new Date().toLocaleTimeString() + '.'));
-      sbApplyRemote({ products: res[0] || [], stores: res[1] || [], memberships: res[2] || [], unavailable: res[3] || [], cooler: res[4] || [] });
+      sbApplyRemote({ products: res[0] || [], stores: res[1] || [], memberships: res[2] || [], unavailable: res[3] || [], cooler: res[4] || [], links: res[5] || [] });
     }).catch(function(err){
       setSyncStatus('Shared list unreachable — showing the built-in list. Changes made now won’t sync until the connection is back.');
       if(window.console) console.warn(err);
