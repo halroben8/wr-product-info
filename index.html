@@ -5644,7 +5644,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.112</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.113</span></p>
     </div>
     <div class="settings-tabpanel" id="settingsPanel-documents" role="tabpanel" aria-labelledby="settingsTab-documents" hidden>
       <div class="settings-actions" style="margin-top:0">
@@ -5657,7 +5657,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.112</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.113</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -5764,18 +5764,16 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p class="trivia-final-line" id="triviaFinalLine">correct in 60 seconds</p>
         <p class="trivia-final-detail" id="triviaFinalDetail"></p>
         <!-- High Score entry: shown only when this game's score
-             makes the shared top 3. The congratulation names the
-             place attained; the name field is prefilled with the
-             signed-in display name when there is one, and anyone
-             can type (or change) the name before saving. -->
+             makes the shared top 3 places. The congratulation
+             names the place attained. Saving needs a sign-in:
+             signed-in players tap Save and the score is saved
+             under their sign-in name; signed-out players get a
+             sign-in button that holds the score until they are
+             signed in. There is no name field. -->
         <div class="hs-congrats" id="triviaHsCongrats" hidden>
           <p class="hs-congrats-title" id="triviaHsCongratsTitle"></p>
-          <p class="hs-congrats-sub">Add your name to the shared High Score board &mdash; everyone who plays sees the same top 3.</p>
-          <form class="hs-form" id="triviaHsForm">
-            <label class="sr-only" for="triviaHsName">Your name for the High Score board</label>
-            <input id="triviaHsName" type="text" maxlength="60" autocomplete="name" placeholder="Your name" />
-            <button type="submit" class="btn-save" id="triviaHsSave">Save my score</button>
-          </form>
+          <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <button type="button" class="btn-save" id="triviaHsSave" hidden>Save my score</button>
           <button type="button" class="btn-ghost hs-signin-btn" id="triviaHsSignIn" hidden>Sign in to save your score</button>
           <p class="hs-msg" id="triviaHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="triviaHsBoardWrap" hidden>
@@ -5850,12 +5848,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
              appears while the player is signed out. -->
         <div class="hs-congrats" id="guessHsCongrats" hidden>
           <p class="hs-congrats-title" id="guessHsCongratsTitle"></p>
-          <p class="hs-congrats-sub">Add your name to the shared High Score board &mdash; everyone who plays sees the same top 3.</p>
-          <form class="hs-form" id="guessHsForm">
-            <label class="sr-only" for="guessHsName">Your name for the High Score board</label>
-            <input id="guessHsName" type="text" maxlength="60" autocomplete="name" placeholder="Your name" />
-            <button type="submit" class="btn-save" id="guessHsSave">Save my score</button>
-          </form>
+          <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <button type="button" class="btn-save" id="guessHsSave" hidden>Save my score</button>
           <button type="button" class="btn-ghost hs-signin-btn" id="guessHsSignIn" hidden>Sign in to save your score</button>
           <p class="hs-msg" id="guessHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="guessHsBoardWrap" hidden>
@@ -5929,12 +5923,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p class="trivia-final-detail" id="pairingFinalStreak"></p>
         <div class="hs-congrats" id="pairingHsCongrats" hidden>
           <p class="hs-congrats-title" id="pairingHsCongratsTitle"></p>
-          <p class="hs-congrats-sub">Add your name to the shared High Score board &mdash; everyone who plays sees the same top 3.</p>
-          <form class="hs-form" id="pairingHsForm">
-            <label class="sr-only" for="pairingHsName">Your name for the High Score board</label>
-            <input id="pairingHsName" type="text" maxlength="60" autocomplete="name" placeholder="Your name" />
-            <button type="submit" class="btn-save" id="pairingHsSave">Save my score</button>
-          </form>
+          <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
+          <button type="button" class="btn-save" id="pairingHsSave" hidden>Save my score</button>
           <button type="button" class="btn-ghost hs-signin-btn" id="pairingHsSignIn" hidden>Sign in to save your score</button>
           <p class="hs-msg" id="pairingHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="pairingHsBoardWrap" hidden>
@@ -6780,7 +6770,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.112</span>
+      <span class="manual-pill accent">Version 2026.11.04.113</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7224,20 +7214,20 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         </ul>
         <p>The questions are <strong>general wine knowledge</strong> — grapes, regions, styles, serving and wine terms from all over the wine world. They are not about any one store and not drawn from any store&rsquo;s list. The question bank is far bigger than anyone can finish in a minute, the questions are shuffled every run with no repeats, so the timer always ends the game — you can never run out of questions. Your score for a single game lives only in that session — the shared exception is the High Score board below.</p>
         <h3>High Score board</h3>
-        <p>Trivia is a social game, so its high scores are <strong>shared</strong> — one board for everyone who plays, not just the scores on your own phone. The board shows the <strong>top 3 players and what they scored</strong>, best first, and it lives <strong>only on the game&rsquo;s own start page</strong>, under the Start button — open Wine Trivia to see who you have to beat before you play. There is no separate High Score button. <strong>One spot per player:</strong> each player appears at most once, with their best score — a new score only replaces your own spot if it beats your best, and a lower score leaves your best standing.</p>
+        <p>Trivia is a social game, so its high scores are <strong>shared</strong> — one board for everyone who plays, not just the scores on your own phone. The board shows the <strong>top 3 players and what they scored</strong>, best first, and it lives <strong>only on the game&rsquo;s own start page</strong>, under the Start button — open Wine Trivia to see who you have to beat before you play. There is no separate High Score button. <strong>One spot per player:</strong> each player appears at most once, with their best score — a new score only replaces your own spot if it beats your best, and a lower score leaves your best standing. From Version 2026.11.04.113, tied scores share a place on the board, and saving a score needs a sign-in — the score is saved under your sign-in name and there is no name to type.</p>
         <ul>
           <li>When a game ends, if your score makes the <strong>top 3</strong>, the end screen congratulates you and tells you the <strong>place you attained</strong> — for example, &ldquo;Congratulations! You made #3 on the High Score board!&rdquo;</li>
-          <li>Enter your name and tap <span class="manual-ui">Save my score</span> to put it on the board. If you&rsquo;re signed in, the name field is <strong>prefilled with your display name</strong> — you can change it before saving; if you&rsquo;re not signed in, just type a name. No sign-in is needed to be on the board. Or tap <span class="manual-ui">Sign in to save your score</span> (shown only while you&rsquo;re signed out): after Google sign-in you come back to the app and the score is saved under your own name for you.</li>
+          <li>Playing needs no sign-in, but <strong>saving a score does</strong> — there is no name to type. If you&rsquo;re signed in, tap <span class="manual-ui">Save my score</span> and the score goes on the board under your sign-in name. If you&rsquo;re not signed in, tap <span class="manual-ui">Sign in to save your score</span> instead (shown only while you&rsquo;re signed out): your score is held while you sign in with Google and saved under your own name when you come back.</li>
           <li><strong>Removing your own score:</strong> when you&rsquo;re signed in, your own entry on any of the three boards (Wine Trivia, Guess the Wine and Pairing Quiz) shows a small <strong>&#10005;</strong> button &mdash; tap it, then tap <span class="manual-ui">Sure?</span> to delete your score from the board. The button only appears on entries whose name matches your sign-in name, so nobody can remove anyone else&rsquo;s score.</li>
-          <li>Tying the current #3 score isn&rsquo;t quite enough — the earlier #3 was set first, so a new score has to beat it to take the place.</li>
+          <li><strong>Ties share the place:</strong> if several players get the same score, they are all shown tied at that place — five players on 13 are all tied for second, say — and when a higher score comes in, the whole tied group moves down together. The board shows the top 3 places, however many players are tied at each one.</li>
           <li>The board is stored in the shared list (the <span class="manual-ui">trivia_high_scores</span> table). Until that table has been created, the board simply shows that high scores are coming soon or that no scores are on it yet — and the game itself plays exactly the same either way.</li>
         </ul>
         <h3>Guess the Wine</h3>
-        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Guess the Wine</span>. Each round shows one wine&rsquo;s <strong>tasting notes</strong>, with its sweetness and style as hints, and four bottles to choose from — <strong>10 rounds</strong>, no timer, so take time to read properly. The wines come from the store you&rsquo;re viewing, and only wines whose notes don&rsquo;t name the brand or product can be the answer (that would give it away). <strong>CVQA bottles</strong> are in the game only while the <span class="manual-ui">Include CVQA</span> box on the start page is ticked — it is ticked by default. Untick it to leave them out entirely, because not every store carries them (see Select CVQA in Admin above). Correct answers ding and go green; wrong answers buzz, go red, and show the right bottle. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only) on its start page, like Wine Trivia&rsquo;s: when a game ends, a score that makes the board can be saved there under your name, or with <span class="manual-ui">Sign in to save your score</span> if you&rsquo;re signed out. The board is stored in the shared list (the <span class="manual-ui">guess_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone.</p>
+        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Guess the Wine</span>. Each round shows one wine&rsquo;s <strong>tasting notes</strong>, with its sweetness and style as hints, and four bottles to choose from — <strong>10 rounds</strong>, no timer, so take time to read properly. The wines come from the store you&rsquo;re viewing, and only wines whose notes don&rsquo;t name the brand or product can be the answer (that would give it away). <strong>CVQA bottles</strong> are in the game only while the <span class="manual-ui">Include CVQA</span> box on the start page is ticked — it is ticked by default. Untick it to leave them out entirely, because not every store carries them (see Select CVQA in Admin above). Correct answers ding and go green; wrong answers buzz, go red, and show the right bottle. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only) on its start page, like Wine Trivia&rsquo;s: when a game ends, a score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out you get <span class="manual-ui">Sign in to save your score</span> instead, which holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">guess_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone.</p>
         <p>Typing <span class="manual-ui">cvqa</span> in the main search lists the CVQA bottles.</p>
         <p>The start page also has an <span class="manual-ui">Include CVQA</span> checkbox, ticked by default. Untick it before starting and no CVQA bottle appears in that game — neither as the answer nor as a wrong choice. Play again keeps the setting you last chose.</p>
         <h3>Pairing Quiz</h3>
-        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Pairing Quiz</span>. Each round shows a <strong>dish</strong> and <strong>four of this store&rsquo;s wines</strong> &mdash; pick the one that pairs best. <strong>10 rounds</strong>, no timer, so take time to think. Every answer explains itself: get it right and the explanation says why that wine pairs best; get it wrong and it says why the wine you picked was wrong and why the right one was right. Right answers in a row build a <strong>hot streak</strong>, shown while you play &mdash; one wrong answer resets it to zero, and your best streak of the session is shown at the end. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only), like Wine Trivia&rsquo;s, and each entry shows the best streak of that run too. A score that makes the board can be saved under a typed name, or with <span class="manual-ui">Sign in to save your score</span> (shown only while signed out), which saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">pairing_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone. A question only plays in a store that carries all four of its wines, so the rounds differ from store to store. (Fixed in Version 2026.11.04.21: tapping Pairing Quiz used to open the Food pairing finder instead of the quiz &mdash; the two shared a panel name. They now open separately.) From Version 2026.11.04.110 the quiz has <strong>28 dishes</strong> &mdash; eight new ones are built from the core wines most stores carry, so smaller stores can field a game too. The <span class="manual-ui">Start</span> button shows how many rounds this store can actually field (up to 10); if a store still can&rsquo;t field four rounds, the button greys out and the reason is shown on the start page straight away, instead of after a tap that goes nowhere.</p>
+        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Pairing Quiz</span>. Each round shows a <strong>dish</strong> and <strong>four of this store&rsquo;s wines</strong> &mdash; pick the one that pairs best. <strong>10 rounds</strong>, no timer, so take time to think. Every answer explains itself: get it right and the explanation says why that wine pairs best; get it wrong and it says why the wine you picked was wrong and why the right one was right. Right answers in a row build a <strong>hot streak</strong>, shown while you play &mdash; one wrong answer resets it to zero, and your best streak of the session is shown at the end. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only), like Wine Trivia&rsquo;s, and each entry shows the best streak of that run too. A score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out, <span class="manual-ui">Sign in to save your score</span> (shown only while signed out) holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">pairing_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone. A question only plays in a store that carries all four of its wines, so the rounds differ from store to store. (Fixed in Version 2026.11.04.21: tapping Pairing Quiz used to open the Food pairing finder instead of the quiz &mdash; the two shared a panel name. They now open separately.) From Version 2026.11.04.110 the quiz has <strong>28 dishes</strong> &mdash; eight new ones are built from the core wines most stores carry, so smaller stores can field a game too. The <span class="manual-ui">Start</span> button shows how many rounds this store can actually field (up to 10); if a store still can&rsquo;t field four rounds, the button greys out and the reason is shown on the start page straight away, instead of after a tap that goes nowhere.</p>
         <h3>Winerack Contests</h3>
         <p>Below Wine Trivia in the same tab is <span class="manual-ui">Winerack Contests</span>, marked <strong>Coming soon</strong>. It is a placeholder for now: tapping it just shows a &ldquo;Coming soon&rdquo; note — it does not open a form and does not submit or save anything yet.</p>
         <div class="manual-callout tip"><strong>No sound?</strong> The game&rsquo;s sounds are switched on by your tap on Start (phones require a tap before any sound can play). If it&rsquo;s still quiet, check the phone isn&rsquo;t on silent or turned down — the game itself has no mute switch.</div>
@@ -7336,7 +7326,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.112</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.113</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -13488,10 +13478,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      sees the same board, not a per-phone list. The board (top 3
      players + their scores) shows only on the game's own start
      page, under the Start button; when a finished game's score makes
-     the top 3, the end screen congratulates the player, names
-     the place they attained, and offers a name field — prefilled
-     with their signed-in display name when signed in — whose
-     save writes the score to the shared table.
+     the top 3 places, the end screen congratulates the player,
+     names the place they attained, and offers the save: a
+     signed-in player taps Save and the score is written to the
+     shared table under their sign-in name, while a signed-out
+     player gets a sign-in button that holds the score until
+     they are signed in. There is no name field.
      The table is OPTIONAL, like user_likes / product_changes:
      while it does not exist yet, every call here fails soft —
      the board shows an empty / "coming soon" state and the game
@@ -13510,8 +13502,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var hsSavedThisGame = false;
   var triviaHsCongratsEl = document.getElementById('triviaHsCongrats');
   var triviaHsTitleEl = document.getElementById('triviaHsCongratsTitle');
-  var triviaHsFormEl = document.getElementById('triviaHsForm');
-  var triviaHsNameEl = document.getElementById('triviaHsName');
   var triviaHsSaveEl = document.getElementById('triviaHsSave');
   var triviaHsMsgEl = document.getElementById('triviaHsMsg');
   var triviaHsBoardWrapEl = document.getElementById('triviaHsBoardWrap');
@@ -13532,10 +13522,20 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       var k = hsPlayerKey(r.player_name);
       if(!seen[k]){ seen[k] = true; out.push(r); }
     });
-    return out.slice(0, 3);
+    /* Top 3 PLACES, not top 3 rows (Version 2026.11.04.113,
+       Michael): tied scores share a place, so everyone beaten by
+       fewer than three other players stays on the board — five
+       players on the same score are all tied at that place, and
+       a higher score bumps the whole tied group down together. */
+    return out.filter(function(r){
+      var higher = 0;
+      for(var hi = 0; hi < out.length; hi++){ if(out[hi].score > r.score) higher++; }
+      return higher < 3;
+    });
   }
-  /* Fetch the current top 3 distinct players, best first (ties:
-     earliest first). Resolves with the rows array on success, or
+  /* Fetch the current board — the top 3 places, best first
+     (ties: earliest first; tied players share a place, so the
+     board can hold more than three rows). Resolves with the rows array on success, or
      null when the board could not be read — above all when the
      trivia_high_scores table does not exist yet. Never rejects,
      so callers can always render a graceful state. */
@@ -13549,12 +13549,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   /* The place a new score attains on a board shaped like rows
      (distinct players, already sorted best first): 1 + how many
-     scores on the board beat it. A score makes the top 3 when
-     the board is not full yet, or when it beats the current #3
-     — tying #3 is not enough, because the earlier #3 was set
-     first. The save step below adds the one-spot rule on top:
-     a score that does not beat the player's own best never
-     replaces it. */
+     scores on the board beat it. Tied scores share the place
+     (Version 2026.11.04.113): a score makes the board whenever
+     its place is 3rd or better, even when other players already
+     hold that place with the same score. The save step below
+     adds the one-spot rule on top: a score that does not beat
+     the player's own best never replaces it. */
   function hsPlaceFor(score, rows){
     var place = 1;
     for(var i = 0; i < rows.length; i++){ if(rows[i].score > score) place++; }
@@ -13562,8 +13562,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   function hsQualifies(score, rows){
     if(!(score > 0)) return false;
-    if(rows.length < 3) return true;
-    return score > rows[rows.length - 1].score;
+    return hsPlaceFor(score, rows) <= 3;
   }
   function hsDateText(iso){
     if(!iso) return '';
@@ -13578,12 +13577,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function hsRenderList(listEl, rows, highlightId, table, refresh){
     listEl.innerHTML = '';
     rows.forEach(function(r, i){
+      var place = 1;
+      for(var pi = 0; pi < i; pi++){ if(rows[pi].score > r.score) place++; }
       var li = document.createElement('li');
-      li.className = 'hs-row' + (i === 0 ? ' is-first' : '') +
+      li.className = 'hs-row' + (place === 1 ? ' is-first' : '') +
         (highlightId != null && String(r.id) === String(highlightId) ? ' is-new' : '');
       var rank = document.createElement('span');
       rank.className = 'hs-rank';
-      rank.textContent = '#' + (i + 1);
+      rank.textContent = '#' + place;
       li.appendChild(rank);
       var name = document.createElement('span');
       name.className = 'hs-name';
@@ -13702,19 +13703,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      Called by triviaEnd() every time a game finishes. Resets the
      entry UI for the new game, then checks the shared board:
      table missing → an honest "coming soon" note and nothing
-     more; score makes the top 3 → the congratulation with the
-     place attained and the name field (prefilled with the
-     signed-in display name, editable either way). A score that
-     does not make the board shows nothing extra. */
+     more; score makes the top 3 places → the congratulation
+     with the place attained and either the Save button (signed
+     in — the score saves under the sign-in name) or the
+     sign-in button (signed out). A score that does not make
+     the board shows nothing extra. */
   function hsOnGameEnd(){
     hsSavedThisGame = false;
     triviaHsCongratsEl.hidden = true;
     triviaHsNoteEl.hidden = true;
     triviaHsBoardWrapEl.hidden = true;
-    triviaHsFormEl.hidden = false;
     if(triviaHsSignInEl) triviaHsSignInEl.hidden = true;
     triviaHsSaveEl.disabled = false;
-    triviaHsNameEl.disabled = false;
+    if(triviaHsSaveEl) triviaHsSaveEl.hidden = true;
     hsShowMsg('');
     if(!(trivia.score > 0)) return;
     var finalScore = trivia.score;
@@ -13736,11 +13737,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
       var place = hsPlaceFor(finalScore, rows);
       triviaHsTitleEl.textContent = 'Congratulations! You made #' + place + ' on the High Score board!';
-      triviaHsNameEl.value = authUser ? authDisplayName() : '';
       triviaHsCongratsEl.hidden = false;
-      /* The sign-in button is offered only while signed out */
+      /* Saving needs a sign-in (Version 2026.11.04.113): signed-in
+         players get the Save button, which saves under their
+         sign-in name — there is no name to type. Signed-out
+         players get the sign-in button instead, which holds the
+         score and saves it under their name after sign-in. */
+      if(triviaHsSaveEl) triviaHsSaveEl.hidden = !authUser;
       if(triviaHsSignInEl) triviaHsSignInEl.hidden = !!authUser;
-      triviaHsNameEl.focus();
     });
   }
   /* Save the finished game's score under the entered name, then
@@ -13751,15 +13755,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      nothing else — the game result above still stands. */
   function hsSaveScore(){
     if(hsSavedThisGame) return;
-    var name = cleanDisplayName(triviaHsNameEl.value);
+    if(!authUser) return;
+    var name = cleanDisplayName(authDisplayName());
     if(!name){
-      hsShowMsg('Please enter your name for the board first.');
-      triviaHsNameEl.focus();
+      hsShowMsg('Sign in first — scores are saved under your sign-in name.');
       return;
     }
-    triviaHsNameEl.value = name;
     triviaHsSaveEl.disabled = true;
-    triviaHsNameEl.disabled = true;
     hsShowMsg('Saving your score…');
     /* One spot per player: look up this name's existing rows first
        (the board fetch above only returns the top 3, so a player
@@ -13772,7 +13774,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       var mine = (Array.isArray(all) ? all : []).filter(function(r){ return hsPlayerKey(r.player_name) === hsPlayerKey(name); });
       if(mine.length && mine[0].score >= trivia.score){
         triviaHsSaveEl.disabled = false;
-        triviaHsNameEl.disabled = false;
         hsShowMsg('That score doesn\u2019t beat your best of ' + mine[0].score + ' — the board keeps your best, one spot per player.');
         return null;
       }
@@ -13797,7 +13798,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       if(!saved) return;
       hsSavedThisGame = true;
       var savedId = saved.id;
-      triviaHsFormEl.hidden = true;
+      triviaHsSaveEl.hidden = true;
       hsShowMsg('Saved — you\u2019re on the board!');
       return hsFetchTop3().then(function(rows){
         if(rows && rows.length){
@@ -13806,7 +13807,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           if(savedId != null){
             for(var i = 0; i < rows.length; i++){
               if(String(rows[i].id) === String(savedId)){
-                triviaHsTitleEl.textContent = 'Congratulations! You made #' + (i + 1) + ' on the High Score board!';
+                triviaHsTitleEl.textContent = 'Congratulations! You made #' + hsPlaceFor(rows[i].score, rows) + ' on the High Score board!';
                 break;
               }
             }
@@ -13817,16 +13818,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     }, function(err){
       if(window.console) console.warn('Trivia high score not saved (the trivia_high_scores table may not exist yet):', err);
       triviaHsSaveEl.disabled = false;
-      triviaHsNameEl.disabled = false;
       hsShowMsg('Couldn\u2019t save your score to the board — it may not be set up yet, or the connection dropped. Your game score above still stands.');
     });
   }
-  if(triviaHsFormEl) triviaHsFormEl.addEventListener('submit', function(ev){
-    ev.preventDefault();
+  if(triviaHsSaveEl) triviaHsSaveEl.addEventListener('click', function(){
     hsSaveScore();
-  });
-  if(triviaHsFormEl) triviaHsFormEl.addEventListener('submit', function(){
-    if(triviaHsSignInEl) triviaHsSignInEl.hidden = true;
   });
   if(triviaHsSignInEl) triviaHsSignInEl.addEventListener('click', function(){
     signInToSaveScore('trivia', trivia.score, 0);
@@ -14058,8 +14054,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var GUESS_TABLE = 'guess_high_scores';
   var guessHsCongratsEl = document.getElementById('guessHsCongrats');
   var guessHsTitleEl = document.getElementById('guessHsCongratsTitle');
-  var guessHsFormEl = document.getElementById('guessHsForm');
-  var guessHsNameEl = document.getElementById('guessHsName');
   var guessHsSaveEl = document.getElementById('guessHsSave');
   var guessHsMsgEl = document.getElementById('guessHsMsg');
   var guessHsBoardWrapEl = document.getElementById('guessHsBoardWrap');
@@ -14116,9 +14110,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     guessHsCongratsEl.hidden = true;
     guessHsNoteEl.hidden = true;
     guessHsBoardWrapEl.hidden = true;
-    guessHsFormEl.hidden = false;
     guessHsSaveEl.disabled = false;
-    guessHsNameEl.disabled = false;
+    if(guessHsSaveEl) guessHsSaveEl.hidden = true;
     if(guessHsSignInEl) guessHsSignInEl.hidden = true;
     guessHsShowMsg('');
     if(!(guess.score > 0)) return;
@@ -14138,30 +14131,30 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
       var place = hsPlaceFor(finalScore, rows);
       guessHsTitleEl.textContent = 'Congratulations! You made #' + place + ' on the High Score board!';
-      guessHsNameEl.value = authUser ? authDisplayName() : '';
       guessHsCongratsEl.hidden = false;
-      /* The sign-in button is offered only while signed out */
+      /* Saving needs a sign-in (Version 2026.11.04.113): signed-in
+         players get the Save button, which saves under their
+         sign-in name — there is no name to type. Signed-out
+         players get the sign-in button instead, which holds the
+         score and saves it under their name after sign-in. */
+      if(guessHsSaveEl) guessHsSaveEl.hidden = !authUser;
       if(guessHsSignInEl) guessHsSignInEl.hidden = !!authUser;
-      guessHsNameEl.focus();
     });
   }
   function guessHsSaveScore(){
     if(guessHsSaved) return;
-    var name = cleanDisplayName(guessHsNameEl.value);
+    if(!authUser) return;
+    var name = cleanDisplayName(authDisplayName());
     if(!name){
-      guessHsShowMsg('Please enter your name for the board first.');
-      guessHsNameEl.focus();
+      guessHsShowMsg('Sign in first — scores are saved under your sign-in name.');
       return;
     }
-    guessHsNameEl.value = name;
     guessHsSaveEl.disabled = true;
-    guessHsNameEl.disabled = true;
     guessHsShowMsg('Saving your score…');
     sb(GUESS_TABLE + '?select=id,player_name,score,created_at&order=score.desc,created_at.asc').then(function(all){
       var mine = (Array.isArray(all) ? all : []).filter(function(r){ return hsPlayerKey(r.player_name) === hsPlayerKey(name); });
       if(mine.length && mine[0].score >= guess.score){
         guessHsSaveEl.disabled = false;
-        guessHsNameEl.disabled = false;
         guessHsShowMsg('That score doesn\u2019t beat your best of ' + mine[0].score + ' — the board keeps your best, one spot per player.');
         return null;
       }
@@ -14186,7 +14179,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       if(!saved) return;
       guessHsSaved = true;
       var savedId = saved.id;
-      guessHsFormEl.hidden = true;
+      guessHsSaveEl.hidden = true;
       guessHsShowMsg('Saved — you\u2019re on the board!');
       return guessHsFetchTop3().then(function(rows){
         if(rows && rows.length){
@@ -14195,7 +14188,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           if(savedId != null){
             for(var i = 0; i < rows.length; i++){
               if(String(rows[i].id) === String(savedId)){
-                guessHsTitleEl.textContent = 'Congratulations! You made #' + (i + 1) + ' on the High Score board!';
+                guessHsTitleEl.textContent = 'Congratulations! You made #' + hsPlaceFor(rows[i].score, rows) + ' on the High Score board!';
                 break;
               }
             }
@@ -14206,16 +14199,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     }, function(err){
       if(window.console) console.warn('Guess the Wine high score not saved (the guess_high_scores table may not exist yet):', err);
       guessHsSaveEl.disabled = false;
-      guessHsNameEl.disabled = false;
       guessHsShowMsg('Couldn\u2019t save your score to the board — it may not be set up yet, or the connection dropped. Your game score above still stands.');
     });
   }
-  if(guessHsFormEl) guessHsFormEl.addEventListener('submit', function(ev){
-    ev.preventDefault();
+  if(guessHsSaveEl) guessHsSaveEl.addEventListener('click', function(){
     guessHsSaveScore();
-  });
-  if(guessHsFormEl) guessHsFormEl.addEventListener('submit', function(){
-    if(guessHsSignInEl) guessHsSignInEl.hidden = true;
   });
   if(guessHsSignInEl) guessHsSignInEl.addEventListener('click', function(){
     signInToSaveScore('guess', guess.score, 0);
@@ -14370,8 +14358,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var pairingStartNoteEl = document.getElementById('pairingStartNote');
   var pairingHsCongratsEl = document.getElementById('pairingHsCongrats');
   var pairingHsTitleEl = document.getElementById('pairingHsCongratsTitle');
-  var pairingHsFormEl = document.getElementById('pairingHsForm');
-  var pairingHsNameEl = document.getElementById('pairingHsName');
   var pairingHsSaveEl = document.getElementById('pairingHsSave');
   var pairingHsMsgEl = document.getElementById('pairingHsMsg');
   var pairingHsBoardWrapEl = document.getElementById('pairingHsBoardWrap');
@@ -14571,12 +14557,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   function pqHsRenderList(listEl, rows, highlightId, table, refresh){
     listEl.innerHTML = '';
     rows.forEach(function(r, i){
+      var place = 1;
+      for(var pi = 0; pi < i; pi++){ if(rows[pi].score > r.score) place++; }
       var li = document.createElement('li');
-      li.className = 'hs-row' + (i === 0 ? ' is-first' : '') +
+      li.className = 'hs-row' + (place === 1 ? ' is-first' : '') +
         (highlightId != null && String(r.id) === String(highlightId) ? ' is-new' : '');
       var rank = document.createElement('span');
       rank.className = 'hs-rank';
-      rank.textContent = '#' + (i + 1);
+      rank.textContent = '#' + place;
       li.appendChild(rank);
       var name = document.createElement('span');
       name.className = 'hs-name';
@@ -14647,10 +14635,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     pairingHsCongratsEl.hidden = true;
     pairingHsNoteEl.hidden = true;
     pairingHsBoardWrapEl.hidden = true;
-    pairingHsFormEl.hidden = false;
     if(pairingHsSignInEl) pairingHsSignInEl.hidden = true;
     pairingHsSaveEl.disabled = false;
-    pairingHsNameEl.disabled = false;
+    if(pairingHsSaveEl) pairingHsSaveEl.hidden = true;
     pqHsShowMsg('');
     if(!(pq.score > 0)) return;
     var finalScore = pq.score;
@@ -14669,30 +14656,30 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
       var place = hsPlaceFor(finalScore, rows);
       pairingHsTitleEl.textContent = 'Congratulations! You made #' + place + ' on the High Score board!';
-      pairingHsNameEl.value = authUser ? authDisplayName() : '';
       pairingHsCongratsEl.hidden = false;
-      /* The sign-in button is offered only while signed out */
+      /* Saving needs a sign-in (Version 2026.11.04.113): signed-in
+         players get the Save button, which saves under their
+         sign-in name — there is no name to type. Signed-out
+         players get the sign-in button instead, which holds the
+         score and saves it under their name after sign-in. */
+      if(pairingHsSaveEl) pairingHsSaveEl.hidden = !authUser;
       if(pairingHsSignInEl) pairingHsSignInEl.hidden = !!authUser;
-      pairingHsNameEl.focus();
     });
   }
   function pqHsSaveScore(){
     if(pq.savedThisGame) return;
-    var name = cleanDisplayName(pairingHsNameEl.value);
+    if(!authUser) return;
+    var name = cleanDisplayName(authDisplayName());
     if(!name){
-      pqHsShowMsg('Please enter your name for the board first.');
-      pairingHsNameEl.focus();
+      pqHsShowMsg('Sign in first — scores are saved under your sign-in name.');
       return;
     }
-    pairingHsNameEl.value = name;
     pairingHsSaveEl.disabled = true;
-    pairingHsNameEl.disabled = true;
     pqHsShowMsg('Saving your score\u2026');
     sb(PAIRING_TABLE + '?select=id,player_name,score,best_streak,created_at&order=score.desc,created_at.asc').then(function(all){
       var mine = (Array.isArray(all) ? all : []).filter(function(r){ return hsPlayerKey(r.player_name) === hsPlayerKey(name); });
       if(mine.length && mine[0].score >= pq.score){
         pairingHsSaveEl.disabled = false;
-        pairingHsNameEl.disabled = false;
         pqHsShowMsg('That score doesn\u2019t beat your best of ' + mine[0].score + ' \u2014 the board keeps your best, one spot per player.');
         return null;
       }
@@ -14717,7 +14704,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       if(!saved) return;
       pq.savedThisGame = true;
       var savedId = saved.id;
-      pairingHsFormEl.hidden = true;
+      pairingHsSaveEl.hidden = true;
       pqHsShowMsg('Saved \u2014 you\u2019re on the board!');
       return pqHsFetchTop3().then(function(rows){
         if(rows && rows.length){
@@ -14726,7 +14713,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           if(savedId != null){
             for(var i = 0; i < rows.length; i++){
               if(String(rows[i].id) === String(savedId)){
-                pairingHsTitleEl.textContent = 'Congratulations! You made #' + (i + 1) + ' on the High Score board!';
+                pairingHsTitleEl.textContent = 'Congratulations! You made #' + hsPlaceFor(rows[i].score, rows) + ' on the High Score board!';
                 break;
               }
             }
@@ -14737,7 +14724,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     }, function(err){
       if(window.console) console.warn('Pairing high score not saved (the pairing_high_scores table may not exist yet):', err);
       pairingHsSaveEl.disabled = false;
-      pairingHsNameEl.disabled = false;
       pqHsShowMsg('Couldn\u2019t save your score to the board \u2014 it may not be set up yet, or the connection dropped. Your game score above still stands.');
     });
   }
@@ -14752,12 +14738,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   document.getElementById('pairingQuizClose').addEventListener('click', closePairing);
   document.getElementById('pairingQuizCancel').addEventListener('click', closePairing);
   document.getElementById('pairingDoneBtn').addEventListener('click', closePairing);
-  if(pairingHsFormEl) pairingHsFormEl.addEventListener('submit', function(ev){
-    ev.preventDefault();
+  if(pairingHsSaveEl) pairingHsSaveEl.addEventListener('click', function(){
     pqHsSaveScore();
-  });
-  if(pairingHsFormEl) pairingHsFormEl.addEventListener('submit', function(){
-    if(pairingHsSignInEl) pairingHsSignInEl.hidden = true;
   });
   if(pairingHsSignInEl) pairingHsSignInEl.addEventListener('click', function(){
     signInToSaveScore('pairing', pq.score, pq.bestStreak);
