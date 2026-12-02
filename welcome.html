@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Grapevine — Every wine in the store, right at your fingertips</title>
+<meta name="description" content="Grapevine is the friendly guide to every wine your Wine Rack store carries: prices, sweetness, tasting notes, what's on sample, and more. Free, on iPhone and Android.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Nunito+Sans:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --plum:#5b21b6; --grape:#7c3aed; --ink:#241536; --muted:#5c4a78;
+    --bg:#f3eefc; --panel:#ffffff; --soft:#ece4fb; --line:#d9cbf5;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font-family:"Nunito Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+    font-size:17px;line-height:1.55}
+  .wrap{max-width:860px;margin:0 auto;padding:0 18px 56px}
+  header{text-align:center;padding:52px 12px 8px}
+  h1{font-family:"Marcellus",serif;font-weight:400;font-size:56px;margin:0;color:var(--plum);letter-spacing:.5px}
+  .slogan{font-size:22px;font-weight:800;color:var(--grape);margin:8px 0 0}
+  .lede{max-width:620px;margin:16px auto 0;color:var(--muted);font-size:18px}
+  h2{font-family:"Marcellus",serif;font-weight:400;font-size:31px;color:var(--plum);margin:44px 0 6px;text-align:center}
+  .sub{text-align:center;color:var(--muted);margin:0 auto 20px;max-width:600px}
+  .get{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  @media (max-width:640px){.get{grid-template-columns:1fr} h1{font-size:44px}}
+  .card{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:24px 22px;text-align:center;
+    box-shadow:0 2px 10px rgba(91,33,182,.07)}
+  .card h3{margin:0 0 6px;font-size:21px;color:var(--plum)}
+  .card p{margin:0 0 18px;color:var(--muted);font-size:15.5px}
+  .btn{display:inline-block;background:var(--plum);color:#fff;text-decoration:none;font-weight:800;
+    padding:14px 26px;border-radius:999px;font-size:17px}
+  .btn.alt{background:var(--grape)}
+  .tip{font-size:13.5px;color:var(--muted);margin-top:14px}
+  .feature{display:grid;grid-template-columns:1fr 300px;gap:26px;align-items:center;
+    background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:26px;margin-top:18px;
+    box-shadow:0 2px 10px rgba(91,33,182,.07)}
+  @media (max-width:640px){.feature{grid-template-columns:1fr}}
+  .feature h3{margin:0 0 8px;font-size:22px;color:var(--plum)}
+  .feature p{margin:0;color:var(--muted)}
+  .feature img{width:100%;border-radius:14px;border:1.5px solid var(--line);display:block}
+  .plain{background:var(--panel);border:1.5px solid var(--line);border-radius:18px;padding:8px 26px 18px;margin-top:18px;
+    box-shadow:0 2px 10px rgba(91,33,182,.07)}
+  .plain h3{font-size:20px;color:var(--plum);margin:18px 0 4px}
+  .plain p{margin:0;color:var(--muted)}
+  footer{text-align:center;color:var(--muted);font-size:14px;margin-top:44px}
+  footer a{color:var(--plum);font-weight:700}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <h1>Grapevine</h1>
+    <p class="slogan">Every wine in the store, right at your fingertips.</p>
+    <p class="lede">Grapevine is the friendly guide to the wines your Wine Rack store carries.
+      Look up any bottle in seconds — the price, how sweet or dry it is, what it tastes like,
+      and what it costs at the register. No more guessing, no more hunting for a tag.</p>
+  </header>
+
+  <div class="get">
+    <div class="card">
+      <h3>On iPhone or iPad</h3>
+      <p>Grapevine runs right in your browser — nothing to install.</p>
+      <a class="btn" href="https://halroben8.github.io/wr-product-info/">Open Grapevine</a>
+      <p class="tip">Tip: tap the Share button, then “Add to Home Screen,” and Grapevine sits on your phone like an app.</p>
+    </div>
+    <div class="card">
+      <h3>On Android</h3>
+      <p>Download the app — it takes a moment, and after that it offers its own updates.</p>
+      <a class="btn alt" href="https://halroben8.github.io/wr-product-info/download.html">Download the app</a>
+      <p class="tip">That link always gives you the newest version.</p>
+    </div>
+  </div>
+
+  <h2>What can it do?</h2>
+  <p class="sub">Everything below is free, and you don’t need an account just to look around.</p>
+
+  <div class="feature">
+    <div>
+      <h3>Find any wine, fast</h3>
+      <p>Search by name, grape, or the product’s JDE number. Every wine shows its shelf price
+        <em>and</em> the full register total with tax and deposit worked out for you, plus its
+        sweetness, tannins, and tasting notes — everything you need to answer a customer
+        (or pick a bottle for yourself) with confidence.</p>
+    </div>
+    <img src="welcome-card.jpg" alt="A wine's card in Grapevine, showing its price, register total, tasting notes and backstock">
+  </div>
+
+  <div class="feature">
+    <div>
+      <h3>Scan the barcode</h3>
+      <p>Point your camera at a bottle — or a whole case — and Grapevine brings it straight up.
+        Counting stock in the back room works the same way: scan each case and it tallies for you.</p>
+    </div>
+    <img src="welcome-scan.jpg" alt="Scanning a case's barcode in Grapevine's Inventory mode">
+  </div>
+
+  <div class="feature">
+    <div>
+      <h3>Know what to order</h3>
+      <p>For staff: Grapevine compares what your store sold last week with what’s in the back
+        and lays out what to order, product by product. It also keeps the current impact’s
+        cheat sheet, what’s on sample today, and a food pairing finder close at hand.</p>
+    </div>
+    <img src="welcome-order.jpg" alt="Order recommendations in Grapevine, showing sold, backstock and order quantities">
+  </div>
+
+  <div class="plain">
+    <h3>New to it? Start here</h3>
+    <p>Open Grapevine, pick your store number at the top, and type a wine’s name in the search bar.
+      That’s honestly most of it. Tap any wine to open its notes. The gear in the corner opens
+      Settings, where you’ll find Documents (cheat sheets and what’s on sample), a full built-in
+      manual under the Documents tab, and even a few wine games under Games &amp; Contests.</p>
+    <h3>Light or dark</h3>
+    <p>Grapevine can follow your phone’s light or dark mode, or stay in whichever you prefer —
+      it’s in Settings, under Appearance.</p>
+  </div>
+
+  <footer>
+    <p>Grapevine is created and maintained by Michael Benia, Wine Rack store 358, Kingston.<br>
+      <a href="https://halroben8.github.io/wr-product-info/">Open the app</a> ·
+      <a href="https://halroben8.github.io/wr-product-info/download.html">Download for Android</a></p>
+  </footer>
+
+</div>
+</body>
+</html>
