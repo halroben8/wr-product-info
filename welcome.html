@@ -31,6 +31,16 @@
     border-radius:0 0 30px 30px;box-shadow:0 18px 42px rgba(52,16,96,.35)}
   .hero-icon{width:128px;height:128px;border-radius:30px;margin-bottom:14px;
     box-shadow:0 14px 36px rgba(0,0,0,.38),0 0 0 6px rgba(255,255,255,.16)}
+  .hero-shot{display:block;width:min(320px,82vw);margin:30px auto 0;border-radius:24px;
+    border:6px solid rgba(255,255,255,.92);
+    box-shadow:0 24px 48px rgba(0,0,0,.42),0 0 0 1px rgba(255,255,255,.25),0 0 64px rgba(167,139,250,.45)}
+  .moments{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
+  @media (max-width:640px){.moments{grid-template-columns:1fr}}
+  .moment{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:22px 24px;
+    box-shadow:var(--card-shadow)}
+  .moment .q{font-family:"Marcellus",serif;font-size:23px;color:var(--plum);margin:0 0 6px}
+  .moment .a{margin:0;color:var(--muted)}
+  .moment .a strong{color:var(--ink)}
   .glance{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 28px 16px;margin-top:26px;
     box-shadow:var(--card-shadow)}
   .glance h2{margin-top:0}
@@ -87,12 +97,13 @@
     <img class="hero-icon" src="icon-512.png" alt="Grapevine’s grape icon">
     <h1>Grapevine</h1>
     <p class="slogan">Every wine in the store, right at your fingertips.</p>
-    <p class="lede">Grapevine is a tool made for Wine Rack employees — a friendly guide to every wine
-      your store carries. Look up any bottle in seconds: the price and the full register total, how
-      sweet or dry it is, its tasting notes, tannins and acidity, what’s on sale and what’s on sample
-      today. Scan bottles and cases, count the backstock, get order recommendations built from your
-      store’s own sales, and find the right wine for any meal — all in one place.
+    <p class="lede">A customer asks: “Is it dry?” “What goes with salmon?” “Can I get a case of it?”
+      Grapevine answers in seconds — the details that aren’t on the shelf tag: how sweet or dry a
+      wine is, its tannins and acidity, its tasting notes, and how many cases your store has in
+      the back. A tool made for Wine Rack employees: scan a bottle or a case, see what’s on sample
+      today, count the backstock and know what to order — all in one place.
       No more guessing, no more hunting for a tag.</p>
+    <img class="hero-shot" src="welcome-card.jpg" alt="A wine's card in Grapevine, showing its sweetness, tannins, acidity, tasting notes and backstock">
   </header>
 
   <div class="get">
@@ -110,11 +121,36 @@
     </div>
   </div>
 
+  <h2>Asked at the counter, every day</h2>
+  <p class="sub">The shelf tag can’t answer these. Grapevine can — in seconds, right from your phone.</p>
+  <div class="moments">
+    <div class="moment">
+      <p class="q">“Is it dry?”</p>
+      <p class="a">Every wine shows its <strong>sweetness, tannins and acidity</strong> — the details
+        that aren’t printed on the tag, so you can answer on the spot instead of guessing.</p>
+    </div>
+    <div class="moment">
+      <p class="q">“What goes with salmon?”</p>
+      <p class="a">Type the dish into the <strong>food pairing finder</strong> and get wines your
+        store actually carries, with the reasons each one works.</p>
+    </div>
+    <div class="moment">
+      <p class="q">“Can I get a case of it?”</p>
+      <p class="a">Your store’s <strong>backstock count is right on the wine</strong> — no trip to
+        the back room just to check whether a case is there.</p>
+    </div>
+    <div class="moment">
+      <p class="q">“What’s it like?”</p>
+      <p class="a"><strong>Tasting notes on every bottle</strong>, and what’s on sample today —
+        so you can describe it, or pour them a taste.</p>
+    </div>
+  </div>
+
   <div class="glance">
     <h2>At a glance</h2>
     <ul>
       <li><strong>Every wine your store carries</strong> — one simple list you can sort and filter by price, sweetness, tannins, size and more</li>
-      <li><strong>Both prices</strong> — the shelf price and the full register total, tax and deposit in</li>
+      <li><strong>Both prices</strong> — the shelf price and the full register total, worked out for you</li>
       <li><strong>The hidden details</strong> — sweetness, tannins, acidity, tasting notes, and whether it belongs in the cooler</li>
       <li><strong>Search</strong> by brand, product name, grape variety, size, price or JDE number</li>
       <li><strong>Scan</strong> a bottle or a whole case with your camera — or type the barcode in</li>
@@ -135,11 +171,10 @@
   <div class="feature">
     <div>
       <h3>Find any wine, fast</h3>
-      <p>Search by name, grape, or the product’s JDE number. Every wine shows its shelf price
-        <em>and</em> the full register total with tax and deposit worked out for you — plus the
-        details you can’t find on the shelf tag: how sweet or dry it is, its tannin and acidity
-        levels, and its tasting notes. Everything you need to answer a customer
-        (or pick a bottle for yourself) with confidence.</p>
+      <p>Search by name, grape, or the product’s JDE number. Every wine shows the details you
+        can’t find on the shelf tag: how sweet or dry it is, its tannin and acidity levels, and
+        its tasting notes — plus its shelf price and the full register total. Everything you
+        need to answer a customer (or pick a bottle for yourself) with confidence.</p>
     </div>
     <img src="welcome-card.jpg" alt="A wine's card in Grapevine, showing its price, register total, tasting notes and backstock">
   </div>
