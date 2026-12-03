@@ -77,6 +77,7 @@
     background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:18px;
     box-shadow:var(--card-shadow)}
   @media (max-width:640px){.feature{grid-template-columns:1fr}}
+  .feature.noimg{grid-template-columns:1fr}
   .feature h3{margin:0 0 8px;font-size:22px;color:var(--plum)}
   .feature p{margin:0;color:var(--muted)}
   .feature img{width:100%;border-radius:16px;border:1px solid var(--line);display:block;
@@ -150,7 +151,7 @@
     <h2>At a glance</h2>
     <ul>
       <li><strong>Every wine your store carries</strong> — one simple list you can sort and filter by price, sweetness, tannins, size and more</li>
-      <li><strong>Both prices</strong> — the shelf price and the full register total, worked out for you</li>
+      <li><strong>Both prices</strong> — the shelf price, and the total cost after tax and deposit</li>
       <li><strong>The hidden details</strong> — sweetness, tannins, acidity, tasting notes, and whether it belongs in the cooler</li>
       <li><strong>Search</strong> by brand, product name, grape variety, size, price or JDE number</li>
       <li><strong>Scan</strong> a bottle or a whole case with your camera — or type the barcode in</li>
@@ -168,15 +169,14 @@
   <h2>What can it do?</h2>
   <p class="sub">You don’t need an account just to look around — everything below is the basics.</p>
 
-  <div class="feature">
+  <div class="feature noimg">
     <div>
       <h3>Find any wine, fast</h3>
       <p>Search by name, grape, or the product’s JDE number. Every wine shows the details you
         can’t find on the shelf tag: how sweet or dry it is, its tannin and acidity levels, and
-        its tasting notes — plus its shelf price and the full register total. Everything you
+        its tasting notes — plus its shelf price and the total cost after tax and deposit. Everything you
         need to answer a customer (or pick a bottle for yourself) with confidence.</p>
     </div>
-    <img src="welcome-card.jpg" alt="A wine's card in Grapevine, showing its price, register total, tasting notes and backstock">
   </div>
 
   <div class="feature">
