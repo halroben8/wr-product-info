@@ -22,7 +22,7 @@
   .wrap{max-width:860px;margin:0 auto;padding:0 18px 56px}
   @keyframes rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
   @media (prefers-reduced-motion:no-preference){
-    header,.get,.get3,.glance,.feature,.plain,.moments{animation:rise .6s ease-out both}
+    header,.get3,.glance,.feature,.plain,.moments{animation:rise .6s ease-out both}
   }
   header{text-align:center;margin:0 -18px;padding:58px 26px 64px;color:#fff;
     background:radial-gradient(120% 130% at 18% 0%,#8b5cf6 0%,rgba(139,92,246,0) 55%),
@@ -50,7 +50,6 @@
   .moment .a strong{color:var(--ink)}
   .glance{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:24px 28px 16px;margin-top:26px;
     box-shadow:var(--card-shadow)}
-  .glance h2{margin-top:0}
   .glance ul{list-style:none;margin:0;padding:0;columns:2;column-gap:34px}
   @media (max-width:640px){.glance ul{columns:1}}
   .glance li{position:relative;padding:0 0 10px 24px;color:var(--muted);break-inside:avoid}
@@ -70,9 +69,8 @@
   .sub.lead{font-size:19px;font-weight:800;color:var(--plum)}
   .body{max-width:680px;margin:0 auto 14px;color:var(--muted);text-align:center}
   .body strong{color:var(--ink)}
-  .get{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:26px}
   .get3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px;margin-top:26px}
-  @media (max-width:640px){.get,.get3{grid-template-columns:1fr} h1{font-size:47px} header{padding:46px 20px 58px}}
+  @media (max-width:640px){.get3{grid-template-columns:1fr} h1{font-size:47px} header{padding:46px 20px 58px}}
   .card{background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px 22px;text-align:center;
     box-shadow:var(--card-shadow);transition:transform .18s ease,box-shadow .18s ease}
   .card:hover{transform:translateY(-3px);box-shadow:0 16px 38px rgba(91,33,182,.16),0 3px 8px rgba(91,33,182,.08)}
@@ -83,7 +81,6 @@
     background:var(--panel);border:1px solid var(--line);border-radius:22px;padding:26px;margin-top:18px;
     box-shadow:var(--card-shadow)}
   @media (max-width:640px){.feature{grid-template-columns:1fr}}
-  .feature.noimg{grid-template-columns:1fr}
   .feature h3{margin:0 0 8px;font-size:22px;color:var(--plum)}
   .feature p{margin:0 0 10px;color:var(--muted)}
   .feature p:last-child{margin-bottom:0}
@@ -115,11 +112,10 @@
     <p class="slogan">Everything your store needs. One place. Right at your fingertips.</p>
     <p class="lede strong">Know your wines. Know your inventory. Serve your customers with confidence.</p>
     <p class="lede">Grapevine is a mobile-first tool built specifically for Wine Rack merchants. It brings
-      together the product information, inventory tools, promotional updates, educational resources and
-      store information you need to make your day easier and help customers make informed choices.</p>
-    <p class="lede">Whether you’re answering a customer’s question about a wine, checking whether there’s
-      another case in the back, finding out what’s on sample today or figuring out what to order,
-      Grapevine puts the answers within reach.</p>
+      together the product information, inventory tools, promotional updates, learning resources and store
+      contacts you need — so your day runs easier and your customers get better answers.</p>
+    <p class="lede">Answering a question about a wine, checking for another case in the back, finding out
+      what’s on sample today, figuring out what to order — the answers are within reach.</p>
     <p class="lede kick">Less searching. Less guesswork. More confidence.</p>
     <div class="hero-btns">
       <a class="btn" href="https://halroben8.github.io/wr-product-info/">Open Grapevine</a>
@@ -128,22 +124,21 @@
     <img class="hero-shot" src="welcome-card.jpg" alt="A wine's card in Grapevine, showing its sweetness, tannins, acidity, tasting notes and backstock">
   </header>
 
-  <h2>Your store’s entire wine selection, at your fingertips</h2>
+  <h2>Your store’s entire wine selection, on your phone</h2>
   <p class="sub lead">More than what’s printed on the shelf tag.</p>
   <p class="body">A customer wants to know whether a wine is dry or sweet, whether it’s high in tannins,
-    what it tastes like or whether it would pair well with dinner.</p>
-  <p class="body">The shelf tag can only tell you so much.</p>
-  <p class="body">Grapevine gives you the additional information you need to make recommendations with confidence.</p>
+    what it tastes like, or what it would pair with at dinner. The shelf tag can only tell you so much —
+    Grapevine fills in the rest, so you can recommend with confidence.</p>
   <p class="body"><strong>Every bottle has a story. Know what to tell.</strong></p>
   <div class="glance">
     <ul>
-      <li><strong>Tannins and acidity</strong> — understand the structure and characteristics of each wine</li>
-      <li><strong>Sweetness</strong> — quickly identify where a wine falls on the sweetness scale</li>
-      <li><strong>Tasting notes</strong> — know what to expect before recommending a bottle</li>
-      <li><strong>Grape varieties</strong> — learn what’s in the bottle and where it comes from</li>
-      <li><strong>Dietary information</strong> — identify vegan-friendly and gluten-safe products</li>
-      <li><strong>Food pairings</strong> — find wines that complement what your customers are cooking</li>
-      <li><strong>Pricing</strong> — see the shelf price and the total cost, including applicable tax and deposit</li>
+      <li><strong>Tannins and acidity</strong> — the structure and character of each wine</li>
+      <li><strong>Sweetness</strong> — where a wine falls on the sweetness scale, at a glance</li>
+      <li><strong>Tasting notes</strong> — know what to expect before you recommend a bottle</li>
+      <li><strong>Grape varieties</strong> — what’s in the bottle, and where it comes from</li>
+      <li><strong>Dietary information</strong> — vegan-friendly and gluten-safe products, clearly marked</li>
+      <li><strong>Food pairings</strong> — wines that complement what your customers are cooking</li>
+      <li><strong>Pricing</strong> — the shelf price and the total cost, including tax and deposit</li>
     </ul>
   </div>
   <p class="body" style="margin-top:18px">Everything you need to turn a product question into a confident recommendation.</p>
@@ -152,45 +147,45 @@
   <div class="moments">
     <div class="moment">
       <p class="q">“Is it tannic or smooth?”</p>
-      <p class="a">See tannin and acidity information alongside sweetness and tasting notes.
-        Give customers a better understanding of what they’re buying.</p>
+      <p class="a">Tannin and acidity sit right alongside sweetness and tasting notes, so customers
+        understand what they’re buying before they buy it.</p>
     </div>
     <div class="moment">
       <p class="q">“What wine goes with salmon?”</p>
-      <p class="a">Use the Food Pairing Finder. Enter a dish, ingredient or type of cuisine and
-        discover wines your store actually carries, along with explanations of why they work.</p>
+      <p class="a">The Food Pairing Finder takes a dish, an ingredient or a cuisine and suggests wines
+        your store actually carries — with the reasons each one works.</p>
     </div>
     <div class="moment">
       <p class="q">“Can I get a case?”</p>
-      <p class="a">Check your store’s backstock directly from the product listing. No unnecessary
-        trip to the back room just to find out whether there’s another case available.</p>
+      <p class="a">Your store’s backstock shows right on the product listing. No trip to the back room
+        just to find out whether a case is there.</p>
     </div>
     <div class="moment">
       <p class="q">“What’s on sample today?”</p>
-      <p class="a">Find the current sampling information and know which wines are being featured.
-        Be prepared to talk about the wines customers have the opportunity to taste.</p>
+      <p class="a">Today’s sampling lineup is one tap away, so you’re ready to talk about the wines
+        customers are about to taste.</p>
     </div>
     <div class="moment">
       <p class="q">“What’s on sale?”</p>
-      <p class="a">Find current promotional information, pricing and impact documents in one
-        convenient location. Stay informed about what’s happening in your store.</p>
+      <p class="a">Current promotions, pricing and impact documents live in one place, so you always
+        know what’s happening in your store.</p>
     </div>
   </div>
 
   <h2>Your inventory. Your store. Your numbers.</h2>
-  <p class="sub lead">Make inventory and ordering easier.</p>
-  <p class="body">Grapevine brings product information and inventory tools together to help employees
-    keep track of what’s available and make more informed ordering decisions.</p>
+  <p class="sub lead">Inventory and ordering, made easier.</p>
+  <p class="body">Product information and inventory tools together — so the team can keep track of what’s
+    available and order with a clearer picture.</p>
 
   <div class="feature">
     <div>
       <h3>Scan. Count. Keep track.</h3>
-      <p>Use your phone’s camera to scan individual product barcodes or entire cases.</p>
+      <p>Your phone’s camera scans individual bottles or entire cases.</p>
       <ul>
         <li>Count backstock by scanning cases.</li>
-        <li>Keep inventory records separate for each store.</li>
-        <li>Maintain a history of previous counts.</li>
-        <li>Quickly check how much product is available.</li>
+        <li>Inventory records stay separate for each store.</li>
+        <li>Every count is kept in a history you can look back on.</li>
+        <li>Check how much of a product is available in seconds.</li>
       </ul>
     </div>
     <img src="welcome-scan.jpg" alt="Scanning a case's barcode in Grapevine's Inventory mode">
@@ -199,25 +194,24 @@
   <div class="feature">
     <div>
       <h3>Know what to order.</h3>
-      <p>Grapevine can compare your store’s previous week’s sales against recorded backstock and
-        generate product-by-product order recommendations.</p>
-      <p>See the relevant quantities and JDE product codes to help make ordering decisions.</p>
-      <p>Less manual calculation. Less guesswork. A clearer picture of what your store needs.</p>
+      <p>Grapevine compares your store’s previous week’s sales with the backstock on record and builds
+        product-by-product order recommendations — quantities and JDE product codes included.</p>
+      <p>Less manual calculation. A clearer picture of what your store needs.</p>
     </div>
     <img src="welcome-order.jpg" alt="Order recommendations in Grapevine, showing sold, backstock and order quantities">
   </div>
 
   <h2>Everything happening in your store</h2>
   <p class="sub lead">Stay informed without hunting for information.</p>
-  <p class="body">Important store information shouldn’t be difficult to find. Grapevine brings together
-    useful operational resources so employees can quickly access the information they need.</p>
+  <p class="body">Important store information shouldn’t be hard to find. Grapevine gathers the operational
+    resources employees reach for most into one place.</p>
   <div class="plain">
     <h3>Promotions &amp; Impacts</h3>
-    <p>Access current promotional information, impact cheat sheets and supporting documents.</p>
+    <p>Current promotional information, impact cheat sheets and supporting documents.</p>
     <h3>Daily Sampling</h3>
-    <p>Find out which wines are scheduled for sampling and prepare to introduce them to customers.</p>
+    <p>Which wines are scheduled for sampling, so you can prepare to introduce them to customers.</p>
     <h3>Support Centre</h3>
-    <p>Important Wine Rack contacts are available directly within Grapevine. Access:</p>
+    <p>The important Wine Rack contacts, right inside Grapevine:</p>
     <ul>
       <li>IT Service Desk</li>
       <li>POS software and hardware support</li>
@@ -227,14 +221,14 @@
       <li>Distribution</li>
       <li>Human Resources</li>
     </ul>
-    <p>Tap a phone number to call or an email address to compose a message.</p>
-    <p>No more searching for that small-print contact sheet when you need help.</p>
+    <p>Tap a phone number to call, or an email address to write. No more hunting for that small-print
+      contact sheet when you need help.</p>
   </div>
 
   <h2>Know more about wine. Every day.</h2>
   <p class="sub lead">Learning doesn’t have to stop when training ends.</p>
-  <p class="body">Grapevine includes a built-in Wine Knowledge resource designed to help employees
-    develop their understanding of the products they sell. Explore topics including:</p>
+  <p class="body">A built-in Wine Knowledge resource helps the whole team deepen its understanding of the
+    products on the shelf. Explore topics including:</p>
   <div class="glance">
     <ul>
       <li>The five S’s of wine tasting</li>
@@ -247,15 +241,14 @@
       <li>Major red and white grape varieties</li>
     </ul>
   </div>
-  <p class="body" style="margin-top:18px">Whether you’re new to wine or already knowledgeable, there’s always something more to discover.</p>
+  <p class="body" style="margin-top:18px">New to wine or already knowledgeable — there’s always something more to discover.</p>
 
   <h2>A little friendly competition never hurts</h2>
   <p class="sub lead">Learn while you play.</p>
-  <p class="body">Grapevine also includes interactive wine games designed to make learning enjoyable.</p>
-  <p class="body"><strong>Wine Trivia:</strong> test your wine knowledge against the clock.
-    <strong>Guess the Wine:</strong> identify wines from their tasting notes.
-    <strong>Pairing Quiz:</strong> match wines with the dishes they complement.</p>
-  <p class="body">Challenge yourself, improve your knowledge and see how you compare on the high-score boards.</p>
+  <p class="body">Interactive wine games make learning stick: <strong>Wine Trivia</strong> against the clock,
+    <strong>Guess the Wine</strong> from its tasting notes, and the <strong>Pairing Quiz</strong>, matching
+    wines to the dishes they complement.</p>
+  <p class="body">Challenge yourself, sharpen your knowledge, and see how you stack up on the high-score boards.</p>
 
   <h2>Everything in one place</h2>
   <p class="sub lead">What Grapevine brings together</p>
@@ -279,11 +272,11 @@
       <li>Wine Rack Support Centre contacts</li>
     </ul>
   </div>
-  <p class="body" style="margin-top:18px">One convenient place for the information and tools that make working on the sales floor easier.</p>
+  <p class="body" style="margin-top:18px">One convenient place for the information and tools that make working the sales floor easier.</p>
 
   <h2>Getting started is easy</h2>
   <p class="sub lead">No complicated installation. No account required to explore.</p>
-  <p class="body">Grapevine runs directly in your web browser and works on phones, tablets and computers.</p>
+  <p class="body">Grapevine runs right in your web browser, on phones, tablets and computers.</p>
   <div class="get3">
     <div class="card">
       <h3>Option 1: Open in your browser</h3>
@@ -294,13 +287,13 @@
     <div class="card">
       <h3>Option 2: Add to Home Screen</h3>
       <p>Make Grapevine feel like an app on your phone.</p>
-      <p><strong>iPhone and iPad:</strong> open Grapevine in Safari, tap the Share button and select Add to Home Screen.</p>
-      <p><strong>Android:</strong> open Grapevine in your browser, tap the three-dot menu and select Add to Home Screen.</p>
+      <p><strong>iPhone and iPad:</strong> open Grapevine in Safari, tap the Share button, then Add to Home Screen.</p>
+      <p><strong>Android:</strong> open Grapevine in your browser, tap the three-dot menu, then Add to Home Screen.</p>
     </div>
     <div class="card">
       <h3>Option 3: Download the Android app</h3>
-      <p>Prefer a dedicated Android application? Download the Android version for a more traditional
-        app experience, including its own update process.</p>
+      <p>Prefer a dedicated app? The Android version offers a more traditional app experience,
+        including its own update process.</p>
       <p>The download link always provides the newest version.</p>
       <a class="btn alt" href="download.html">Download for Android</a>
     </div>
@@ -315,8 +308,8 @@
       <li><strong>Explore</strong> the information and tools available.</li>
     </ol>
   </div>
-  <p class="body" style="margin-top:18px">It’s that simple.</p>
-  <p class="body">Grapevine was created to make the information Wine Rack merchants need easier to find, understand and use.</p>
+  <p class="body" style="margin-top:18px">It’s that simple. Grapevine was created to make the information
+    Wine Rack merchants need easier to find, understand and use.</p>
 
   <footer>
     <p>Created and maintained by <strong>Michael Benia</strong><br>
