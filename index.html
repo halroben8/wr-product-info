@@ -290,6 +290,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   /* A product found by scanning is outlined in pink when the list
      jumps to it, so it is obvious which card the scan landed on */
   tr.prow.scan-found{outline:3px solid #ec4899;outline-offset:2px}
+  .not-at-store-bar{background:#b91c1c;color:#fff;font-weight:700;font-size:15px;text-align:center;padding:10px 12px;border-radius:10px;margin:0 0 10px}
   @media (max-width:760px){
     tbody tr.prow.scan-found{outline:none;border:2.5px solid #ec4899}
   }
@@ -5652,7 +5653,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.130</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.131</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5673,7 +5674,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.130</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.131</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6807,7 +6808,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.130</span>
+      <span class="manual-pill accent">Version 2026.11.04.131</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6933,6 +6934,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         </ol>
         <h3>When it recognises the barcode</h3>
         <p>You jump straight to that product: your other filters clear, the wine&rsquo;s brand, name and size appear in the Search box, and the list shows <strong>just that one wine, fully expanded</strong> — as if you had searched for it. Clear the search to restore the full list.</p>
+        <h3>If the store you&rsquo;re viewing doesn&rsquo;t carry it</h3>
+        <p>If the barcode is on file but the store you&rsquo;re viewing doesn&rsquo;t carry that wine, the product still opens, exactly as above — with a <strong>red bar</strong> at the top of its details saying <strong>Not at store</strong> and the store&rsquo;s number. It is information only: while a product is shown that way, its stock controls are off — no backstock stepper, and no availability or cooler settings for it — just as when viewing <strong>All</strong> stores, because this store doesn&rsquo;t carry it. Switch to a store that carries it to work with its stock. (From Version 2026.11.04.131; before that, a message simply said the store didn&rsquo;t carry it and the product didn&rsquo;t open.)</p>
         <h3>“Barcode not on file”</h3>
         <p>If the barcode isn&rsquo;t linked to any product yet, a prompt says so and shows the number you scanned. From there you can:</p>
         <ul>
@@ -7384,7 +7387,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.130</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.131</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -8513,11 +8516,25 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           if(p === null || p > mp) ok = false;
         }
       }
-      if(!storeSets[activeStore].has(row.getAttribute('data-idx'))) ok = false;
+      if(!storeSets[activeStore].has(row.getAttribute('data-idx')) && scanOnlyIdx !== row.getAttribute('data-idx')) ok = false;
       row.style.display = ok ? '' : 'none';
       var d = details[row.getAttribute('data-idx')];
       if(d && (!ok || d.hidden)) { if(!ok){ d.hidden = true; row.setAttribute('aria-expanded','false'); } }
       if(ok) shown++;
+    });
+    rows.forEach(function(row){
+      var bd = details[row.getAttribute('data-idx')];
+      if(!bd) return;
+      var bdetail = bd.querySelector('.detail');
+      if(!bdetail) return;
+      var bbar = bdetail.querySelector('.not-at-store-bar');
+      var bshow = scanOnlyIdx !== null && scanOnlyIdx === row.getAttribute('data-idx') && activeStore !== 'ALL' && !storeSets[activeStore].has(row.getAttribute('data-idx'));
+      if(bshow){
+        if(!bbar){ bbar = document.createElement('div'); bbar.className = 'not-at-store-bar'; bdetail.insertBefore(bbar, bdetail.firstChild); }
+        var btxt = 'Not at store ' + activeStore + ' \u2014 this store does not carry this product.';
+        if(bbar.textContent !== btxt) bbar.textContent = btxt;
+        if(bbar.style.display === 'none') bbar.style.display = '';
+      } else if(bbar && bbar.style.display !== 'none'){ bbar.style.display = 'none'; }
     });
     count.textContent = 'Showing ' + shown + ' of ' + storeSets[activeStore].size + ' products · ' + (activeStore === 'ALL' ? 'All stores' : 'Store ' + activeStore);
     syncFiltersBtn();
@@ -9783,8 +9800,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     closeKebabMenu(false);
     menuRow = row; menuBtn = btn;
     var allView = activeStore === 'ALL';
-    kebabAvailBtn.style.display = allView ? 'none' : '';
-    kebabCoolerBtn.style.display = allView ? 'none' : '';
+    var notCarried = !allView && !(storeSets[activeStore] && storeSets[activeStore].has(row.getAttribute('data-idx')));
+    kebabAvailBtn.style.display = (allView || notCarried) ? 'none' : '';
+    kebabCoolerBtn.style.display = (allView || notCarried) ? 'none' : '';
     kebabAvailBtn.textContent = isUnavail(row)
       ? '✓ Mark available — Store ' + activeStore + ' only'
       : '⊘ Mark unavailable — Store ' + activeStore + ' only';
@@ -10154,8 +10172,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     document.getElementById('f-availability-label').textContent = 'Availability — Store ' + activeStore + ' only';
     document.getElementById('f-cooler-label').textContent = 'In cooler — Store ' + activeStore + ' only';
     var allViewEditor = activeStore === 'ALL';
-    document.getElementById('f-availability').disabled = allViewEditor;
-    document.getElementById('f-cooler').disabled = allViewEditor;
+    var notCarriedEditor = !allViewEditor && !!row && !(storeSets[activeStore] && storeSets[activeStore].has(row.getAttribute('data-idx')));
+    document.getElementById('f-availability').disabled = allViewEditor || notCarriedEditor;
+    document.getElementById('f-cooler').disabled = allViewEditor || notCarriedEditor;
+    if(notCarriedEditor){
+      document.getElementById('editorNote').textContent = 'Price, tasting notes and product info are shared: saving here updates this product for every store that carries it and every user of this app. Availability and In cooler are per store — Store ' + activeStore + ' does not carry this product, so those two settings are off here.';
+    }
     if(allViewEditor){
       document.getElementById('editorNote').textContent = row
         ? 'Price, tasting notes and product info are shared: saving here updates this product for every store that carries it and every user of this app. Availability and In cooler are per store — you are viewing All stores, so those two settings are off here; pick a store to change them for that store.'
@@ -16272,16 +16294,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     tannins.value = ''; maxprice.value = '';
     if(saleToggle) saleToggle.setAttribute('aria-pressed', 'false');
     var inStore = !!(storeSets[activeStore] && storeSets[activeStore].has(row.getAttribute('data-idx')));
-    if(!inStore){
-      /* Not carried by this store: there is no single-item result
-         to show here, so leave no scan filter behind — clear the
-         Search box and show this store's full list as before */
-      scanOnlyIdx = null; scanOnlyQuery = '';
-      q.value = '';
-      apply();
-      syncToast(detailLabel(row) + ' — found, but Store ' + activeStore + ' does not carry it, so it is not in this store\u2019s list.', true);
-      return;
-    }
+    /* Not carried by this store (.131): the product still opens
+       as the single-item result, exactly like a carried scan —
+       apply() lets the scan target through the store filter for
+       this view only and paints the red \u201cNot at store N\u201d bar at
+       the top of its details. Its stock controls stay off while
+       it is shown that way (no backstock stepper, no Mark
+       unavailable / Cooler items, editor store fields disabled),
+       exactly as under All: information only. */
     scanOnlyIdx = row.getAttribute('data-idx');
     q.value = scanSearchText(row);
     scanOnlyQuery = foldAccents(q.value.trim());
@@ -16333,7 +16353,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
     }, 450);
     window.setTimeout(function(){ row.classList.remove('scan-found'); }, 6000);
-    syncToast('Found: ' + detailLabel(row), false);
+    syncToast(inStore ? 'Found: ' + detailLabel(row) : 'Found: ' + detailLabel(row) + ' — not at Store ' + activeStore, false);
   }
 
   function handleScannedCode(raw){
@@ -17901,6 +17921,19 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     var s = '';
     try{ s = activeStore ? String(activeStore) : (localStorage.getItem('wr-current-store') || '358'); }catch(x){ s = '358'; }
     return { store: s, name: n, email: e };
+  };
+  /* .131: the backstock block lives outside this closure, so it
+     asks through this hook whether the store on screen carries
+     a product — a scanned product this store does not carry is
+     information only, with its stock controls off (see
+     jumpToProduct). Any doubt answers true, so the controls are
+     never hidden by mistake. */
+  window.__grapevineStoreHas = function(pid){
+    try{
+      var r = pidRow[pid];
+      if(!r) return true;
+      return !!(storeSets[activeStore] && storeSets[activeStore].has(r.getAttribute('data-idx')));
+    }catch(x){ return true; }
   };
   function authDisplayName(){
     if(!authUser) return '';
@@ -22086,7 +22119,7 @@ window.__gvNativeInventory = true;
 <script>
 /* Backstock lines in product notes + three-dots stepper
    (native copy of the app's injected script). */
-(function(){if(window.__grapevineBackstockObs) { if(window.__grapevineBackstockScan) window.__grapevineBackstockScan(); return; }function bsStoreNow(){ try{ if(typeof activeStore!=='undefined'&&activeStore) return String(activeStore); }catch(e){} try{ return localStorage.getItem('wr-current-store')||'358'; }catch(e){ return '358'; } } function bsNativeCounts(store){ try{ var N=window.GrapevineNative; if(N&&typeof N.getBackstockJsonForStore==='function'){ var o=JSON.parse(N.getBackstockJsonForStore(String(store))||'{}'); return (o&&typeof o==='object')?o:null; } }catch(e){} return null; } function bsCountsFor(store){ var out={}; try{ var sh=(window.__gvSharedBackstock&&window.__gvSharedBackstock[store])||null; if(sh) Object.keys(sh).forEach(function(k){ if(sh[k]>0) out[k]=sh[k]; }); }catch(e){} if(store==='358'){ try{ var br=JSON.parse(window.GrapevineNative.getBackstockJson()||'{}'); Object.keys(br).forEach(function(k){ if(br[k]>0) out[k]=br[k]; }); }catch(e){} return out; } var nat=bsNativeCounts(store); if(nat) Object.keys(nat).forEach(function(k){ if(nat[k]>0) out[k]=nat[k]; }); try{ var o=JSON.parse(localStorage.getItem('gv-backstock-counts-v1:'+store)||'{}'); Object.keys(o).forEach(function(k){ if(o[k]>0) out[k]=o[k]; }); }catch(e){} return out; } function bsPushShared(store,pid,qty){ try{ if(typeof sb!=='function') return; if(qty>0){ sb('store_backstock',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({store_number:store,product_id:pid,qty:qty})}).catch(function(){}); } else { sb('store_backstock?store_number=eq.'+encodeURIComponent(store)+'&product_id=eq.'+encodeURIComponent(pid),{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(function(){}); } }catch(e){} } function bsDelta(pid,delta){ var store=bsStoreNow(); if(store==='ALL') return; if(store==='358'){ try{ window.GrapevineNative.addBackstockDelta(pid,delta); }catch(e){} return; } var c=bsCountsFor(store); var next=(c[pid]||0)+delta; if(next<=0) delete c[pid]; else c[pid]=next; try{ localStorage.setItem('gv-backstock-counts-v1:'+store,JSON.stringify(c)); }catch(e){} try{ var NB=window.GrapevineNative; if(NB&&typeof NB.addBackstockDeltaForStore==='function'){ var natB=bsNativeCounts(store); var nlB=natB?(natB[pid]||0):0; var wantB=next>0?next:0; if(wantB!==nlB) NB.addBackstockDeltaForStore(store,pid,wantB-nlB); } }catch(e){} bsPushShared(store,pid,next>0?next:0); } window.__grapevineBackstockScan=function(){  var store=bsStoreNow();  var counts=bsCountsFor(store);  document.querySelectorAll('tr.drow .detail').forEach(function(d){    var src=d.querySelector('.src');    var m=src?src.textContent.match(/Product ID\s+(\S+)/):null;    var line=d.querySelector('[data-backstock]');    var entry=d.querySelector('.comments-entry');    if(entry&&d.lastElementChild!==entry){ d.appendChild(entry); }    var n=(m&&counts[m[1]])?counts[m[1]]:0;    if(n>0){      if(!line){ line=document.createElement('p'); line.setAttribute('data-backstock','1'); line.style.cssText='font-size:17px;font-weight:800;margin:12px 0 2px;letter-spacing:.2px;'; }      if(entry){ if(line.nextElementSibling!==entry) entry.before(line); } else if(line.previousElementSibling!==src){ src.after(line); }      var unit=(n===1?'case':'cases');      var t='Backstock: '+n+' '+unit;      if(line.textContent!==t) line.innerHTML='<span style="color:#4c1d95">Backstock:</span> '+n+' '+unit;    } else if(line){ line.remove(); }  });  if(window.__grapevineBackstockMenu) window.__grapevineBackstockMenu(counts,store);};window.__grapevineKebabPid=null;document.addEventListener('click',function(ev){ var t=ev.target; var b=t&&t.closest?t.closest('.kebab-btn'):null; if(!b) return; var tr=b.closest('tr'); var src=tr?tr.querySelector('.detail .src'):null; if(!src&&tr&&tr.nextElementSibling) src=tr.nextElementSibling.querySelector('.detail .src'); var m=src?src.textContent.match(/Product ID\s+(\S+)/):null; window.__grapevineKebabPid=m?m[1]:null; if(m){ var sc=function(){ if(window.__grapevineBackstockScan) window.__grapevineBackstockScan(); }; setTimeout(sc,60); setTimeout(sc,350); } },true);window.__grapevineBackstockMenu=function(counts,store){  var menu=document.getElementById('kebabMenu'); if(!menu) return;  if(store==='ALL'){ var rA=menu.querySelector('[data-backstock-menu]'); if(rA) rA.remove(); return; }  var rowEl=menu.querySelector('[data-backstock-menu]');  var pid=window.__grapevineKebabPid;  if(!pid){ if(rowEl) rowEl.remove(); return; }  if(!rowEl){    rowEl=document.createElement('div'); rowEl.setAttribute('data-backstock-menu','1');    rowEl.style.cssText='display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px;border-top:1px solid rgba(140,140,160,.4);';    var lab=document.createElement('span'); lab.innerHTML='<span style="color:#4c1d95;font-weight:800;">Backstock:</span>'; lab.style.cssText='font-size:15px;flex:1;';    var minus=document.createElement('button'); minus.type='button'; minus.textContent='\u2212'; minus.setAttribute('aria-label','Lower backstock'); minus.style.cssText='width:42px;height:42px;min-height:42px;font-size:19px;border-radius:10px;flex:none;';    var cnt=document.createElement('span'); cnt.setAttribute('data-bs-count','1'); cnt.style.cssText='font-size:16px;font-weight:800;min-width:24px;text-align:center;';    var plus=document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label','Raise backstock'); plus.style.cssText='width:42px;height:42px;min-height:42px;font-size:19px;border-radius:10px;flex:none;';    minus.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); bsDelta(window.__grapevineKebabPid,-1); window.__grapevineBackstockScan(); });    plus.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); bsDelta(window.__grapevineKebabPid,1); window.__grapevineBackstockScan(); });    rowEl.appendChild(lab); rowEl.appendChild(minus); rowEl.appendChild(cnt); rowEl.appendChild(plus);    menu.appendChild(rowEl);  }  var n=counts[pid]?counts[pid]:0;  var c=rowEl.querySelector('[data-bs-count]');  var tx=String(n);  if(c&&c.textContent!==tx) c.textContent=tx;};window.__grapevineBackstockObs=new MutationObserver(function(){ window.__grapevineBackstockScan(); });window.__grapevineBackstockObs.observe(document.body,{childList:true,subtree:true});window.__grapevineBackstockScan();})();
+(function(){if(window.__grapevineBackstockObs) { if(window.__grapevineBackstockScan) window.__grapevineBackstockScan(); return; }function bsStoreNow(){ try{ if(typeof activeStore!=='undefined'&&activeStore) return String(activeStore); }catch(e){} try{ return localStorage.getItem('wr-current-store')||'358'; }catch(e){ return '358'; } } function bsNativeCounts(store){ try{ var N=window.GrapevineNative; if(N&&typeof N.getBackstockJsonForStore==='function'){ var o=JSON.parse(N.getBackstockJsonForStore(String(store))||'{}'); return (o&&typeof o==='object')?o:null; } }catch(e){} return null; } function bsCountsFor(store){ var out={}; try{ var sh=(window.__gvSharedBackstock&&window.__gvSharedBackstock[store])||null; if(sh) Object.keys(sh).forEach(function(k){ if(sh[k]>0) out[k]=sh[k]; }); }catch(e){} if(store==='358'){ try{ var br=JSON.parse(window.GrapevineNative.getBackstockJson()||'{}'); Object.keys(br).forEach(function(k){ if(br[k]>0) out[k]=br[k]; }); }catch(e){} return out; } var nat=bsNativeCounts(store); if(nat) Object.keys(nat).forEach(function(k){ if(nat[k]>0) out[k]=nat[k]; }); try{ var o=JSON.parse(localStorage.getItem('gv-backstock-counts-v1:'+store)||'{}'); Object.keys(o).forEach(function(k){ if(o[k]>0) out[k]=o[k]; }); }catch(e){} return out; } function bsPushShared(store,pid,qty){ try{ if(typeof sb!=='function') return; if(qty>0){ sb('store_backstock',{method:'POST',headers:{'Content-Type':'application/json',Prefer:'resolution=merge-duplicates,return=minimal'},body:JSON.stringify({store_number:store,product_id:pid,qty:qty})}).catch(function(){}); } else { sb('store_backstock?store_number=eq.'+encodeURIComponent(store)+'&product_id=eq.'+encodeURIComponent(pid),{method:'DELETE',headers:{Prefer:'return=minimal'}}).catch(function(){}); } }catch(e){} } function bsDelta(pid,delta){ var store=bsStoreNow(); if(store==='ALL') return; try{ if(typeof window.__grapevineStoreHas==='function'&&!window.__grapevineStoreHas(pid)) return; }catch(e){} if(store==='358'){ try{ window.GrapevineNative.addBackstockDelta(pid,delta); }catch(e){} return; } var c=bsCountsFor(store); var next=(c[pid]||0)+delta; if(next<=0) delete c[pid]; else c[pid]=next; try{ localStorage.setItem('gv-backstock-counts-v1:'+store,JSON.stringify(c)); }catch(e){} try{ var NB=window.GrapevineNative; if(NB&&typeof NB.addBackstockDeltaForStore==='function'){ var natB=bsNativeCounts(store); var nlB=natB?(natB[pid]||0):0; var wantB=next>0?next:0; if(wantB!==nlB) NB.addBackstockDeltaForStore(store,pid,wantB-nlB); } }catch(e){} bsPushShared(store,pid,next>0?next:0); } window.__grapevineBackstockScan=function(){  var store=bsStoreNow();  var counts=bsCountsFor(store);  document.querySelectorAll('tr.drow .detail').forEach(function(d){    var src=d.querySelector('.src');    var m=src?src.textContent.match(/Product ID\s+(\S+)/):null;    var line=d.querySelector('[data-backstock]');    var entry=d.querySelector('.comments-entry');    if(entry&&d.lastElementChild!==entry){ d.appendChild(entry); }    var n=(m&&counts[m[1]])?counts[m[1]]:0;    if(n>0){      if(!line){ line=document.createElement('p'); line.setAttribute('data-backstock','1'); line.style.cssText='font-size:17px;font-weight:800;margin:12px 0 2px;letter-spacing:.2px;'; }      if(entry){ if(line.nextElementSibling!==entry) entry.before(line); } else if(line.previousElementSibling!==src){ src.after(line); }      var unit=(n===1?'case':'cases');      var t='Backstock: '+n+' '+unit;      if(line.textContent!==t) line.innerHTML='<span style="color:#4c1d95">Backstock:</span> '+n+' '+unit;    } else if(line){ line.remove(); }  });  if(window.__grapevineBackstockMenu) window.__grapevineBackstockMenu(counts,store);};window.__grapevineKebabPid=null;document.addEventListener('click',function(ev){ var t=ev.target; var b=t&&t.closest?t.closest('.kebab-btn'):null; if(!b) return; var tr=b.closest('tr'); var src=tr?tr.querySelector('.detail .src'):null; if(!src&&tr&&tr.nextElementSibling) src=tr.nextElementSibling.querySelector('.detail .src'); var m=src?src.textContent.match(/Product ID\s+(\S+)/):null; window.__grapevineKebabPid=m?m[1]:null; if(m){ var sc=function(){ if(window.__grapevineBackstockScan) window.__grapevineBackstockScan(); }; setTimeout(sc,60); setTimeout(sc,350); } },true);window.__grapevineBackstockMenu=function(counts,store){  var menu=document.getElementById('kebabMenu'); if(!menu) return;  var pid=window.__grapevineKebabPid;  var notCarried=false;  try{ if(store!=='ALL'&&pid&&typeof window.__grapevineStoreHas==='function'){ notCarried=!window.__grapevineStoreHas(pid); } }catch(e){}  if(store==='ALL'||notCarried){ var rA=menu.querySelector('[data-backstock-menu]'); if(rA) rA.remove(); return; }  var rowEl=menu.querySelector('[data-backstock-menu]');  if(!pid){ if(rowEl) rowEl.remove(); return; }  if(!rowEl){    rowEl=document.createElement('div'); rowEl.setAttribute('data-backstock-menu','1');    rowEl.style.cssText='display:flex;align-items:center;gap:10px;width:100%;box-sizing:border-box;min-height:52px;padding:6px 14px;border-top:1px solid rgba(140,140,160,.4);';    var lab=document.createElement('span'); lab.innerHTML='<span style="color:#4c1d95;font-weight:800;">Backstock:</span>'; lab.style.cssText='font-size:15px;flex:1;';    var minus=document.createElement('button'); minus.type='button'; minus.textContent='\u2212'; minus.setAttribute('aria-label','Lower backstock'); minus.style.cssText='width:42px;height:42px;min-height:42px;font-size:19px;border-radius:10px;flex:none;';    var cnt=document.createElement('span'); cnt.setAttribute('data-bs-count','1'); cnt.style.cssText='font-size:16px;font-weight:800;min-width:24px;text-align:center;';    var plus=document.createElement('button'); plus.type='button'; plus.textContent='+'; plus.setAttribute('aria-label','Raise backstock'); plus.style.cssText='width:42px;height:42px;min-height:42px;font-size:19px;border-radius:10px;flex:none;';    minus.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); bsDelta(window.__grapevineKebabPid,-1); window.__grapevineBackstockScan(); });    plus.addEventListener('click',function(ev){ ev.stopPropagation(); ev.preventDefault(); bsDelta(window.__grapevineKebabPid,1); window.__grapevineBackstockScan(); });    rowEl.appendChild(lab); rowEl.appendChild(minus); rowEl.appendChild(cnt); rowEl.appendChild(plus);    menu.appendChild(rowEl);  }  var n=counts[pid]?counts[pid]:0;  var c=rowEl.querySelector('[data-bs-count]');  var tx=String(n);  if(c&&c.textContent!==tx) c.textContent=tx;};window.__grapevineBackstockObs=new MutationObserver(function(){ window.__grapevineBackstockScan(); });window.__grapevineBackstockObs.observe(document.body,{childList:true,subtree:true});window.__grapevineBackstockScan();})();
 </script>
 <script>
 /* Documents Inventory and Ordering group, Backstock list, Order
