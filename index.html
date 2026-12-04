@@ -5660,7 +5660,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.134</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.135</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5681,7 +5681,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.134</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.135</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -5695,7 +5695,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <div class="settings-tabpanel" id="settingsPanel-games" role="tabpanel" aria-labelledby="settingsTab-games" hidden>
       <div class="settings-actions" style="margin-top:0;margin-bottom:14px">
         <button type="button" class="settings-action" id="wineTriviaGames"><span>Wine Trivia &mdash; 1-minute rapid fire<span class="sa-sub">60 seconds. General wine knowledge &mdash; not Wine Rack questions. Wrong answers cost 3 seconds. No sign-in needed.</span></span></button>
-        <button type="button" class="settings-action" id="guessWineGames"><span>Guess the Wine &mdash; from tasting notes<span class="sa-sub">Read the notes, pick the right bottle from four. Rounds come from this store&rsquo;s Wine Rack wines. No sign-in needed.</span></span></button>
+        <button type="button" class="settings-action" id="guessWineGames"><span>Guess the Wine &mdash; from tasting notes<span class="sa-sub">Read the notes, pick the right bottle from four. Rounds come from Wine Rack wines. No sign-in needed.</span></span></button>
         <button type="button" class="settings-action" id="pairingQuizGames"><span>Pairing Quiz &mdash; which wine with this dish?<span class="sa-sub">Pick the best pairing from four of this store&rsquo;s wines. Every answer explains why. No sign-in needed.</span></span></button>
         <button type="button" class="settings-action" id="reportContestResults" aria-describedby="contestReportSoonMsg"><span>Winerack Contests<span class="sa-sub">Report how a Winerack Contest went &mdash; not open yet</span></span><span class="sa-ext" aria-hidden="true">Coming soon</span></button>
         <p class="contest-soon-msg" id="contestReportSoonMsg" role="status" hidden><strong>Coming soon</strong> &mdash; reporting results of Winerack Contests isn&rsquo;t available yet. There&rsquo;s nothing to submit for now.</p>
@@ -5839,8 +5839,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
 
     <div id="guessStart">
-      <p class="trivia-intro">Read the notes, pick the right bottle from four. Rounds come from this store&rsquo;s Wine Rack wines. No sign-in needed.</p>
+      <p class="trivia-intro">Read the notes, pick the right bottle from four. Rounds come from Wine Rack wines. No sign-in needed.</p>
       <label class="guess-opt" for="guessIncludeCvqa"><input type="checkbox" id="guessIncludeCvqa" checked /> Include CVQA</label>
+      <label class="guess-opt" for="guessStoreOnly"><input type="checkbox" id="guessStoreOnly" /> Current store selection only</label>
       <button type="button" class="btn-save trivia-start-btn" id="guessStartBtn">Start &mdash; 10 rounds</button>
       <p class="hs-note" id="guessStartNote" role="status" hidden></p>
       <!-- The shared High Score board lives on the game's start
@@ -6815,7 +6816,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.134</span>
+      <span class="manual-pill accent">Version 2026.11.04.135</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7259,7 +7260,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <details class="manual-sec" id="manual-games" data-title="Games and Contests — Wine Trivia, Guess the Wine &amp; Pairing Quiz">
       <summary><span class="manual-sec-num">16</span><span class="manual-sec-title"><strong>Games &amp; Contests — Wine Trivia, Guess the Wine &amp; Pairing Quiz</strong><small>The games, in their own Settings tab</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
-        <p>Settings has a fourth tab, <span class="manual-ui">Games &amp; Contests</span>, beside Settings, Documents and Support. It is the home for Grapevine&rsquo;s games — <strong>Wine Trivia — 1-minute rapid fire</strong>, <strong>Guess the Wine</strong> and the <strong>Pairing Quiz</strong>. There is no game button in the header and none in Support; the games live in Games &amp; Contests only. No sign-in is needed to play any of them. From Version 2026.11.04.126, the game descriptions say plainly which questions are which: Wine Trivia&rsquo;s questions are <strong>general wine knowledge</strong>, not Wine Rack questions, while Guess the Wine and the Pairing Quiz are played with this store&rsquo;s own <strong>Wine Rack wines</strong>. From Version 2026.11.04.133 those descriptions &mdash; on the Games &amp; Contests tab and on each game&rsquo;s start page &mdash; are kept to a line or two each, with no round counts: small stores field fewer rounds, so a fixed number would be wrong for them. From Version 2026.11.04.134 the Guess the Wine heading is shortened to &ldquo;Guess the Wine &mdash; from tasting notes&rdquo;.</p>
+        <p>Settings has a fourth tab, <span class="manual-ui">Games &amp; Contests</span>, beside Settings, Documents and Support. It is the home for Grapevine&rsquo;s games — <strong>Wine Trivia — 1-minute rapid fire</strong>, <strong>Guess the Wine</strong> and the <strong>Pairing Quiz</strong>. There is no game button in the header and none in Support; the games live in Games &amp; Contests only. No sign-in is needed to play any of them. From Version 2026.11.04.126, the game descriptions say plainly which questions are which: Wine Trivia&rsquo;s questions are <strong>general wine knowledge</strong>, not Wine Rack questions, while the Pairing Quiz is played with this store&rsquo;s own <strong>Wine Rack wines</strong>. Guess the Wine is played with Wine Rack wines generally; from Version 2026.11.04.135 its start page has a <strong>Current store selection only</strong> toggle that restricts it to this store&rsquo;s wines instead. From Version 2026.11.04.133 those descriptions &mdash; on the Games &amp; Contests tab and on each game&rsquo;s start page &mdash; are kept to a line or two each, with no round counts: small stores field fewer rounds, so a fixed number would be wrong for them. From Version 2026.11.04.134 the Guess the Wine heading is shortened to &ldquo;Guess the Wine &mdash; from tasting notes&rdquo;.</p>
         <h3>How to play</h3>
         <ol>
           <li>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Wine Trivia — 1-minute rapid fire</span>. The game opens as a pop-up.</li>
@@ -7283,7 +7284,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li>The board is stored in the shared list (the <span class="manual-ui">trivia_high_scores</span> table). Until that table has been created, the board simply shows that high scores are coming soon or that no scores are on it yet — and the game itself plays exactly the same either way.</li>
         </ul>
         <h3>Guess the Wine</h3>
-        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Guess the Wine</span>. Each round shows one wine&rsquo;s <strong>tasting notes</strong>, with its sweetness and style as hints, and four bottles to choose from — no timer, so take time to read properly. The wines come from the store you&rsquo;re viewing, and only wines whose notes don&rsquo;t name the brand or product can be the answer (that would give it away). <strong>CVQA bottles</strong> are in the game only while the <span class="manual-ui">Include CVQA</span> box on the start page is ticked — it is ticked by default. Untick it to leave them out entirely, because not every store carries them (see Select CVQA in Admin above). Correct answers ding and go green; wrong answers buzz, go red, and show the right bottle. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only) on its start page, like Wine Trivia&rsquo;s: when a game ends, a score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out you get <span class="manual-ui">Sign in to save your score</span> instead, which holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">guess_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone.</p>
+        <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Guess the Wine</span>. Each round shows one wine&rsquo;s <strong>tasting notes</strong>, with its sweetness and style as hints, and four bottles to choose from — no timer, so take time to read properly. The wines come from the whole Wine Rack list, and only wines whose notes don&rsquo;t name the brand or product can be the answer (that would give it away). Tick <span class="manual-ui">Current store selection only</span> on the start page to play only with the wines the store you&rsquo;re viewing carries. The Start button shows how many rounds the game can actually field in the mode in effect. <strong>CVQA bottles</strong> are in the game only while the <span class="manual-ui">Include CVQA</span> box on the start page is ticked — it is ticked by default. Untick it to leave them out entirely, because not every store carries them (see Select CVQA in Admin above). Correct answers ding and go green; wrong answers buzz, go red, and show the right bottle. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only) on its start page, like Wine Trivia&rsquo;s: when a game ends, a score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out you get <span class="manual-ui">Sign in to save your score</span> instead, which holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">guess_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone.</p>
         <p>Typing <span class="manual-ui">cvqa</span> in the main search lists the CVQA bottles.</p>
         <p>The start page also has an <span class="manual-ui">Include CVQA</span> checkbox, ticked by default. Untick it before starting and no CVQA bottle appears in that game — neither as the answer nor as a wrong choice. Play again keeps the setting you last chose.</p>
         <h3>Pairing Quiz</h3>
@@ -7394,7 +7395,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.134</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.135</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -13985,8 +13986,10 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      A second game in Games & Contests, beside Wine Trivia. Each
      round shows one wine's tasting notes (plus its sweetness and
      style as hints) and four bottles to choose from, in a 2x2
-     grid like trivia. The wines come from the store being viewed
-     — only products that store carries, that have tasting notes
+     grid like trivia. The wines come from Wine Rack wines generally
+     (the whole list), or — while the "Current store selection
+     only" toggle on the start page is ticked — only products
+     the store being viewed carries. Either way a wine needs tasting notes
      long enough to play with, and whose notes do NOT name the
      brand or product (that would give the answer away). The same
      brand+product never appears twice in one round, even in a
@@ -14011,7 +14014,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var guessFeedbackEl = document.getElementById('guessFeedback');
   var guessStartNoteEl = document.getElementById('guessStartNote');
   var guess = { playing:false, locked:false, deck:[], pos:0, current:null,
-    score:0, answered:0, best:0, advanceId:null, returnFocus:null, includeCvqa:true };
+    score:0, answered:0, best:0, advanceId:null, returnFocus:null, includeCvqa:true, storeOnly:false };
+  ['guessIncludeCvqa','guessStoreOnly'].forEach(function(id){ var el = document.getElementById(id); if(el) el.addEventListener('change', guessRefreshStartBtn); });
   function guessRowInfo(row){
     var d = details[row.getAttribute('data-idx')];
     var notesEl = d ? d.querySelector('.notes') : null;
@@ -14029,7 +14033,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   function guessLabel(info){ return info.brand + ' ' + info.product + ' (' + info.size + ')'; }
   function guessBuildPool(){
-    var store = storeSets[activeStore];
+    var store = guess.storeOnly ? storeSets[activeStore] : storeSets['ALL'];
     if(!store) return [];
     return rows.filter(function(row){
       if(!store.has(row.getAttribute('data-idx'))) return false;
@@ -14052,6 +14056,16 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     guessPlayEl.hidden = which !== 'play';
     guessEndEl.hidden = which !== 'end';
   }
+  function guessRefreshStartBtn(){
+    var btn = document.getElementById('guessStartBtn');
+    if(!btn) return;
+    var includeBox = document.getElementById('guessIncludeCvqa');
+    guess.includeCvqa = !includeBox || includeBox.checked;
+    var storeBox = document.getElementById('guessStoreOnly');
+    guess.storeOnly = !!(storeBox && storeBox.checked);
+    var n = Math.min(GUESS_ROUNDS, guessBuildPool().length);
+    btn.textContent = 'Start \u2014 ' + n + (n === 1 ? ' round' : ' rounds');
+  }
   function openGuess(fromEl){
     if(!guessOverlay) return;
     guess.returnFocus = fromEl || null;
@@ -14063,6 +14077,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     guessRoundEl.textContent = '—';
     guessStartNoteEl.hidden = true;
     guessShowScreen('start');
+    guessRefreshStartBtn();
     guessHsRenderStartBoard();
     guessOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -14083,9 +14098,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(guess.advanceId){ clearTimeout(guess.advanceId); guess.advanceId = null; }
     var includeBox = document.getElementById('guessIncludeCvqa');
     guess.includeCvqa = !includeBox || includeBox.checked;
+    var storeBox = document.getElementById('guessStoreOnly');
+    guess.storeOnly = !!(storeBox && storeBox.checked);
     var pool = triviaShuffle(guessBuildPool());
     if(pool.length < 4){
-      guessStartNoteEl.textContent = 'Not enough wines with tasting notes in this store to play yet — try another store, or add tasting notes to more products first.';
+      guessStartNoteEl.textContent = guess.storeOnly ? 'Not enough wines with tasting notes in this store to play yet — untick Current store selection only to play with Wine Rack wines generally.' : 'Not enough wines with tasting notes to play yet.';
       guessStartNoteEl.hidden = false;
       return;
     }
