@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.142",
-  "versionCode": 2026110542,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.142/Grapevine-2026.11.04.142.apk",
-  "notes": "Wine Rack Contests now shows the contest running now \u2014 the Uncork the Holiday Challenge, with how a store qualifies and the December prizes."
+  "versionName": "2026.11.04.143",
+  "versionCode": 2026110543,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.143/Grapevine-2026.11.04.143.apk",
+  "notes": "Wine Rack Contests: the Uncork results no longer point to the Sales App or Power BI - the standings are shown right in the section and updated as contest news comes in."
 }
