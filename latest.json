@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.140",
-  "versionCode": 2026110540,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.140/Grapevine-2026.11.04.140.apk",
-  "notes": "The tag picker entry in Documents is now just called Romance tags, and Check for updates no longer appears on the web version - it belongs to the installed app only."
+  "versionName": "2026.11.04.141",
+  "versionCode": 2026110541,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.141/Grapevine-2026.11.04.141.apk",
+  "notes": "Documents now has just the one Romance tags entry: tap it, pick a wine from the list, and get that single tag on its own. The all-in-one tags PDF entry is gone."
 }
