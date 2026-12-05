@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.144",
-  "versionCode": 2026110544,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.144/Grapevine-2026.11.04.144.apk",
-  "notes": "Wine Rack Contests: the Results section now shows only the results - no wording about where standings live or how they are updated."
+  "versionName": "2026.11.04.145",
+  "versionCode": 2026110545,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.145/Grapevine-2026.11.04.145.apk",
+  "notes": "Wine Rack Contests: the block under the Uncork results (the standings note, the Updated date line and the Sales App tracker line) is removed entirely - the results stand on their own."
 }
