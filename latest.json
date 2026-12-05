@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.148",
-  "versionCode": 2026110548,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.148/Grapevine-2026.11.04.148.apk",
-  "notes": "New: Report missing barcode in the \"Barcode not on file\" prompt - tell us which product you were scanning and the report goes to a shared list so the barcode can be added. Also fixes the View ordering logic dialogue, whose Close button could leave it on screen."
+  "versionName": "2026.11.04.149",
+  "versionCode": 2026110549,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.149/Grapevine-2026.11.04.149.apk",
+  "notes": "App Contact now has a Send a message form: signed-in users are identified automatically; signed-out users add a return email (required to send). Messages go to Michael. Also includes the Report missing barcode button and the ordering-logic dialogue fix from .148."
 }
