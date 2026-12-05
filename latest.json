@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.139",
-  "versionCode": 2026110539,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.139/Grapevine-2026.11.04.139.apk",
-  "notes": "Documents: the full impact PDFs now sit together in their own section and the cheat sheets together in theirs - no longer mixed together, in a single store view and under All."
+  "versionName": "2026.11.04.140",
+  "versionCode": 2026110540,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.140/Grapevine-2026.11.04.140.apk",
+  "notes": "The tag picker entry in Documents is now just called Romance tags, and Check for updates no longer appears on the web version - it belongs to the installed app only."
 }

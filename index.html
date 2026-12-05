@@ -5660,7 +5660,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.139</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.140</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5677,13 +5677,13 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <button type="button" class="settings-action" id="currentCheatSheet"><span><span id="cheatBtnLabel">P8 Impact Cheat Sheet</span><span class="sa-sub" id="cheatBtnSub">Current impact &mdash; key dates, sampling, must-do actions and promo notes for Oct 12&ndash;Nov 8</span></span></button>
         <p class="docs-note" id="impactNote" hidden></p>
         <a class="settings-action" href="Romance-Tags.pdf" target="_blank" rel="noopener"><span>Romance tags<span class="sa-sub">Every saved romance tag in one document &mdash; tasting notes, sweetness, richness and sugar for 189 tags &middot; PDF</span></span><span class="sa-ext" aria-hidden="true">PDF &#8599;</span></a>
-        <button type="button" class="settings-action" id="tagPickBtn"><span>Pick a single romance tag<span class="sa-sub">Search all 189 tags by brand or product and open just the one you want &mdash; sized for printing like the original tags</span></span></button>
+        <button type="button" class="settings-action" id="tagPickBtn"><span>Romance tags<span class="sa-sub">Search all 189 tags by brand or product and open just the one you want &mdash; sized for printing like the original tags</span></span></button>
         <div class="loved-group">
           <button type="button" class="settings-action loved-head" id="lovedWinesBtn" aria-expanded="false" aria-controls="lovedWinesList"><span>Loved wines<span class="sa-sub">Every wine someone has loved, most loved first — tap one to open it</span></span></button>
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.139</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.140</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6555,7 +6555,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 <div class="editor-overlay" id="tagOverlay" hidden>
   <div class="editor-panel cheat-panel" role="dialog" aria-modal="true" aria-labelledby="tagTitle">
     <div class="editor-head">
-      <h2 id="tagTitle">Pick a romance tag</h2>
+      <h2 id="tagTitle">Romance tags</h2>
       <button type="button" class="editor-x" id="tagClose" aria-label="Close romance tag picker">&times;</button>
     </div>
     <input type="search" id="tagSearch" placeholder="Search by brand or product&hellip;" aria-label="Search romance tags" style="width:100%;box-sizing:border-box;padding:10px 12px;margin:4px 0 8px;border:1px solid var(--line,#ddd);border-radius:10px;font:inherit">
@@ -6833,7 +6833,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.139</span>
+      <span class="manual-pill accent">Version 2026.11.04.140</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7116,7 +7116,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li><strong>This manual</strong> — the web version you&rsquo;re reading now, plus the <strong>Manual.pdf</strong> for printing. Same content, same version number as the app.</li>
           <li><strong>Impact for this store</strong> — only the impact for this store&rsquo;s type and build shows here: the Current Impact Cheat Sheet (the one-page sheet for the impact running right now), the full impact PDFs for its periods. A Loblaws fully built store sees the Legacy Loblaws impact (P8/P9/P10); New Loblaws, Legacy Sobeys, Metro, Farm Boy, Longo&rsquo;s and FreshCo stores each see their own banner&rsquo;s P10 impact; Sobeys and Foodland share one impact per build (fully built or pallet); a Non-boutique store sees the Non-Boutique impact either way. A type or build with no impact loaded yet sees a note saying so instead (§5). Under <strong>All</strong>, Documents instead lists <strong>every impact that is available</strong> — every store type and build whose period has not ended — each entry labelled with the store types and build it belongs to (from Version 2026.11.04.136), with the cheat sheets collected in their own section below the PDFs (from Version 2026.11.04.139). A single store&rsquo;s view is unchanged.</li>
         </ul>
-        <p>From Version 2026.11.04.64 the tab runs in a settled order: <strong>What&rsquo;s on sample today?</strong> first, then the impact documents &mdash; the full impact PDFs and the current cheat sheet &mdash; grouped together with no gaps between them &mdash; and in period order from Version 2026.11.04.92, the full impact PDFs together in their own section and the cheat sheets together in theirs, never interleaved (from Version 2026.11.04.139 &mdash; every listed period&rsquo;s cheat sheet present from Version 2026.11.04.93) &mdash; then <strong>Loved wines</strong>, then the <strong>Inventory and Ordering</strong> group (Backstock list and Order recommendations together, &sect;18), and finally this manual, unchanged. From Version 2026.11.04.137 the tab also carries <strong>Romance tags</strong>, right after the impact documents: one downloadable PDF of every saved romance tag (189 tags), each with its tasting notes, sweetness, richness and sugar, as printed on the tag. Beside it, <strong>Pick a single romance tag</strong> opens a searchable list of all 189 tags &mdash; tap one to open just that tag on its own, sized for printing like the original tags (from Version 2026.11.04.138). From Version 2026.11.04.117, an impact whose run crosses New Year shows both years in its entries (for example Nov 30, 2026&ndash;Jan 3, 2027), so the range can&rsquo;t be misread.</p>
+        <p>From Version 2026.11.04.64 the tab runs in a settled order: <strong>What&rsquo;s on sample today?</strong> first, then the impact documents &mdash; the full impact PDFs and the current cheat sheet &mdash; grouped together with no gaps between them &mdash; and in period order from Version 2026.11.04.92, the full impact PDFs together in their own section and the cheat sheets together in theirs, never interleaved (from Version 2026.11.04.139 &mdash; every listed period&rsquo;s cheat sheet present from Version 2026.11.04.93) &mdash; then <strong>Loved wines</strong>, then the <strong>Inventory and Ordering</strong> group (Backstock list and Order recommendations together, &sect;18), and finally this manual, unchanged. From Version 2026.11.04.137 the tab also carries <strong>Romance tags</strong>, right after the impact documents: one downloadable PDF of every saved romance tag (189 tags), each with its tasting notes, sweetness, richness and sugar, as printed on the tag. Beside it, <strong>Romance tags</strong> opens a searchable list of all 189 tags &mdash; tap one to open just that tag on its own, sized for printing like the original tags (from Version 2026.11.04.138). From Version 2026.11.04.117, an impact whose run crosses New Year shows both years in its entries (for example Nov 30, 2026&ndash;Jan 3, 2027), so the range can&rsquo;t be misread.</p>
         <div class="manual-callout tip"><strong>Which manual should you open?</strong>On your phone, the web manual — text fits your screen and search works. The PDF is for the printer: fixed pages, made for paper.</div>
       </div>
     </details>
@@ -7412,7 +7412,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.139</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.140</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -22271,6 +22271,22 @@ window.addEventListener('focus',function(){ gvRefreshSharedCounts(gvStore()); })
   document.getElementById('tagCancel').addEventListener('click', close);
   ov.addEventListener('click', function(e){ if(e.target === ov) close(); });
   search.addEventListener('input', function(){ render(search.value); });
+})();
+</script>
+<script>
+/* Check for updates belongs to the installed app only — on the web
+   the page is always current (Michael, 2026-12-05). The documents
+   code already shows the row only with the native bridge; this
+   page-native guard keeps it hidden without one, regardless. */
+(function(){
+  function gvHideWebUpdateRow(){
+    var row = document.getElementById('updateCheckSetting');
+    if(!row) return;
+    var N = window.GrapevineNative;
+    if(!N || typeof N.checkForUpdates !== 'function') row.hidden = true;
+  }
+  gvHideWebUpdateRow();
+  document.addEventListener('DOMContentLoaded', gvHideWebUpdateRow);
 })();
 </script>
 </body>
