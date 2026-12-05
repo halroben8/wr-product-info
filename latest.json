@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.147",
-  "versionCode": 2026110547,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.147/Grapevine-2026.11.04.147.apk",
-  "notes": "Order recommendations: a small \"View ordering logic\" link opens a dialogue explaining how the recommendations are worked out - the rule, backorders, per-store rate of sale, and the future plans (labelled as future)."
+  "versionName": "2026.11.04.148",
+  "versionCode": 2026110548,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.148/Grapevine-2026.11.04.148.apk",
+  "notes": "Scanner: the \"Barcode not on file\" dialogue gains a \"Report missing barcode\" option - say which product you were scanning and the report (barcode, store, your name if signed in) goes to a shared list to be picked up and added."
 }

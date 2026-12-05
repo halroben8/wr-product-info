@@ -5663,7 +5663,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.147</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.148</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5685,7 +5685,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.147</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.148</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6850,7 +6850,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.147</span>
+      <span class="manual-pill accent">Version 2026.11.04.148</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -6983,6 +6983,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <ul>
           <li>Pick the right product from the list and tap <span class="manual-ui">Link barcode</span> — the link saves to the shared list, so that barcode works on everyone&rsquo;s phone from then on.</li>
           <li>Tap <span class="manual-ui">Add as a new product</span> if the wine isn&rsquo;t listed at all (§8).</li>
+          <li>Tap <span class="manual-ui">Report missing barcode</span> (from Version 2026.11.04.148) if the bottle should be on the list but its barcode matches nothing &mdash; say, a bottle whose printed barcode differs from the one on file. You are asked which product you are trying to scan; type what you know and send. The report &mdash; the barcode, what you typed, your store, and your name if you are signed in &mdash; goes to a shared list where it can be picked up and the barcode added to the list in the background, with no app update needed once the data is in. The dialogue confirms <em>Reported.</em> when it has gone through.</li>
           <li>Tap <span class="manual-ui">Cancel</span> to do neither.</li>
         </ul>
         <h3>Camera can&rsquo;t read it?</h3>
@@ -7432,7 +7433,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.147</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.148</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7749,7 +7750,18 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="editor-note">Pick the product it belongs to to link it, so the next scan goes straight to that product.</p>
     <input id="scanLinkSearch" class="scanlink-search" type="search" autocomplete="off" placeholder="Search by brand, product or size&hellip;" aria-label="Search products to link" />
     <div class="scanlink-list" id="scanLinkList" role="listbox" aria-label="Pick the product this barcode belongs to" tabindex="-1"></div>
-    <div class="editor-actions">
+    <div id="scanLinkReportBox" hidden>
+      <p class="editor-note" style="margin-top:0"><label for="scanLinkReportText">Which product are you trying to scan?</label></p>
+      <input id="scanLinkReportText" class="scanlink-search" type="text" autocomplete="off" placeholder="Product name, size &mdash; anything you know" aria-label="Which product are you trying to scan?" />
+      <p class="editor-note" id="scanLinkReportMsg" hidden></p>
+      <div class="editor-actions">
+        <button type="button" class="btn-ghost" id="scanLinkReportBack">Back</button>
+        <button type="button" class="btn-save" id="scanLinkReportSend">Send report</button>
+        <button type="button" class="btn-save" id="scanLinkReportDone" hidden>Done</button>
+      </div>
+    </div>
+    <div class="editor-actions" id="scanLinkMainActions">
+      <button type="button" class="btn-ghost" id="scanLinkReport">Report missing barcode</button>
       <button type="button" class="btn-ghost" id="scanLinkAddNew">Add as a new product</button>
       <button type="button" class="btn-ghost" id="scanLinkCancel">Cancel</button>
       <button type="button" class="btn-save" id="scanLinkSave" disabled>Link barcode</button>
@@ -17455,6 +17467,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   function closeScanLink(){
     if(scanLinkOverlay.hidden) return;
+    showScanReport(false);
     scanLinkOverlay.hidden = true;
     pendingBarcode = '';
     scanLinkRow = null;
@@ -17498,6 +17511,66 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
        field, so saving the editor saves the link with it */
     document.getElementById('f-barcode').value = code;
     updateBarcodeStatus();
+  });
+
+  /* ----- Report missing barcode (.148) -----
+     For the bottle whose barcode matches nothing on the list and
+     isn't a link-the-user-can-make: the report goes to the shared
+     missing_barcode_reports table (barcode, what they typed, the
+     store they were on, who they are if signed in, and when), so
+     it can be picked up and the product/barcode added to the list
+     in the background — no app update needed once the data is in. */
+  var scanLinkReportBox = document.getElementById('scanLinkReportBox');
+  var scanLinkReportText = document.getElementById('scanLinkReportText');
+  var scanLinkReportMsg = document.getElementById('scanLinkReportMsg');
+  var scanLinkReportSend = document.getElementById('scanLinkReportSend');
+  var scanLinkReportDone = document.getElementById('scanLinkReportDone');
+  var scanLinkMainActions = document.getElementById('scanLinkMainActions');
+  function showScanReport(show){
+    if(!scanLinkReportBox) return;
+    scanLinkReportBox.hidden = !show;
+    if(scanLinkSearch) scanLinkSearch.hidden = show;
+    if(scanLinkList) scanLinkList.hidden = show;
+    if(scanLinkMainActions) scanLinkMainActions.hidden = show;
+    if(show){
+      scanLinkReportMsg.hidden = true;
+      scanLinkReportText.value = '';
+      scanLinkReportText.hidden = false;
+      scanLinkReportSend.hidden = false;
+      scanLinkReportDone.hidden = true;
+      scanLinkReportText.focus();
+    }
+  }
+  document.getElementById('scanLinkReport').addEventListener('click', function(){ showScanReport(true); });
+  document.getElementById('scanLinkReportBack').addEventListener('click', function(){ showScanReport(false); });
+  scanLinkReportDone.addEventListener('click', closeScanLink);
+  scanLinkReportSend.addEventListener('click', function(){
+    var desc = scanLinkReportText.value.trim();
+    if(!desc){
+      scanLinkReportMsg.textContent = 'Tell us which product it is, then send.';
+      scanLinkReportMsg.hidden = false;
+      scanLinkReportText.focus();
+      return;
+    }
+    var reporter = '';
+    try{ if(authUser) reporter = authDisplayName() || authUser.email || ''; }catch(e){}
+    scanLinkReportSend.disabled = true;
+    sb('missing_barcode_reports', { method: 'POST', prefer: 'return=minimal',
+      body: { barcode: pendingBarcode, description: desc,
+              store_number: String(typeof activeStore !== 'undefined' ? activeStore : ''),
+              reporter: reporter || null } }).then(function(){
+      scanLinkReportSend.disabled = false;
+      scanLinkReportText.hidden = true;
+      scanLinkReportSend.hidden = true;
+      scanLinkReportDone.hidden = false;
+      scanLinkReportMsg.textContent = 'Reported.';
+      scanLinkReportMsg.hidden = false;
+    }, function(err){
+      scanLinkReportSend.disabled = false;
+      if(window.console) console.warn('Missing-barcode report failed:', err);
+      scanLinkReportMsg.textContent = 'Couldn\u2019t send the report \u2014 check your connection and try again.';
+      scanLinkReportMsg.hidden = false;
+    });
   });
 
   /* ---------- Shared list — Supabase ----------
