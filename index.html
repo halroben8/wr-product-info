@@ -400,14 +400,16 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .docs-note{margin:0;padding:12px 14px;border:1.5px dashed var(--line);border-radius:12px;
     font-size:14px;font-weight:600;line-height:1.55;color:var(--ink);background:var(--panel)}
   .docs-note[hidden]{display:none !important}
-  /* "Coming soon" note in Games & Contests — shown in place when
-     the Report results of Winerack Contests placeholder is tapped.
-     It submits nothing; it only tells the user it is coming soon. */
-  .contest-soon-msg{margin:0;padding:12px 14px;border:1.5px dashed var(--plum2);border-radius:12px;
-    font-size:14.5px;font-weight:650;line-height:1.55;color:var(--ink);background:var(--violet-soft)}
-  .contest-soon-msg[hidden]{display:none !important}
-  .contest-soon-msg strong{color:var(--plum)}
-  :root[data-theme="dark"] .contest-soon-msg strong{color:var(--lilac)}
+  /* Current-contest panel in Games & Contests — shown in place when
+     the Wine Rack Contests entry is tapped. Information only: it
+     submits nothing and syncs nothing. */
+  .contest-info{margin:0;padding:12px 14px;border:1.5px dashed var(--plum2);border-radius:12px;
+    font-size:14.5px;line-height:1.55;color:var(--ink);background:var(--violet-soft)}
+  .contest-info[hidden]{display:none !important}
+  .contest-info h4{margin:0 0 6px;font-size:15.5px;color:var(--plum)}
+  :root[data-theme="dark"] .contest-info h4{color:var(--lilac)}
+  .contest-info p{margin:0 0 8px}
+  .contest-info p:last-child{margin-bottom:0}
   .settings-action .sa-sub{display:block;font-size:13px;font-weight:500;color:var(--muted);margin-top:1px}
   /* Full-document links in Settings (Full P8 / P9 Impact PDFs and the
      Product Info Manual) are <a> elements wearing .settings-action.
@@ -5660,7 +5662,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.141</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.142</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5682,7 +5684,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.141</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.142</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -5698,8 +5700,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <button type="button" class="settings-action" id="wineTriviaGames"><span>Wine Trivia &mdash; 1-minute rapid fire<span class="sa-sub">60 seconds. General wine knowledge &mdash; not Wine Rack questions. Wrong answers cost 3 seconds. No sign-in needed.</span></span></button>
         <button type="button" class="settings-action" id="guessWineGames"><span>Guess the Wine &mdash; from tasting notes<span class="sa-sub">Read the notes, pick the right bottle from four. Rounds come from Wine Rack wines. No sign-in needed.</span></span></button>
         <button type="button" class="settings-action" id="pairingQuizGames"><span>Pairing Quiz &mdash; which wine with this dish?<span class="sa-sub">Pick the best pairing from four of this store&rsquo;s wines. Every answer explains why. No sign-in needed.</span></span></button>
-        <button type="button" class="settings-action" id="reportContestResults" aria-describedby="contestReportSoonMsg"><span>Winerack Contests<span class="sa-sub">Report how a Winerack Contest went &mdash; not open yet</span></span><span class="sa-ext" aria-hidden="true">Coming soon</span></button>
-        <p class="contest-soon-msg" id="contestReportSoonMsg" role="status" hidden><strong>Coming soon</strong> &mdash; reporting results of Winerack Contests isn&rsquo;t available yet. There&rsquo;s nothing to submit for now.</p>
+        <button type="button" class="settings-action" id="wineRackContests" aria-expanded="false" aria-controls="contestInfo"><span>Wine Rack Contests<span class="sa-sub">Uncork the Holiday Challenge &mdash; the December round is on now</span></span></button>
+        <div class="contest-info" id="contestInfo" hidden>
+          <h4>Uncork the Holiday Challenge</h4>
+          <p>A staff store sales challenge, running now. December is a fresh round &mdash; November&rsquo;s round is over, and each month stands alone.</p>
+          <p><strong>How a store qualifies:</strong> reach 100% or more of the store&rsquo;s monthly wine-only 9L target, and meet the premium-penetration requirement. Stores are ranked across the division by percentage of target achieved.</p>
+          <p><strong>December prizes:</strong> the top 65 qualifying stores each win $250 for the Store Manager plus a $500 team pool for the store&rsquo;s Wine Merchants and Team Leads, shared based on hours worked.</p>
+          <p>Track progress on the Wine Rack Sales App / contest dashboard, and keep the in-store tracker updated daily.</p>
+          <p>Run by Wine Rack head office &mdash; launched by email Oct 28, 2026; December targets sent Dec 2, 2026.</p>
+        </div>
       </div>
       <p class="settings-note" style="margin-top:0">Games &amp; Contests is where Grapevine&rsquo;s games live &mdash; Wine Trivia, Guess the Wine and the Pairing Quiz.</p>
     </div>
@@ -6832,7 +6841,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.141</span>
+      <span class="manual-pill accent">Version 2026.11.04.142</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7305,8 +7314,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p>The start page also has an <span class="manual-ui">Include CVQA</span> checkbox, ticked by default. Untick it before starting and no CVQA bottle appears in that game — neither as the answer nor as a wrong choice. Play again keeps the setting you last chose.</p>
         <h3>Pairing Quiz</h3>
         <p>Open <span class="manual-ui">Settings → Games &amp; Contests</span> and tap <span class="manual-ui">Pairing Quiz</span>. Each round shows a <strong>dish</strong> and <strong>four of this store&rsquo;s wines</strong> &mdash; pick the one that pairs best — no timer, so take time to think. Every answer explains itself: get it right and the explanation says why that wine pairs best; get it wrong and it says why the wine you picked was wrong and why the right one was right. Right answers in a row build a <strong>hot streak</strong>, shown while you play &mdash; one wrong answer resets it to zero, and your best streak of the session is shown at the end. The game has a <strong>shared High Score board</strong> (top 3, one spot per player, best score only), like Wine Trivia&rsquo;s, and each entry shows the best streak of that run too. A score that makes the board is saved under your sign-in name with <span class="manual-ui">Save my score</span> — saving needs a sign-in, so if you&rsquo;re signed out, <span class="manual-ui">Sign in to save your score</span> (shown only while signed out) holds the score and saves it under your own name when you come back from Google sign-in. The board is stored in the shared list (the <span class="manual-ui">pairing_high_scores</span> table), which was created in Supabase on Nov 7, 2026 &mdash; scores now save and show for everyone. A question only plays in a store that carries all four of its wines, so the rounds differ from store to store. (Fixed in Version 2026.11.04.21: tapping Pairing Quiz used to open the Food pairing finder instead of the quiz &mdash; the two shared a panel name. They now open separately.) From Version 2026.11.04.110 the quiz has <strong>28 dishes</strong> &mdash; eight new ones are built from the core wines most stores carry, so smaller stores can field a game too. The <span class="manual-ui">Start</span> button shows how many rounds this store can actually field (up to 10); if a store still can&rsquo;t field four rounds, the button greys out and the reason is shown on the start page straight away, instead of after a tap that goes nowhere.</p>
-        <h3>Winerack Contests</h3>
-        <p>Below Wine Trivia in the same tab is <span class="manual-ui">Winerack Contests</span>, marked <strong>Coming soon</strong>. It is a placeholder for now: tapping it just shows a &ldquo;Coming soon&rdquo; note — it does not open a form and does not submit or save anything yet.</p>
+        <h3>Wine Rack Contests</h3>
+        <p>Also in the same tab is <span class="manual-ui">Wine Rack Contests</span>. From Version 2026.11.04.142 it shows the Wine Rack contest running now, instead of the old Coming soon placeholder. Tap it to open the details in place: the current contest is the <strong>Uncork the Holiday Challenge</strong>, a staff store sales challenge &mdash; December is a fresh round (each month stands alone), a store qualifies by reaching 100% or more of its monthly wine-only 9L target and meeting the premium-penetration requirement, stores are ranked across the division by percentage of target achieved, and the top 65 qualifying stores in December each win $250 for the Store Manager plus a $500 team pool for the store&rsquo;s Wine Merchants and Team Leads, shared based on hours worked. Progress is tracked on the Wine Rack Sales App / contest dashboard, with the in-store tracker kept updated daily. The entry is information only &mdash; it does not submit or save anything.</p>
         <div class="manual-callout tip"><strong>No sound?</strong> The game&rsquo;s sounds are switched on by your tap on Start (phones require a tap before any sound can play). If it&rsquo;s still quiet, check the phone isn&rsquo;t on silent or turned down — the game itself has no mute switch.</div>
       </div>
     </details>
@@ -7411,7 +7420,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.141</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.142</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -13659,13 +13668,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     closeSettings();
     openTrivia(wineTriviaGamesBtn);
   });
-  /* Report results of Winerack Contests — placeholder only.
-     Tapping it just reveals the "Coming soon" note in the
-     Games & Contests tab; it submits nothing and syncs nothing. */
-  var reportContestBtn = document.getElementById('reportContestResults');
-  var contestSoonMsg = document.getElementById('contestReportSoonMsg');
-  if(reportContestBtn && contestSoonMsg) reportContestBtn.addEventListener('click', function(){
-    contestSoonMsg.hidden = false;
+  /* Wine Rack Contests — information only. Tapping it opens or
+     closes the current contest's details in the Games & Contests
+     tab; it submits nothing and syncs nothing. */
+  var contestsBtn = document.getElementById('wineRackContests');
+  var contestInfo = document.getElementById('contestInfo');
+  if(contestsBtn && contestInfo) contestsBtn.addEventListener('click', function(){
+    var open = contestInfo.hidden;
+    contestInfo.hidden = !open;
+    contestsBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
   });
 
   /* ---------- Trivia High Score board — shared top 3 ----------
