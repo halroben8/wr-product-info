@@ -387,3 +387,21 @@ weeks belong to.
 *Full working and caveats: `sale-lift-analysis-2026-12-01.md` in
 Gary's Wine Rack workspace (noise floor ±10–15%/week, October vs
 late-November seasonality, stock-outs unknowable for P8).*
+
+## Availability log (for the exclusions above)
+
+Source: the head-office "Wine Rack Not Available to Order Report"
+emails; the shared record is the Supabase `product_availability`
+table (seeded 2026-12-05, kept current by the 48h email watch).
+A zero-sales week for a product listed unavailable in that week's
+report is not-stocked, not no-demand — exclude it from ROS.
+
+- **Dec 3, 2026 report** (the current list as of Dec 5): 20
+  Grapevine products backordered with Back In Stock dates from
+  Dec 3 to Jan 8 (two Sola Nero 4Ls), three with no date (TBC):
+  JT Reserve Shiraz Cabernet 750, Inniskillin Merlot-Petit Verdot
+  750, Sidney Rosé 750. Longest dated: Sandbanks Merlot Cabernet
+  750 to Apr 21 (not mapped — no such row in Grapevine's list).
+  Six products marked available again the same report (JT PS
+  Cabernet Sauvignon 4L, JT PS Merlot 4L, BASK Sangria Spritz 355,
+  three Growers 2L ciders).
