@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.138",
-  "versionCode": 2026110538,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.138/Grapevine-2026.11.04.138.apk",
-  "notes": "Documents: Pick a single romance tag - search all 189 tags by brand or product and open just the one you want, sized for printing like the original tags. The full Romance tags PDF is still there too."
+  "versionName": "2026.11.04.139",
+  "versionCode": 2026110539,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.139/Grapevine-2026.11.04.139.apk",
+  "notes": "Documents: the full impact PDFs now sit together in their own section and the cheat sheets together in theirs - no longer mixed together, in a single store view and under All."
 }
