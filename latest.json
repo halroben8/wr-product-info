@@ -1,5 +1,6 @@
 {
-  "versionName": "2026.11.04.135",
-  "versionCode": 2026110535,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.135/Grapevine-2026.11.04.135.apk"
+  "versionName": "2026.11.04.136",
+  "versionCode": 2026110536,
+  "apkUrl": "https://github.com/halhroben8/wr-product-info/releases/download/v2026.11.04.136/Grapevine-2026.11.04.136.apk",
+  "notes": "Under All, Documents now lists every available impact - all store types and builds, each labelled with the store types and build it belongs to, with its cheat sheet. A single store still sees only its own impact."
 }
