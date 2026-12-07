@@ -5671,7 +5671,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.161</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.162</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5693,7 +5693,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.161</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.162</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6872,7 +6872,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.161</span>
+      <span class="manual-pill accent">Version 2026.11.04.162</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7173,7 +7173,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li>If you&rsquo;re already signed into Google on the phone, Google may skip its login screen entirely — that&rsquo;s normal.</li>
           <li><strong>You stay signed in</strong> — closing the app, restarting the phone or coming back days later keeps you signed in, until you tap <span class="manual-ui">Sign out</span> yourself. (In the app this was fixed in Version 2026.11.04.42: sign-in used to be handed off to the phone&rsquo;s browser, so the session landed there instead of in the app and the app looked signed out when you came back to it; sign-in now stays inside the app and the session is stored in the app. Version 2026.11.04.43 adds a “Taking you to Google…” screen so the app no longer flashes the main screen while Google loads, and asks Google for its one-tap account picker when it already knows you. One limit is Google&rsquo;s, not the app&rsquo;s: the app&rsquo;s web view cannot see the Google account you are signed into in Chrome or on the phone itself, so the first sign-in inside the app asks for your Google password once — after that it is remembered. In the app, Version 2026.11.04.45 hands sign-in to Chrome on the phone (Version 2026.11.04.46 smooths the return trip): because you are already signed into Google there, Chrome shows its one-tap account picker — no password typed — and a “Return to Grapevine” button then brings you back into the app, signed in.)</li>
         </ol>
-        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> notice instead of the list; speak to Michael if you think your name should be on the list. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
+        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it, headed &ldquo;For current Wine Rack staff only.&rdquo; &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> notice instead of the list; speak to Michael if you think your name should be on the list. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
         <p><strong>Names don&rsquo;t have to match letter for letter:</strong> common short forms are treated as the same name (Mike for Michael, Dave for David, Jennie for Jennifer, Sandy for Sandra), accents and hyphens don&rsquo;t matter, and a compound surname matches on either part (Taryn Lutz matches Taryn Guenter-Lutz). For any spelling the automatic matching still misses, an appointed admin can add a <strong>name alias</strong> in the Admin area &mdash; the name on the person&rsquo;s Google account, matched to their name on the employee list &mdash; and it takes effect straight away, with no app update.</p>
         <div class="manual-callout tip"><strong>Why sign in at all?</strong>“You&rsquo;re seeing this because you&rsquo;re not signed in. Grapevine is for Wine Rack staff, so signing in is how the app knows you&rsquo;re one of the team — it also lets you love wines and add or edit products, so your loves are yours and your changes carry your name.”</div>
         <h3>Display name</h3>
@@ -7458,7 +7458,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.161</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.162</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7809,7 +7809,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 <div class="editor-overlay" id="gateOverlay" hidden>
   <div class="gate-screen" role="dialog" aria-modal="true" aria-labelledby="gateTitle">
     <h1 id="gateTitle">Grapevine</h1>
-    <p class="gate-sub">For Wine Rack staff</p>
+    <p class="gate-sub">For current Wine Rack staff only.</p>
     <div id="gateChecking">
       <p>Checking your sign-in&hellip;</p>
     </div>
