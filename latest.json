@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.157",
-  "versionCode": 2026110557,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.157/Grapevine-2026.11.04.157.apk",
-  "notes": "Food pairing finder: the explanation on each recommendation now names your dish once and then talks about the wine, instead of repeating the dish in every clause."
+  "versionName": "2026.11.04.158",
+  "versionCode": 2026110558,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.158/Grapevine-2026.11.04.158.apk",
+  "notes": "Food pairing finder: each recommendation now also names that wine's own flavours from its tasting notes, so wines in the same style no longer read word-for-word the same."
 }
