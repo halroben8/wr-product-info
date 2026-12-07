@@ -5672,7 +5672,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.164</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.165</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5694,7 +5694,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.164</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.165</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -5829,6 +5829,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <p class="hs-congrats-sub">Your score goes on the shared High Score board under your sign-in name &mdash; everyone who plays sees the same board, and tied scores share the place.</p>
           <button type="button" class="btn-save" id="triviaHsSave" hidden>Save my score</button>
           <button type="button" class="btn-ghost hs-signin-btn" id="triviaHsSignIn" hidden>Sign in to save your score</button>
+          <button type="button" class="btn-ghost" id="triviaHsSkip" hidden>Don&rsquo;t save</button>
           <p class="hs-msg" id="triviaHsMsg" role="status" hidden></p>
           <div class="hs-board-wrap" id="triviaHsBoardWrap" hidden>
             <p class="hs-board-head">High Score board &mdash; top 3</p>
@@ -6873,7 +6874,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.164</span>
+      <span class="manual-pill accent">Version 2026.11.04.165</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7338,7 +7339,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p>Trivia is a social game, so its high scores are <strong>shared</strong> — one board for everyone who plays, not just the scores on your own phone. The board shows the <strong>top 3 players and what they scored</strong>, best first, and it lives <strong>only on the game&rsquo;s own start page</strong>, under the Start button — open Wine Trivia to see who you have to beat before you play. There is no separate High Score button. <strong>One spot per player:</strong> each player appears at most once, with their best score — a new score only replaces your own spot if it beats your best, and a lower score leaves your best standing. From Version 2026.11.04.113, tied scores share a place on the board, and saving a score needs a sign-in — the score is saved under your sign-in name and there is no name to type.</p>
         <ul>
           <li>When a game ends, if your score makes the <strong>top 3</strong>, the end screen congratulates you and tells you the <strong>place you attained</strong> — for example, &ldquo;Congratulations! You made #3 on the High Score board!&rdquo;</li>
-          <li>Playing needs no sign-in, but <strong>saving a score does</strong> — there is no name to type. If you&rsquo;re signed in, tap <span class="manual-ui">Save my score</span> and the score goes on the board under your sign-in name. If you&rsquo;re not signed in, tap <span class="manual-ui">Sign in to save your score</span> instead (shown only while you&rsquo;re signed out): your score is held while you sign in with Google and saved under your own name when you come back.</li>
+          <li>Playing needs no sign-in, but <strong>saving a score does</strong> — there is no name to type. If you&rsquo;re signed in, tap <span class="manual-ui">Save my score</span> and the score goes on the board under your sign-in name. If you&rsquo;re not signed in, tap <span class="manual-ui">Sign in to save your score</span> instead (shown only while you&rsquo;re signed out): your score is held while you sign in with Google and saved under your own name when you come back. If you&rsquo;d rather not be on the board at all, tap <span class="manual-ui">Don&rsquo;t save</span> instead (from Version 2026.11.04.165) &mdash; the score is simply never entered.</li>
           <li><strong>Removing your own score:</strong> when you&rsquo;re signed in, your own entry on any of the three boards (Wine Trivia, Guess the Wine and Pairing Quiz) shows a small <strong>&#10005;</strong> button &mdash; tap it, then tap <span class="manual-ui">Sure?</span> to delete your score from the board. The button only appears on entries whose name matches your sign-in name, so nobody can remove anyone else&rsquo;s score.</li>
           <li><strong>Ties share the place:</strong> if several players get the same score, they are all shown tied at that place — five players on 13 are all tied for second, say — and when a higher score comes in, the whole tied group moves down together. The board shows the top 3 places, however many players are tied at each one.</li>
           <li>The board is stored in the shared list (the <span class="manual-ui">trivia_high_scores</span> table). Until that table has been created, the board simply shows that high scores are coming soon or that no scores are on it yet — and the game itself plays exactly the same either way.</li>
@@ -7459,7 +7460,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.164</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.165</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -14056,6 +14057,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      one, the publishable key otherwise). */
   var HS_TABLE = 'trivia_high_scores';
   var hsSavedThisGame = false;
+  var hsDeclinedThisGame = false;
   var triviaHsCongratsEl = document.getElementById('triviaHsCongrats');
   var triviaHsTitleEl = document.getElementById('triviaHsCongratsTitle');
   var triviaHsSaveEl = document.getElementById('triviaHsSave');
@@ -14064,6 +14066,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   var triviaHsBoardEl = document.getElementById('triviaHsBoard');
   var triviaHsNoteEl = document.getElementById('triviaHsNote');
   var triviaHsSignInEl = document.getElementById('triviaHsSignIn');
+  var triviaHsSkipEl = document.getElementById('triviaHsSkip');
 
   /* One spot per player: a player name (case-insensitive, trimmed)
      appears at most once on the board, with their best score — a
@@ -14266,12 +14269,14 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      the board shows nothing extra. */
   function hsOnGameEnd(){
     hsSavedThisGame = false;
+    hsDeclinedThisGame = false;
     triviaHsCongratsEl.hidden = true;
     triviaHsNoteEl.hidden = true;
     triviaHsBoardWrapEl.hidden = true;
     if(triviaHsSignInEl) triviaHsSignInEl.hidden = true;
     triviaHsSaveEl.disabled = false;
     if(triviaHsSaveEl) triviaHsSaveEl.hidden = true;
+    if(triviaHsSkipEl) triviaHsSkipEl.hidden = true;
     hsShowMsg('');
     if(!(trivia.score > 0)) return;
     var finalScore = trivia.score;
@@ -14301,6 +14306,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
          score and saves it under their name after sign-in. */
       if(triviaHsSaveEl) triviaHsSaveEl.hidden = !authUser;
       if(triviaHsSignInEl) triviaHsSignInEl.hidden = !!authUser;
+      if(triviaHsSkipEl) triviaHsSkipEl.hidden = false;
     });
   }
   /* Save the finished game's score under the entered name, then
@@ -14311,6 +14317,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      nothing else — the game result above still stands. */
   function hsSaveScore(){
     if(hsSavedThisGame) return;
+    if(hsDeclinedThisGame) return;
     if(!authUser) return;
     var name = cleanDisplayName(authDisplayName());
     if(!name){
@@ -14380,6 +14387,24 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   if(triviaHsSaveEl) triviaHsSaveEl.addEventListener('click', function(){
     hsSaveScore();
   });
+  /* Don't save (.165): the player can decline the board entry
+     outright. The score is simply never written — the Save and
+     Sign-in buttons go away, any score stashed for this game
+     on the sign-in-to-save path is dropped, and the declined
+     flag stops a late save for this game. Playing again resets
+     it (hsOnGameEnd), so the choice is per game. */
+  function hsDeclineScore(){
+    hsDeclinedThisGame = true;
+    try{
+      var raw = localStorage.getItem(PENDING_SCORE_KEY);
+      if(raw){ var p = JSON.parse(raw); if(p && p.game === 'trivia') localStorage.removeItem(PENDING_SCORE_KEY); }
+    }catch(e){}
+    if(triviaHsSaveEl) triviaHsSaveEl.hidden = true;
+    if(triviaHsSignInEl) triviaHsSignInEl.hidden = true;
+    if(triviaHsSkipEl) triviaHsSkipEl.hidden = true;
+    hsShowMsg('Not saved \u2014 your score won\u2019t go on the board.');
+  }
+  if(triviaHsSkipEl) triviaHsSkipEl.addEventListener('click', hsDeclineScore);
   if(triviaHsSignInEl) triviaHsSignInEl.addEventListener('click', function(){
     signInToSaveScore('trivia', trivia.score, 0);
   });
