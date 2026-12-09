@@ -1973,6 +1973,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .gate-screen .gate-sub{font-size:16px;color:#5c4a78;margin:0 0 26px}
   .gate-screen p{line-height:1.6;margin:0 0 12px;font-size:16px}
   .gate-big-btn{display:block;width:100%;font-size:18px;font-weight:700;padding:16px 20px;border-radius:12px;margin-top:18px}
+  #gateDeniedWho{font-size:13.5px;color:#5c4a78}
+  #gateAppealForm{margin-top:16px;text-align:left}
+  #gateAppealForm label{display:block;font-size:13px;font-weight:700;color:#4a3566;margin:12px 0 4px}
+  #gateAppealForm input{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #cbb8e8;border-radius:10px;font:inherit;background:#fff;color:#241536}
+  #appealMsg{font-size:13.5px;margin-top:10px;min-height:1em}
   .alias-input{width:100%;box-sizing:border-box;padding:10px 12px;font-size:15px;border:1.5px solid rgba(140,140,160,.5);border-radius:10px;background:transparent;color:inherit;margin:0 0 8px}
   /* Suggestions box: the form a signed-in user fills in from
      Settings → Suggestions, and the entries an appointed admin
@@ -5673,7 +5678,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.168</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.169</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5695,7 +5700,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.168</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.169</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6875,7 +6880,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.168</span>
+      <span class="manual-pill accent">Version 2026.11.04.169</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7176,7 +7181,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li>If you&rsquo;re already signed into Google on the phone, Google may skip its login screen entirely — that&rsquo;s normal.</li>
           <li><strong>You stay signed in</strong> — closing the app, restarting the phone or coming back days later keeps you signed in, until you tap <span class="manual-ui">Sign out</span> yourself. (In the app this was fixed in Version 2026.11.04.42: sign-in used to be handed off to the phone&rsquo;s browser, so the session landed there instead of in the app and the app looked signed out when you came back to it; sign-in now stays inside the app and the session is stored in the app. Version 2026.11.04.43 adds a “Taking you to Google…” screen so the app no longer flashes the main screen while Google loads, and asks Google for its one-tap account picker when it already knows you. One limit is Google&rsquo;s, not the app&rsquo;s: the app&rsquo;s web view cannot see the Google account you are signed into in Chrome or on the phone itself, so the first sign-in inside the app asks for your Google password once — after that it is remembered. In the app, Version 2026.11.04.45 hands sign-in to Chrome on the phone (Version 2026.11.04.46 smooths the return trip): because you are already signed into Google there, Chrome shows its one-tap account picker — no password typed — and a “Return to Grapevine” button then brings you back into the app, signed in.)</li>
         </ol>
-        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it, headed &ldquo;For current Wine Rack staff only.&rdquo; &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> notice instead of the list; speak to Michael if you think your name should be on the list. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
+        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it, headed &ldquo;For current Wine Rack staff only.&rdquo; &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> screen instead of the list, with a <strong>Request access</strong> button: tap it, fill in your first and last name, your store number and your Wine Rack email, and the request goes to Michael, who approves or denies it in the Admin area (<span class="manual-ui">Admin &rarr; Access Requests</span>) &mdash; approving adds you straight away, and admins see a notice in the app while a request is waiting. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
         <p><strong>Names don&rsquo;t have to match letter for letter:</strong> common short forms are treated as the same name (Mike for Michael, Dave for David, Jennie for Jennifer, Sandy for Sandra), accents and hyphens don&rsquo;t matter, and a compound surname matches on either part (Taryn Lutz matches Taryn Guenter-Lutz). For any spelling the automatic matching still misses, an appointed admin can add a <strong>name alias</strong> in the Admin area &mdash; the name on the person&rsquo;s Google account, matched to their name on the employee list &mdash; and it takes effect straight away, with no app update.</p>
         <div class="manual-callout tip"><strong>Why sign in at all?</strong>“You&rsquo;re seeing this because you&rsquo;re not signed in. Grapevine is for Wine Rack staff, so signing in is how the app knows you&rsquo;re one of the team — it also lets you love wines and add or edit products, so your loves are yours and your changes carry your name.”</div>
         <h3>Display name</h3>
@@ -7462,7 +7467,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.168</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.169</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7822,9 +7827,23 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <button type="button" class="btn-save gate-big-btn" id="gateSignInBtn">Sign in with Google</button>
     </div>
     <div id="gateDenied" hidden>
-      <p id="gateDeniedMsg">This account isn&rsquo;t on the Wine Rack employee list.</p>
-      <p>Grapevine checks the name on your Google account against the employee list. If your Google account uses a different name than the one your store knows you by, or you&rsquo;ve just joined, speak to Michael &mdash; he can check the list.</p>
-      <button type="button" class="btn-save gate-big-btn" id="gateSignOutBtn">Sign out</button>
+      <p>This account doesn&rsquo;t have access to Grapevine.</p>
+      <p id="gateDeniedWho"></p>
+      <button type="button" class="btn-save gate-big-btn" id="gateAppealBtn">Request access</button>
+      <div id="gateAppealForm" hidden>
+        <label for="appealFirst">First name</label>
+        <input type="text" id="appealFirst" autocomplete="given-name">
+        <label for="appealLast">Last name</label>
+        <input type="text" id="appealLast" autocomplete="family-name">
+        <label for="appealStore">Store number</label>
+        <input type="text" id="appealStore" inputmode="numeric" autocomplete="off">
+        <label for="appealEmail">Wine Rack email</label>
+        <input type="email" id="appealEmail" autocomplete="email">
+        <button type="button" class="btn-save gate-big-btn" id="appealSubmit">Send request</button>
+        <p id="appealMsg" role="status"></p>
+      </div>
+      <p id="appealDone" hidden>Request sent. Michael will review it &mdash; once it&rsquo;s approved, sign in again and you&rsquo;ll get straight in.</p>
+      <button type="button" class="btn-ghost gate-big-btn" id="gateSignOutBtn">Sign out</button>
     </div>
     <div id="gateError" hidden>
       <p>Grapevine couldn&rsquo;t check the employee list just now.</p>
@@ -7939,6 +7958,9 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <h3 class="be-head">App Contact messages</h3>
     <button type="button" class="history-open-btn" id="openContactMsgBtn"><span>App Contact Messages<span class="sa-sub">View messages sent from App Contact &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
     <div class="hist-summary"><p class="hist-empty">Messages people send from Settings &rarr; Support &rarr; App Contact, newest first. Reply to them or delete them in their own view.</p></div>
+    <h3 class="be-head">Access requests</h3>
+    <button type="button" class="history-open-btn" id="openAppealsBtn"><span>Access Requests<span class="sa-sub" id="appealsBtnSub">Staff who were turned away at sign-in and asked for access &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
+    <div class="hist-summary"><p class="hist-empty">Approving a request adds the person so their next sign-in gets straight in &mdash; no app update needed.</p></div>
     <h3 class="be-head">CVQA &mdash; competitor VQA</h3>
     <button type="button" class="history-open-btn" id="openCvqaBtn"><span>Select CVQA<span class="sa-sub">Tick the bottles that are competitor VQA (CVQA) &mdash; opens in its own view</span></span><span class="sa-arrow" aria-hidden="true">&rsaquo;</span></button>
     <div class="hist-summary"><p class="hist-empty">CVQA bottles are left out of Guess the Wine, so stores that don&rsquo;t carry them aren&rsquo;t at a disadvantage. Tick them here — the flag is shared for all stores.</p></div>
@@ -8080,6 +8102,22 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="contactMsgRefresh">Refresh</button>
       <button type="button" class="btn-save" id="contactMsgDone">Back to Admin</button>
+    </div>
+  </div>
+</div>
+
+<div class="editor-overlay" id="appealsOverlay" hidden>
+  <div class="editor-panel" role="dialog" aria-modal="true" aria-labelledby="appealsTitle">
+    <div class="editor-head">
+      <button type="button" class="history-back" id="appealsBack" aria-label="Back to Admin"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M20.5 12H4.5"/><path d="M10.5 5.5L4 12l6.5 6.5"/></svg></button>
+      <h2 id="appealsTitle">Access Requests</h2>
+      <button type="button" class="editor-x" id="appealsClose" aria-label="Close Access Requests">&times;</button>
+    </div>
+    <p class="history-sub">Requests from people whose sign-in was turned away, newest first. Approve adds the person so they can sign in; Deny leaves things as they are.</p>
+    <div id="appealsList"><p class="hist-empty">Loading&hellip;</p></div>
+    <div class="editor-actions">
+      <button type="button" class="btn-ghost" id="appealsRefresh">Refresh</button>
+      <button type="button" class="btn-save" id="appealsDone">Back to Admin</button>
     </div>
   </div>
 </div>
@@ -20316,13 +20354,15 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   }
   function showGate(state){
     if(!gateOverlay) return;
+    var deniedWasHidden = state === 'denied' ? (document.getElementById('gateDenied') || { hidden: true }).hidden : false;
     ['gateChecking', 'gateSignin', 'gateDenied', 'gateError'].forEach(function(id){
       var el = document.getElementById(id);
       if(el) el.hidden = (id !== 'gate' + state.charAt(0).toUpperCase() + state.slice(1));
     });
     if(state === 'denied'){
-      var who = document.getElementById('gateDeniedMsg');
-      if(who && authUser) who.textContent = 'The account ' + authGoogleName() + (authUser.email ? ' (' + authUser.email + ')' : '') + ' isn\u2019t on the Wine Rack employee list.';
+      var who = document.getElementById('gateDeniedWho');
+      if(who && authUser) who.textContent = 'Signed in as ' + authGoogleName() + (authUser.email ? ' (' + authUser.email + ')' : '');
+      if(deniedWasHidden && typeof resetAppealForm === 'function') resetAppealForm();
     }
     gateOverlay.hidden = false;
     document.body.style.overflow = 'hidden';
@@ -21789,6 +21829,202 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
      confirming second tap before anything is removed. Called
      only from the Admin panel, which is itself gated to
      appointed admins. */
+  /* ---------- Sign-in access requests (.169) ----------
+     A rejected sign-in can ask for access from the sign-in
+     screen itself: first name, last name, store number and
+     Wine Rack email, with the Google account's name and
+     email captured automatically. Requests land in the
+     signin_appeals table. Admins review them in Admin ->
+     Access Requests: Approve adds the person to the
+     employee list (plus a Google-name alias when the two
+     names differ) so their next sign-in passes; Deny just
+     marks the request. Admins also get a waiting count on
+     the Admin entry and a toast while requests wait. */
+  function resetAppealForm(){
+    var f = document.getElementById('gateAppealForm'); if(f) f.hidden = true;
+    var d = document.getElementById('appealDone'); if(d) d.hidden = true;
+    var b = document.getElementById('gateAppealBtn'); if(b) b.hidden = false;
+    var m = document.getElementById('appealMsg'); if(m) m.textContent = '';
+    ['appealFirst', 'appealLast', 'appealStore', 'appealEmail'].forEach(function(id){ var i = document.getElementById(id); if(i) i.value = ''; });
+    var sbm = document.getElementById('appealSubmit'); if(sbm) sbm.disabled = false;
+  }
+  var gateAppealBtn = document.getElementById('gateAppealBtn');
+  if(gateAppealBtn) gateAppealBtn.addEventListener('click', function(){
+    var f = document.getElementById('gateAppealForm');
+    if(!f) return;
+    f.hidden = !f.hidden;
+    if(!f.hidden){ var first = document.getElementById('appealFirst'); if(first) first.focus(); }
+  });
+  var appealSubmitBtn = document.getElementById('appealSubmit');
+  if(appealSubmitBtn) appealSubmitBtn.addEventListener('click', function(){
+    var msg = document.getElementById('appealMsg');
+    function say(t){ if(msg) msg.textContent = t; }
+    var first = (document.getElementById('appealFirst').value || '').trim();
+    var last = (document.getElementById('appealLast').value || '').trim();
+    var store = (document.getElementById('appealStore').value || '').trim();
+    var email = (document.getElementById('appealEmail').value || '').trim();
+    if(!first || !last || !store || !email){ say('Please fill in every field.'); return; }
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){ say('That email doesn\u2019t look right \u2014 check it and try again.'); return; }
+    appealSubmitBtn.disabled = true;
+    say('Sending\u2026');
+    sb('signin_appeals', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), body: {
+      first_name: first, last_name: last, store_number: store, work_email: email,
+      google_name: authUser ? authGoogleName() : '', google_email: authUser ? (authUser.email || '') : '',
+      status: 'pending'
+    } }).then(function(){
+      var f = document.getElementById('gateAppealForm'); if(f) f.hidden = true;
+      if(gateAppealBtn) gateAppealBtn.hidden = true;
+      var d = document.getElementById('appealDone'); if(d) d.hidden = false;
+    }, function(err){
+      if(window.console) console.warn('Access request not sent:', err);
+      appealSubmitBtn.disabled = false;
+      say(isNetworkError(err) ? 'No connection right now \u2014 try again when you have one.' : 'Couldn\u2019t send your request just now \u2014 try again in a moment.');
+    });
+  });
+  function openAppeals(){
+    var ov = document.getElementById('appealsOverlay');
+    if(!ov) return;
+    if(!isAppointed()){ syncToast('Access Requests are for admins only.', true); return; }
+    ov.hidden = false;
+    document.body.style.overflow = 'hidden';
+    renderAppeals();
+    var back = document.getElementById('appealsBack');
+    if(back) back.focus();
+  }
+  function closeAppeals(){
+    var ov = document.getElementById('appealsOverlay');
+    if(!ov || ov.hidden) return;
+    ov.hidden = true;
+    if(adminOverlay && !adminOverlay.hidden){
+      document.body.style.overflow = 'hidden';
+    } else if(editorOverlay.hidden && storeOverlay.hidden && settingsOverlay.hidden && knowledgeOverlay.hidden && sampleOverlay.hidden && cheatOverlay.hidden && supportOverlay.hidden && scannerOverlay.hidden && scanLinkOverlay.hidden && signinOverlay.hidden && suggestOverlay.hidden && bannedOverlay.hidden){
+      document.body.style.overflow = '';
+    }
+    var opener = document.getElementById('openAppealsBtn');
+    if(opener && adminOverlay && !adminOverlay.hidden) opener.focus();
+  }
+  function renderAppeals(){
+    var box = document.getElementById('appealsList');
+    if(!box) return;
+    adminLoading(box);
+    sb('signin_appeals?select=*&order=created_at.desc&limit=200', { token: sbAuthToken() }).then(function(list){
+      box.innerHTML = '';
+      if(!list || !list.length){
+        adminMsg(box, 'No requests yet. When someone is turned away at sign-in and taps Request access, their request shows up here, newest first.');
+        return;
+      }
+      list.forEach(function(a){ box.appendChild(buildAppealItem(a)); });
+    }, function(err){
+      if(window.console) console.warn(err);
+      if(isNetworkError(err)){ adminMsg(box, 'No connection right now \u2014 requests can\u2019t load offline.'); return; }
+      adminMsg(box, 'Access Requests are not set up yet \u2014 the signin_appeals table still needs to be created in the shared list. Once it exists, requests show up here, newest first.');
+    });
+  }
+  function buildAppealItem(a){
+    var item = document.createElement('div');
+    item.className = 'be-sug';
+    var nl = document.createElement('div');
+    var ns = document.createElement('span');
+    ns.className = 'be-name';
+    ns.textContent = ((a.first_name || '') + ' ' + (a.last_name || '')).trim() || 'No name given';
+    nl.appendChild(ns);
+    var st = document.createElement('span');
+    st.className = 'be-sug-meta';
+    st.textContent = '  \u00B7  ' + (a.status === 'approved' ? 'Approved' : (a.status === 'denied' ? 'Denied' : 'Waiting'));
+    nl.appendChild(st);
+    item.appendChild(nl);
+    var bits = [];
+    if(a.store_number) bits.push('Store ' + a.store_number);
+    if(a.work_email) bits.push(a.work_email);
+    if(a.google_name) bits.push('Google: ' + a.google_name + (a.google_email ? ' (' + a.google_email + ')' : ''));
+    if(a.created_at) bits.push('Sent ' + fmtAdminTime(a.created_at));
+    var meta = document.createElement('div');
+    meta.className = 'be-sug-meta';
+    meta.textContent = bits.join(' \u00B7 ');
+    item.appendChild(meta);
+    if(a.status === 'pending'){
+      var actions = document.createElement('div');
+      actions.className = 'be-actions';
+      actions.style.cssText = 'display:flex;gap:8px;margin-top:8px;flex-wrap:wrap';
+      var okBtn = document.createElement('button');
+      okBtn.type = 'button';
+      okBtn.className = 'btn-save-small';
+      okBtn.textContent = 'Approve';
+      var noBtn = document.createElement('button');
+      noBtn.type = 'button';
+      noBtn.className = 'btn-danger-small';
+      noBtn.textContent = 'Deny';
+      okBtn.addEventListener('click', function(){ decideAppeal(a, true, okBtn, noBtn); });
+      noBtn.addEventListener('click', function(){ decideAppeal(a, false, okBtn, noBtn); });
+      actions.appendChild(okBtn);
+      actions.appendChild(noBtn);
+      item.appendChild(actions);
+    }
+    return item;
+  }
+  function decideAppeal(a, approve, okBtn, noBtn){
+    if(okBtn) okBtn.disabled = true;
+    if(noBtn) noBtn.disabled = true;
+    var finish = function(status){
+      return sb('signin_appeals?id=eq.' + encodeURIComponent(a.id), { method: 'PATCH', prefer: 'return=minimal', token: sbAuthToken(), body: { status: status, decided_at: new Date().toISOString() } });
+    };
+    var chain;
+    if(approve){
+      var display = ((a.first_name || '') + ' ' + (a.last_name || '')).trim();
+      var formNorm = normalizeEmpName(display);
+      var googleNorm = normalizeEmpName(a.google_name || '');
+      chain = Promise.resolve();
+      if(formNorm && employeeNames.indexOf(formNorm) < 0){
+        chain = chain.then(function(){
+          return sb('employee_allowlist', { method: 'POST', prefer: 'return=minimal', token: sbAuthToken(), body: { name_normalized: formNorm, display_name: display, source: 'access-request' } });
+        });
+      }
+      if(formNorm && googleNorm && googleNorm !== formNorm && employeeAliases[googleNorm] !== formNorm){
+        chain = chain.then(function(){
+          return sb('employee_name_aliases?on_conflict=alias_normalized', { method: 'POST', prefer: 'resolution=merge-duplicates,return=minimal', token: sbAuthToken(), body: { alias_normalized: googleNorm, employee_name_normalized: formNorm, added_by: 'Access request' } });
+        });
+      }
+      chain = chain.then(function(){ return finish('approved'); });
+    } else {
+      chain = finish('denied');
+    }
+    chain.then(function(){
+      if(approve){
+        syncToast('Approved \u2014 ' + ((a.first_name || '') + ' ' + (a.last_name || '')).trim() + ' can sign in now.');
+        loadEmployees();
+        loadEmployeeAliases();
+      } else {
+        syncToast('Request denied.');
+      }
+      renderAppeals();
+      refreshAppealBadge();
+    }, function(err){
+      if(window.console) console.warn('Access request decision failed:', err);
+      syncToast('That didn\u2019t go through \u2014 check the connection and try again.', true);
+      if(okBtn) okBtn.disabled = false;
+      if(noBtn) noBtn.disabled = false;
+    });
+  }
+  var appealToastCount = -1;
+  function refreshAppealBadge(){
+    if(!authUser || !isAppointed()) return;
+    sb('signin_appeals?select=id&status=eq.pending', { token: sbAuthToken() }).then(function(rows){
+      var n = (rows || []).length;
+      var sub = document.getElementById('appealsBtnSub');
+      if(sub) sub.textContent = n ? (n + (n === 1 ? ' request' : ' requests') + ' waiting for your decision \u2014 opens in its own view') : 'Staff who were turned away at sign-in and asked for access \u2014 opens in its own view';
+      if(n > 0 && n !== appealToastCount) syncToast(n + (n === 1 ? ' access request is' : ' access requests are') + ' waiting \u2014 Admin \u2192 Access Requests.');
+      appealToastCount = n;
+    }, function(){});
+  }
+  var openAppealsBtn = document.getElementById('openAppealsBtn');
+  if(openAppealsBtn) openAppealsBtn.addEventListener('click', openAppeals);
+  ['appealsBack', 'appealsClose', 'appealsDone'].forEach(function(id){
+    var el = document.getElementById(id);
+    if(el) el.addEventListener('click', closeAppeals);
+  });
+  var appealsRefreshBtn = document.getElementById('appealsRefresh');
+  if(appealsRefreshBtn) appealsRefreshBtn.addEventListener('click', renderAppeals);
+
   function openContactMessages(){
     if(!isAppointed()){
       syncToast('App Contact messages are restricted to appointed admins.', true);
@@ -22982,6 +23218,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(authUser) loadBanned();
     if(authUser) loadEmployees();
     if(authUser) loadEmployeeAliases();
+    if(authUser) refreshAppealBadge();
     if(!editorOverlay.hidden || !storeOverlay.hidden || !settingsOverlay.hidden || !welcomeOverlay.hidden || !knowledgeOverlay.hidden || !sampleOverlay.hidden || !cheatOverlay.hidden || !supportOverlay.hidden || !scannerOverlay.hidden || !scanLinkOverlay.hidden || !signinOverlay.hidden || !adminOverlay.hidden || (suggestOverlay && !suggestOverlay.hidden)) return;
     /* Re-derive the scheduled sales too (the day-switch check
        above is the midnight guarantee — it runs even while a
