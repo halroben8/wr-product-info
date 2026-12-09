@@ -1973,7 +1973,6 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
   .gate-screen .gate-sub{font-size:16px;color:#5c4a78;margin:0 0 26px}
   .gate-screen p{line-height:1.6;margin:0 0 12px;font-size:16px}
   .gate-big-btn{display:block;width:100%;font-size:18px;font-weight:700;padding:16px 20px;border-radius:12px;margin-top:18px}
-  #gateDeniedWho{font-size:13.5px;color:#5c4a78}
   #gateAppealForm{margin-top:16px;text-align:left}
   #gateAppealForm label{display:block;font-size:13px;font-weight:700;color:#4a3566;margin:12px 0 4px}
   #gateAppealForm input{width:100%;box-sizing:border-box;padding:11px 12px;border:1.5px solid #cbb8e8;border-radius:10px;font:inherit;background:#fff;color:#241536}
@@ -5678,7 +5677,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.169</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.170</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5700,7 +5699,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.169</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.170</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6880,7 +6879,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.169</span>
+      <span class="manual-pill accent">Version 2026.11.04.170</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7467,7 +7466,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.169</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.170</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7827,8 +7826,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <button type="button" class="btn-save gate-big-btn" id="gateSignInBtn">Sign in with Google</button>
     </div>
     <div id="gateDenied" hidden>
-      <p>This account doesn&rsquo;t have access to Grapevine.</p>
-      <p id="gateDeniedWho"></p>
+      <p id="gateDeniedMsg"></p>
+      <p>If this is a mistake</p>
       <button type="button" class="btn-save gate-big-btn" id="gateAppealBtn">Request access</button>
       <div id="gateAppealForm" hidden>
         <label for="appealFirst">First name</label>
@@ -20360,8 +20359,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       if(el) el.hidden = (id !== 'gate' + state.charAt(0).toUpperCase() + state.slice(1));
     });
     if(state === 'denied'){
-      var who = document.getElementById('gateDeniedWho');
-      if(who && authUser) who.textContent = 'Signed in as ' + authGoogleName() + (authUser.email ? ' (' + authUser.email + ')' : '');
+      var who = document.getElementById('gateDeniedMsg');
+      if(who && authUser) who.textContent = 'The account ' + authGoogleName() + (authUser.email ? ' (' + authUser.email + ')' : '') + ' isn\u2019t on the Wine Rack employee list.';
       if(deniedWasHidden && typeof resetAppealForm === 'function') resetAppealForm();
     }
     gateOverlay.hidden = false;
