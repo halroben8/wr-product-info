@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.168",
-  "versionCode": 2026110568,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.168/Grapevine-2026.11.04.168.apk",
-  "notes": "Fixed: the three-dots Backstock stepper now steps down from 1 to 0 on screen. The zero was saving all along, but the number stayed at 1 until the app restarted."
+  "versionName": "2026.11.04.169",
+  "versionCode": 2026110569,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.169/Grapevine-2026.11.04.169.apk",
+  "notes": "Sign-in: the rejected screen no longer mentions the employee list \u2014 it now offers Request access (name, store number, Wine Rack email). Admins approve or deny in Admin \u2192 Access Requests; approving adds the person straight away."
 }
