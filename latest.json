@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.166",
-  "versionCode": 2026110566,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.166/Grapevine-2026.11.04.166.apk",
-  "notes": "The Backstock list gains a 'Print backstock list' button: it prints the store's whole backstock list \u2014 grouped like the count sheet, with a total \u2014 through the print dialog, where it can also be saved as a PDF."
+  "versionName": "2026.11.04.167",
+  "versionCode": 2026110567,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.167/Grapevine-2026.11.04.167.apk",
+  "notes": "Backstock printout: plain black and white (no colours or shaded fields) and a tighter layout that uses fewer pages, with section headings kept with their items."
 }
