@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.169",
-  "versionCode": 2026110569,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.169/Grapevine-2026.11.04.169.apk",
-  "notes": "Sign-in: the rejected screen no longer mentions the employee list \u2014 it now offers Request access (name, store number, Wine Rack email). Admins approve or deny in Admin \u2192 Access Requests; approving adds the person straight away."
+  "versionName": "2026.11.04.170",
+  "versionCode": 2026110570,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.170/Grapevine-2026.11.04.170.apk",
+  "notes": "Sign-in rejection screen: keeps the simple account line, adds an 'If this is a mistake' line over the Request access button."
 }
