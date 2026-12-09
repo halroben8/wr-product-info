@@ -1,6 +1,6 @@
 {
-  "versionName": "2026.11.04.167",
-  "versionCode": 2026110567,
-  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.167/Grapevine-2026.11.04.167.apk",
-  "notes": "Backstock printout: plain black and white (no colours or shaded fields) and a tighter layout that uses fewer pages, with section headings kept with their items."
+  "versionName": "2026.11.04.168",
+  "versionCode": 2026110568,
+  "apkUrl": "https://github.com/halroben8/wr-product-info/releases/download/v2026.11.04.168/Grapevine-2026.11.04.168.apk",
+  "notes": "Fixed: the three-dots Backstock stepper now steps down from 1 to 0 on screen. The zero was saving all along, but the number stayed at 1 until the app restarted."
 }
