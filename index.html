@@ -5677,7 +5677,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.171</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.172</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5696,7 +5696,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.171</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.172</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6876,7 +6876,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.171</span>
+      <span class="manual-pill accent">Version 2026.11.04.172</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7169,7 +7169,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li>If you&rsquo;re already signed into Google on the phone, Google may skip its login screen entirely — that&rsquo;s normal.</li>
           <li><strong>You stay signed in</strong> — closing the app, restarting the phone or coming back days later keeps you signed in, until you tap <span class="manual-ui">Sign out</span> yourself. (In the app this was fixed in Version 2026.11.04.42: sign-in used to be handed off to the phone&rsquo;s browser, so the session landed there instead of in the app and the app looked signed out when you came back to it; sign-in now stays inside the app and the session is stored in the app. Version 2026.11.04.43 adds a “Taking you to Google…” screen so the app no longer flashes the main screen while Google loads, and asks Google for its one-tap account picker when it already knows you. One limit is Google&rsquo;s, not the app&rsquo;s: the app&rsquo;s web view cannot see the Google account you are signed into in Chrome or on the phone itself, so the first sign-in inside the app asks for your Google password once — after that it is remembered. In the app, Version 2026.11.04.45 hands sign-in to Chrome on the phone (Version 2026.11.04.46 smooths the return trip): because you are already signed into Google there, Chrome shows its one-tap account picker — no password typed — and a “Return to Grapevine” button then brings you back into the app, signed in.)</li>
         </ol>
-        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it, headed &ldquo;For current Wine Rack staff only.&rdquo; &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> screen instead of the list, with a <strong>Request access</strong> button: tap it, fill in your first and last name, your store number and your Wine Rack email, and the request goes to Michael, who approves or denies it in the Admin area (<span class="manual-ui">Admin &rarr; Access Requests</span>) &mdash; approving adds you straight away, and admins see a notice in the app while a request is waiting. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
+        <p><strong>Who can get in (from Version 2026.11.04.159):</strong> The app opens on its own sign-in screen &mdash; a screen of its own, with nothing of the app behind it, headed &ldquo;For current Wine Rack staff only.&rdquo; &mdash; and a session that ends while the app is open returns to that same screen. Grapevine is for Wine Rack staff only. When the app opens, it asks you to sign in with Google, and the name on your Google account is checked against the Wine Rack employee list. If the name matches, you&rsquo;re in. If it doesn&rsquo;t &mdash; for example, your Google account uses a different name than the one your store knows you by &mdash; the app shows a <strong>Not authorised</strong> screen instead of the list, with a <strong>Request access</strong> button: tap it, fill in your first and last name, your store number and your Wine Rack email, and the request goes to the admins, who approve or deny it in the Admin area (<span class="manual-ui">Admin &rarr; Access Requests</span>) &mdash; approving adds you straight away, and admins see a notice in the app while a request is waiting. The check is on your Google account name, not on a display name you set in the app. Once you&rsquo;ve been let in on a phone, the app remembers it, so it still opens with no connection.</p>
         <p><strong>Names don&rsquo;t have to match letter for letter:</strong> common short forms are treated as the same name (Mike for Michael, Dave for David, Jennie for Jennifer, Sandy for Sandra), accents and hyphens don&rsquo;t matter, and a compound surname matches on either part (Taryn Lutz matches Taryn Guenter-Lutz). For any spelling the automatic matching still misses, an appointed admin can add a <strong>name alias</strong> in the Admin area &mdash; the name on the person&rsquo;s Google account, matched to their name on the employee list &mdash; and it takes effect straight away, with no app update.</p>
         <div class="manual-callout tip"><strong>Why sign in at all?</strong>“You&rsquo;re seeing this because you&rsquo;re not signed in. Grapevine is for Wine Rack staff, so signing in is how the app knows you&rsquo;re one of the team — it also lets you love wines and add or edit products, so your loves are yours and your changes carry your name.”</div>
         <h3>Display name</h3>
@@ -7209,7 +7209,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <li><strong>Store settings</strong> — collapsible section with your store type, the Pallet Store checkbox, Set store products, and Add store (§5).</li>
           <li><strong>Support Center</strong> — Wine Rack Store Support Centre contacts (§14).</li>
           <li><strong>Games &amp; Contests</strong> — its own tab at the top of Settings, beside Support; it is the home of Grapevine&rsquo;s games (§16).</li>
-          <li><strong>Admin</strong> — a button at the very bottom of Settings, visible to Michael and appointed admins (§13).</li>
+          <li><strong>Admin</strong> — a button at the very bottom of Settings, visible to appointed admins (§13).</li>
           <li>The footer line reads <em>“Created and maintained by Michael Benia WR 358.”</em></li>
         </ul>
       </div>
@@ -7231,7 +7231,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
 
     <!-- 13 -->
     <details class="manual-sec" id="manual-admin" data-title="Admin — users, bans and change history">
-      <summary><span class="manual-sec-num">13</span><span class="manual-sec-title"><strong>Admin</strong><small>For Michael and appointed admins</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
+      <summary><span class="manual-sec-num">13</span><span class="manual-sec-title"><strong>Admin</strong><small>For appointed admins</small></span><span class="manual-chev"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg></span></summary>
       <div class="manual-sec-body">
         <p>Admin lives behind a button at the <strong>very bottom of Settings</strong>. It is restricted to Michael (halroben8@gmail.com, the default admin) and users he appoints. If you can&rsquo;t see it, you&rsquo;re not an admin — that&rsquo;s expected for most users.</p>
         <h3>The signed-in users list</h3>
@@ -7244,8 +7244,8 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p>Some bottles are <strong>CVQA</strong> — competitor VQA — and not every store carries them. Tap <span class="manual-ui">Select CVQA</span> in Admin: it opens a checkbox list of every product, ticked bottles are CVQA. Ticked bottles are <strong>left out of Guess the Wine</strong>, so stores that don&rsquo;t carry them aren&rsquo;t at a disadvantage, and typing <span class="manual-ui">cvqa</span> in the main search finds them. The flag is shared for all stores. Tick or untick, then tap <span class="manual-ui">Save CVQA</span>.</p>
         <h3>The safeguards</h3>
         <ul>
-          <li>Only <strong>Michael</strong> can make or remove admins.</li>
-          <li><strong>Michael can never be banned</strong>, and nobody can ban themselves.</li>
+          <li>Only the <strong>app owner</strong> can make or remove admins.</li>
+          <li>The <strong>app owner</strong> can never be banned, and nobody can ban themselves.</li>
           <li>Making/removing an admin and banning/unbanning are all <strong>logged</strong>.</li>
           <li>A banned user is signed out with a clear <strong>“Account blocked”</strong> notice. They cannot use the app at all &mdash; and since Version 2026.11.04.159 the app requires sign-in to open, so a blocked account gets no further than the sign-in screen. The check runs at sign-in and on the app&rsquo;s regular 30-second check while it&rsquo;s open.</li>
         </ul>
@@ -7447,7 +7447,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p>From Version 2026.11.04.147 a small, discreet <span class="manual-ui">View ordering logic</span> link sits above the recommendations list. Tapping it opens a dialogue explaining how the recommendations are worked out &mdash; the order rule, the pallet minimum, the backorder handling, and the per-store rate-of-sale database &mdash; including the future plans (smart forecasting and seasonal weighting), which are labelled in the dialogue as future plans, not in effect yet. (Version 2026.11.04.148 fixed the dialogue&rsquo;s Close button, which could leave it on screen.)</p>
         <ul>
           <li>Each store controls it in <span class="manual-ui">Settings &rarr; Store settings</span>: an <strong>order day</strong> picker (the day of the week that store orders — Store 358 orders on <strong>Wednesday</strong>) and the <strong>&ldquo;Turn on order recommendations&rdquo;</strong> toggle. Both are saved per store &mdash; from Version 2026.11.04.94 they are saved on the <strong>shared list</strong> and read back when the app loads, so once a store is turned on (with its order day) it stays on across app updates, reinstalls and devices, until someone deliberately turns it off; the copy kept on the device is only a cache. The toggle row itself is a small, quiet row in normal-sized type, like the other minor settings (tidied in Version 2026.11.04.91).</li>
-          <li>From Version 2026.11.04.160, Michael can limit <strong>Order recommendations</strong> to himself: the <strong>Admin</strong> area carries an <strong>Order recommendations</strong> switch &mdash; <em>only Michael</em>, or <em>everyone signed in</em>. From Version 2026.11.04.171 the switch has a third setting &mdash; <em>off for everyone</em>: nobody sees Order recommendations, Michael included, until he switches it back. While it is limited, the Order recommendations entry does not appear in Documents for anyone else, and nothing underneath is deleted &mdash; switching it back restores it exactly as it was.</li>
+          <li>From Version 2026.11.04.160, The app owner can limit <strong>Order recommendations</strong> to himself: the <strong>Admin</strong> area carries an <strong>Order recommendations</strong> switch &mdash; <em>only the owner</em>, or <em>everyone signed in</em>. From Version 2026.11.04.171 the switch has a third setting &mdash; <em>off for everyone</em>: nobody sees Order recommendations, the owner included, until the owner switches it back. While it is limited, the Order recommendations entry does not appear in Documents for anyone else, and nothing underneath is deleted &mdash; switching it back restores it exactly as it was.</li>
           <li>The weekly sales pull runs <strong>the day before the store&rsquo;s order day</strong>, so the recommendation is ready when the store orders, built on the most recent complete Monday&ndash;Sunday week the sales data covers (boutique sales data lands a few days late, so that week ends a few days back).</li>
           <li>With the toggle <strong>off</strong> for a store, the page simply says order recommendations are off for that store and where to turn them on.</li>
           <li>Turning the toggle <strong>on</strong> for a store <strong>requests that store&rsquo;s own Power BI sales pull</strong> &mdash; a first pull after turn-on, then a refresh <strong>the day before that store&rsquo;s own order day</strong>, and only for stores with the toggle on. The pull works out the sales week the same way as Store 358&rsquo;s: the seven days ending on the last day the report actually has data for.</li>
@@ -7455,7 +7455,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.171</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.172</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -7830,7 +7830,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <button type="button" class="btn-save gate-big-btn" id="appealSubmit">Send request</button>
         <p id="appealMsg" role="status"></p>
       </div>
-      <p id="appealDone" hidden>Request sent. Michael will review it &mdash; once it&rsquo;s approved, sign in again and you&rsquo;ll get straight in.</p>
+      <p id="appealDone" hidden>Request sent. An admin will review it &mdash; once it&rsquo;s approved, sign in again and you&rsquo;ll get straight in.</p>
       <button type="button" class="btn-ghost gate-big-btn" id="gateSignOutBtn">Sign out</button>
     </div>
     <div id="gateError" hidden>
@@ -7914,7 +7914,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <button type="button" class="editor-x" id="bannedClose" aria-label="Close blocked notice">×</button>
     </div>
     <p id="bannedMsg">This account has been blocked by an admin, so it can&rsquo;t sign in or use signed-in features.</p>
-    <p>You&rsquo;ve been signed out, and this account can&rsquo;t use Grapevine. If you think this is a mistake, speak to Michael or another appointed admin — an admin can unblock the account from the Admin area.</p>
+    <p>You&rsquo;ve been signed out, and this account can&rsquo;t use Grapevine. If you think this is a mistake, speak to an appointed admin — an admin can unblock the account from the Admin area.</p>
     <div class="editor-actions">
       <button type="button" class="btn-save" id="bannedDone">OK</button>
     </div>
@@ -7966,12 +7966,12 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <div id="adminRecsAccessWrap" hidden>
       <h3 class="be-head">Order recommendations</h3>
       <div id="adminRecsAccess"><p class="hist-empty">Loading&hellip;</p></div>
-      <p class="theme-note">Michael only. While this is limited to Michael, nobody else sees Order recommendations in Documents; while it is off, nobody does &mdash; Michael included. Nothing underneath is deleted &mdash; turning it back restores it exactly as it was.</p>
+      <p class="theme-note">Owner only. While this is limited to the owner, nobody else sees Order recommendations in Documents; while it is off, nobody does &mdash; the owner included. Nothing underneath is deleted &mdash; turning it back restores it exactly as it was.</p>
     </div>
     <div id="adminTagsAccessWrap" hidden>
       <h3 class="be-head">Romance tags</h3>
       <div id="adminTagsAccess"><p class="hist-empty">Loading&hellip;</p></div>
-      <p class="theme-note">Michael only. While Romance tags are off, the Romance tags entry is hidden in Documents for everyone, Michael included. The tags themselves are not deleted &mdash; turning this back on restores the entry exactly as it was, with no app update.</p>
+      <p class="theme-note">Owner only. While Romance tags are off, the Romance tags entry is hidden in Documents for everyone, the owner included. The tags themselves are not deleted &mdash; turning this back on restores the entry exactly as it was, with no app update.</p>
     </div>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="adminDone">Close</button>
@@ -7997,7 +7997,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       <h2 id="usersTitle">Signed-in users</h2>
       <button type="button" class="editor-x" id="usersClose" aria-label="Close signed-in users">&times;</button>
     </div>
-    <p class="history-sub">Everyone who has signed in is listed here, most recently seen first. Use the buttons on a user&rsquo;s row: <strong>Make admin</strong> to appoint them (Michael only), <strong>Remove admin</strong> to undo it, <strong>Ban</strong> to block them, and <strong>Unban</strong> to reverse a ban. There is no appoint or ban by email — it is all done from this list.</p>
+    <p class="history-sub">Everyone who has signed in is listed here, most recently seen first. Use the buttons on a user&rsquo;s row: <strong>Make admin</strong> to appoint them (app owner only), <strong>Remove admin</strong> to undo it, <strong>Ban</strong> to block them, and <strong>Unban</strong> to reverse a ban. There is no appoint or ban by email — it is all done from this list.</p>
     <div class="history-list" id="adminUsers"><p class="hist-empty">Loading&hellip;</p></div>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="usersDone">Back to Admin</button>
@@ -19957,7 +19957,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     if(!isBootstrapAdmin()){
       var note = document.createElement('p');
       note.className = 'theme-note';
-      note.textContent = 'Only Michael can add or remove appointed admins.';
+      note.textContent = 'Only the app owner can add or remove appointed admins.';
       box.appendChild(note);
     }
   }
@@ -20457,7 +20457,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     /* The gate, checked again at the door: no appointment, no
        entry — and none of the three lists is even fetched */
     if(!isAppointed()){
-      syncToast('The Admin area is restricted to appointed users. Only Michael can appoint admins.', true);
+      syncToast('The Admin area is restricted to approved admins only.', true);
       return;
     }
     if(!adminOverlay) return;
@@ -20509,11 +20509,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
          fetch it once before saying no */
       loadAdmins().then(function(){
         if(isAppointed()){ closeSettings(); openAdmin(); }
-        else syncToast('The Admin area is restricted to appointed users. Only Michael can appoint admins.', true);
+        else syncToast('The Admin area is restricted to approved admins only.', true);
       });
       return;
     }
-    syncToast('The Admin area is restricted to appointed users. Only Michael can appoint admins.', true);
+    syncToast('The Admin area is restricted to approved admins only.', true);
   });
   document.getElementById('adminClose').addEventListener('click', closeAdmin);
   document.getElementById('adminDone').addEventListener('click', closeAdmin);
