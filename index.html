@@ -5677,7 +5677,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     <p class="settings-note" style="font-size:11px">Created and maintained by Michael Benia WR 358</p>
     <!-- VERSION CODE: bump this on every new build / push (see the
          .settings-version note in the CSS above). -->
-    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.172</span></p>
+    <p class="settings-version" id="appVersion">Version: <span class="version-code">2026.11.04.173</span></p>
     <!-- .116: app-only "Check for updates" button beside
          the version line (the Lock rotation row pattern):
          gvEnsureUpdateCheck shows it only when the app's
@@ -5696,7 +5696,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
           <div class="loved-list" id="lovedWinesList" hidden></div>
         </div>
         <p class="settings-group-head" id="docsManualHead">Manual</p>
-        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.172</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
+        <button type="button" class="settings-action manual-web-action" id="webManualBtn"><span>Product Info Manual (mobile-friendly web version)<span class="sa-sub">Read it here &mdash; text fits your screen, no zooming &middot; Tap-to-open sections &middot; Search &middot; Version 2026.11.04.173</span></span><span class="sa-ext" aria-hidden="true">Best on phones</span></button>
         <a class="settings-action manual-print-action" href="Manual.pdf" target="_blank" rel="noopener"><span>Product Info Manual &mdash; PDF (for printing)<span class="sa-sub">Print version only &mdash; fixed pages for paper &middot; Same content as the web manual above</span></span><span class="sa-ext" aria-hidden="true">PDF &middot; Print &#8599;</span></a>
       </div>
     </div>
@@ -6876,7 +6876,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     </div>
     <p class="manual-lede">The mobile-friendly web version of the manual — the text fits your screen, so you just scroll. Tap a section to open it, or search below. This is the version to read on a phone.</p>
     <div class="manual-meta">
-      <span class="manual-pill accent">Version 2026.11.04.172</span>
+      <span class="manual-pill accent">Version 2026.11.04.173</span>
       <span class="manual-pill">Web edition — matches the app</span>
     </div>
     <p class="manual-print-note"><strong>Need it on paper?</strong> Use <strong>Product Info Manual — PDF (for printing)</strong> in Documents, directly below the web manual entry. It has the same content, laid out as fixed pages for printing.</p>
@@ -7441,6 +7441,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
         <p>From Version 2026.11.04.122, a count you save with the scanner shows up as soon as you are back in the app &mdash; on the product&rsquo;s <span class="manual-ui">Backstock</span> line, in the <span class="manual-ui">Backstock list</span> and in the order recommendations &mdash; with no need to restart the app or switch stores. The counts for the store you have selected refresh whenever you return to the app and whenever you open the <span class="manual-ui">Backstock list</span>. Scanner saves now record the signed-in person&rsquo;s name in the count history.</p>
         <p>From Version 2026.11.04.123, the app also reads the counts saved on this device for the store you have selected, alongside the shared list &mdash; so a count you have just scanned in shows on the product, in the <span class="manual-ui">Backstock list</span> and in the order recommendations straight away, even before it has synced. Clearing a store&rsquo;s count clears it from this device as well.</p>
         <p>From Version 2026.11.04.124, every item in the order recommendations shows its JDE code under its name, including the few wines whose Grapevine product code is not the JDE number &mdash; for example, Inniskillin Sauvignon Blanc 750mL now shows JDE 80023908.</p>
+        <p>From Version 2026.11.04.173, counting a product in <strong>Inventory</strong> mode adds it to the store&rsquo;s assortment when it isn&rsquo;t there yet. If you scan and save a count for a product the selected store doesn&rsquo;t carry in Grapevine, the product joins <strong>that store&rsquo;s</strong> list as part of the same Save &mdash; the count is kept, and the product shows in the store&rsquo;s list, its <span class="manual-ui">Backstock list</span> and (where they apply) its order recommendations. It is added only to the store you counted at, never to any other store, and nothing is added while <strong>All</strong> is selected &mdash; Inventory counting belongs to one store at a time, so All can&rsquo;t be counted under anyway. No extra step or prompt: it happens as part of the Save you already make.</p>
         <h3>Order recommendations</h3>
         <p>Also in <span class="manual-ui">Documents</span>, below the Backstock list (from Version 2026.11.04.59): <span class="manual-ui">Order recommendations</span> &mdash; and from Version 2026.11.04.65 the list starts from the store&rsquo;s <strong>whole 407 order sheet</strong>, in sheet order, grouped in the sheet&rsquo;s sections &mdash; and from Version 2026.11.04.76 it is restricted to <strong>your store&rsquo;s own assortment</strong>: only products on the current store&rsquo;s Grapevine list get a row. A wine the store does not carry in Grapevine never appears, even if it is on the order sheet, and a line at the top of the list shows how many sheet items matched the store&rsquo;s list. If a wine you order is missing, add it to the store&rsquo;s list and it joins the recommendations. From Version 2026.11.04.94 the restriction is applied from the store&rsquo;s list as loaded from the shared list, for every store &mdash; a small store sees only the sheet items among its own products (Store 68, for example, carries 28 products, so its recommendations list only those of its products that appear on the sheet, never the whole sheet). Every product that does get a row is listed whether or not it has stock counted. Beside each product name sit four titled columns: <strong>Sold</strong>, <strong>Backstock</strong>, <strong>Order</strong> and <strong>Weeks</strong>, and a <strong>legend at the top of the page</strong> spells out what they mean &mdash; <strong>Sold</strong> = units sold last week (the most recent complete <strong>Monday&ndash;Sunday</strong> week of sales), <strong>Backstock</strong> = cases in the back, <strong>Order</strong> = cases to order, worked out by the <strong>order rule</strong> (settled in Version 2026.11.04.90, replacing the two-weeks-of-cover maths used in .68&ndash;.89): an order is made only when the backstock covers <strong>less than two weeks</strong> of sales &mdash; two weeks or more on hand and the product is left off the order &mdash; and the order itself simply <strong>matches one week of sales</strong>, counted in <strong>whole cases only</strong> &mdash; a part-case <strong>rounds up</strong> to the next whole case, never below zero. Twelve sold is one case; thirteen sold is two. Worked example: Sawmill Creek Pinot Grigio 1L sold 39 with 3 cases (36) in the back &mdash; 36 covers less than two weeks (78), so an order is made, and one week&rsquo;s sales of 39 is 3&frac14; cases of 12, so Order rounds up to 4, and <strong>Weeks</strong> = the <strong>whole weeks the backstock covers</strong> at last week&rsquo;s selling rate, always rounded <strong>down</strong> &mdash; a part-week doesn&rsquo;t count, because if you don&rsquo;t have a whole week you have to order; a product that didn&rsquo;t sell last week shows a dash instead of a Weeks number. From Version 2026.11.04.96 a <strong>Total to order</strong> line sits at the top of the list: the <strong>Order</strong> column added up in <strong>cases</strong> across the store&rsquo;s whole recommendation list &mdash; the size of the order &mdash; and it stays the same whichever way the list below is sorted or filtered. From Version 2026.11.04.111, when that total is at least one case but fewer than <strong>25 cases</strong> &mdash; the minimum order for one pallet &mdash; a bold red alert bar sits at the very top of the page: it says the order <strong>does not meet the minimum order</strong>, states the 25-case minimum and shows the order&rsquo;s actual total. The recommendations themselves are never padded or bumped up to reach 25 &mdash; what to add to make up a pallet is left to the person placing the order. At 25 cases or more, and when nothing needs ordering, no bar appears. Above the list sit two small <strong>toggle switches</strong> &mdash; a compact pill switch beside each label, the label in small, quiet sentence-case text (proper switches from Version 2026.11.04.68: in .66 the page&rsquo;s general form styling stretched their checkboxes into giant squares, forced the labels into all caps and ringed the focused one in a big outline box): <strong>&ldquo;Only show items to order&rdquo;</strong>, which hides every row whose Order is 0 (and any section it leaves empty), and <strong>&ldquo;Sort by items sold&rdquo;</strong> &mdash; off, the list follows the order sheet; on, it becomes one flat list, biggest sellers at the top. From Version 2026.11.04.100 the <strong>JDE code</strong> is always shown in small writing on a line directly under each product&rsquo;s name &mdash; nothing to tap open &mdash; and the rows are a little smaller and tighter, so an order can be punched in straight down the list. The colour legend at the top of the list was given a small left inset in Version 2026.11.04.101, so its first swatch sits fully inside the list instead of against its edge. The sales week used is named at the top of the page. From Version 2026.11.04.61 the <strong>Sold</strong> figures are the store&rsquo;s real totals for that named week &mdash; the whole Monday&ndash;Sunday week from the sales report, all seven days together (Store 358&rsquo;s first real week: <strong>Mon Nov 16 &ndash; Sun Nov 22, 2026</strong>). From Version 2026.11.04.89 the sales are held <strong>per store</strong>: a store&rsquo;s recommendations only ever use <strong>that store&rsquo;s own pull</strong>, and a store with no pull of its own shows a &ldquo;No sales data for this store yet&rdquo; message instead of any numbers &mdash; <strong>another store&rsquo;s sales are never borrowed</strong>. (Before .88, every store&rsquo;s recommendations quietly used Store 358&rsquo;s sales underneath.) <strong>Sale highlighting</strong> (from Version 2026.11.04.69): a row whose product is <strong>on sale now</strong> &mdash; in a sale period running today, from the same impact schedule as the product list &mdash; is highlighted in the app&rsquo;s sale pink, the colour the product list paints on-sale rows. During the <strong>promo-order window</strong> a row whose product will be on sale in the <strong>next impact</strong> (and isn&rsquo;t on sale now) turns <strong>yellow</strong> instead, and a yellow <strong>NEW PROMO ORDER</strong> bar sits at the top of the page naming the impact and the day to order by. The window follows the order timing: an order takes a week to arrive and has to be in before the changeover, so the promo order day is the store&rsquo;s order day <strong>at least a week before</strong> the next impact starts &mdash; for P10 (from Mon Nov 30, 2026) that was <strong>Wed Nov 18</strong>, not Nov 25 &mdash; and the bar and the yellow run from the <strong>Monday of that week through the order day</strong>, then clear. For the impact starting Mon Jan 4, 2027 the window is Mon Dec 21 &ndash; Wed Dec 23, 2026; its sale list turns rows yellow once that impact&rsquo;s data is loaded. Both Documents lists use the <strong>short names from the order sheet</strong> &mdash; JT PS, JT RSV, SMC, INN, VI and the like &mdash; instead of the full product names.</p>
         <p>From Version 2026.11.04.146 the recommendations are <strong>backorder-aware</strong>. A note at the top of the list spells out that a product which sold 0 may have been out of stock or on backorder &mdash; zero sales does not always mean zero demand, so a 0 is not taken at face value. Products head office reports as backordered are held on a shared availability list, fed by the backorder and order-availability emails: while a product is backordered, its row shows <strong>Backordered until</strong> and the date from the email, in red, and its Order is held at 0 &mdash; it is not recommended until it can be ordered again. When a backordered product becomes orderable again and it sold nothing in the latest week, its Order is <strong>estimated from its last selling week</strong> before it went out &mdash; the weekly sales are kept on a shared sales-history list for this &mdash; and the row says so: <em>Back in stock &mdash; no sales last week; estimated from its last selling week.</em> A product that simply had a quiet week, with no backorder behind it, still shows Order 0 as before.</p>
@@ -7455,7 +7456,7 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       </div>
     </details>
     </div>
-    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.172</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
+    <p class="manual-foot"><strong>WR Product Info — Manual, Version 2026.11.04.173</strong><br />Created and maintained by Michael Benia WR 358<br />This web manual and the print PDF carry the same content and the same version as the app.</p>
     <div class="editor-actions">
       <button type="button" class="btn-ghost" id="manualCancel">Close</button>
     </div>
@@ -16134,6 +16135,36 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
       }
     }catch(e){}
   }
+  /* .173: counting a product the selected store does not carry
+     adds it to that store's assortment as part of the same Save
+     (Michael, 2026-12-11 — he counted BASK Pinot Grigio 3L,
+     6 cases, at a store whose list didn't include it, and the
+     product wasn't there). The local set gains the product at
+     once, so it shows in the store's list straight away; the
+     shared store_products row is written with the same calls
+     sbRegisterNewProduct uses (store row first, then the
+     membership row), so every device sees it and it survives
+     the 30-second refresh, which rebuilds store sets from
+     store_products. Fail-soft throughout: an assortment failure
+     never touches the count itself. Under All nothing is added
+     (Inventory is per store — invEnter already refuses All). */
+  function invEnsureAssortment(pid){
+    if(!pid || invStore === 'ALL') return;
+    try{
+      var row = (typeof pidRow !== 'undefined' && pidRow) ? pidRow[pid] : null;
+      if(!row) return;
+      var idx = row.getAttribute('data-idx');
+      if(!storeSets[invStore]) storeSets[invStore] = new Set();
+      if(storeSets[invStore].has(idx)) return;
+      storeSets[invStore].add(idx);
+      sb('stores', { method: 'POST', body: { store_number: invStore }, prefer: 'resolution=merge-duplicates,return=minimal' })
+        .then(function(){
+          return sb('store_products', { method: 'POST', body: { store_number: invStore, product_id: pid }, prefer: 'resolution=merge-duplicates,return=minimal' });
+        })
+        .catch(function(){});
+      try{ if(typeof apply === 'function') apply(); }catch(e){}
+    }catch(e){}
+  }
   function invSyncShared(){
     /* The app's .58 merge, mirrored: shared levels are the base;
        local products the shared table does not have are kept and
@@ -16395,6 +16426,11 @@ if('serviceWorker' in navigator && /^https?:$/.test(location.protocol)){
     group(invWorkRem, 'Removing from backstock');
   }
   function invApplySave(){
+    /* .173: every counted product joins this store's assortment
+       first (a no-op for the ones it already carries), so the
+       counts below never land on a product the store's list
+       doesn't show. */
+    Object.keys(invWork).concat(Object.keys(invWorkRem)).forEach(function(pid){ invEnsureAssortment(pid); });
     var changed = 0;
     var beforeCounts = invLoadCounts();
     Object.keys(invWork).forEach(function(pid){ invDelta(pid, invWork[pid]); changed++; });
